@@ -15,15 +15,15 @@ alias[modifier_rule:modifier] = {
 }
 
 #placed in modifiers file
-alias[modifier:<ideology>_acceptance] = int
+alias[modifier:<ideology>_acceptance] = float
 #placed in modifiers file
 alias[modifier:<ideology>_drift] = float
 #does not exist
 #alias[modifier:local_resources_<resource>] = int
 #placed in modifiers file
-alias[modifier:country_resource_cost_<resource>] = int
+alias[modifier:country_resource_cost_<resource>] = float
 ## scope = state
-alias[modifier:state_resource_cost_<resource>] = int
+alias[modifier:state_resource_cost_<resource>] = float
 alias[modifier:country_resource_<resource>] = int
 alias[modifier:state_resource_<resource>] = int
 alias[modifier:temporary_state_resource_<resource>] = int
