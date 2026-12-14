@@ -764,13 +764,20 @@ modifiers = {
 	new_operative_slot_bonus = intelligence_agency
 	occupied_operative_recruitment_chance = intelligence_agency
 	operation_cost = intelligence_agency
+	operation_infiltrate_cost = intelligence_agency
 	operation_infiltrate_outcome = intelligence_agency
+	operation_infiltrate_risk = intelligence_agency
 	operation_outcome = intelligence_agency
+	operation_risk = intelligence_agency
+	operation_steal_tech_outcome = intelligence_agency
+	operation_steal_tech_risk = intelligence_agency
 	operative_death_on_capture_chance = intelligence_agency
 	operative_slot = intelligence_agency
 	propaganda_mission_factor = intelligence_agency
 	root_out_resistance_effectiveness_factor = intelligence_agency
+	target_sabotage_cost = intelligence_agency
 	target_sabotage_factor = intelligence_agency
+	target_sabotage_risk = intelligence_agency
 
   # military_advancements
 	experience_gain_army = military_advancements
@@ -1794,13 +1801,20 @@ enums = {
 		new_operative_slot_bonus
 		occupied_operative_recruitment_chance
 		operation_cost
+		operation_infiltrate_cost
 		operation_infiltrate_outcome
+		operation_infiltrate_risk
 		operation_outcome
+		operation_risk
+		operation_steal_tech_outcome
+		operation_steal_tech_risk
 		operative_death_on_capture_chance
 		operative_slot
 		propaganda_mission_factor
 		root_out_resistance_effectiveness_factor
+		target_sabotage_cost
 		target_sabotage_factor
+		target_sabotage_risk
 		experience_gain_army
 		experience_gain_army_factor
 		experience_gain_army_unit

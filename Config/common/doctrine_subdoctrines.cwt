@@ -146,6 +146,10 @@ subdoctrine = {
 	rewards = {
 		## cardinality = ~1..inf
 		value_set[subdoctrine_reward] = {
+			### Mastery needed to unlock this reward. Overrides NDefines::NDoctrines::DEFAULT_REWARD_MASTERY
+			## cardinality = 0..1
+			mastery = int
+
 			#### Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
 			### Any scripted effects
 			## cardinality = 0..1

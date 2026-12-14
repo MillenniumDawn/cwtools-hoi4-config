@@ -27,7 +27,7 @@ alias[trigger:PREV.capital_scope] = { alias_name[trigger] = alias_match_left[tri
 
 ## scope = country
 ## push_scope = country
-alias[trigger:faction_leader] = { alias_name[effect] = alias_match_left[effect] }
+alias[trigger:faction_leader] = { alias_name[trigger] = alias_match_left[trigger] }
 
 alias[effect:scope_field] = { alias_name[effect] = alias_match_left[effect] }
 

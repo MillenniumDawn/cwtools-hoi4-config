@@ -56,6 +56,9 @@ scripted_map_modes = {
 			### A target list that can be used to limit which scopes will be rendered on map similar to a targeted decisions. It is highly recommended for performance purposes, otherwise it will try to render for every scope
 			## cardinality = 0..1
 			targets = {
+				## cardinality = 0..inf
+				target_array = single_alias_right[array]
+				## cardinality = 0..inf
 				alias_name[trigger] = alias_match_left[trigger]
 			}
 		
@@ -93,6 +96,9 @@ scripted_map_modes = {
 			### A target list that can be used to limit which scopes will be rendered on map similar to a targeted decisions. It is highly recommended for performance purposes, otherwise it will try to render for every scope
 			## cardinality = 0..1
 			targets = {
+				## cardinality = 0..inf
+				target_array = single_alias_right[array]
+				## cardinality = 0..inf
 				alias_name[trigger] = alias_match_left[trigger]
 			}
 		
