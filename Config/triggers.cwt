@@ -701,6 +701,9 @@ alias[trigger:free_building_slots] = {
 	size = int
 	## cardinality = 0..1
 	include_locked = bool
+	### Counts queued constructions as occupied slots
+	## cardinality = 0..1
+	include_constructions = bool
 	## cardinality = 0..1
 	province = enum[provinces]
 }
@@ -766,6 +769,14 @@ alias[trigger:custom_trigger_tooltip] = {
     tooltip = character_name|<character>
 	## cardinality = 0..1
     tooltip = tech_effect|<technology>
+	## cardinality = 0..1
+	not_tooltip = localisation
+	## cardinality = 0..1
+	not_tooltip = single_alias_right[bindable_loc]
+	## cardinality = 0..1
+	not_tooltip = character_name|<character>
+	## cardinality = 0..1
+	not_tooltip = tech_effect|<technology>
     ## cardinality = 1..inf
     alias_name[trigger] = alias_match_left[trigger]
 }
@@ -972,7 +983,7 @@ alias[trigger:has_capitulated] = bool
 ### Checks for amount of manpower of selected type, additionally of a specified type.
 ## scope = country
 alias[trigger:has_army_manpower] = {
-	size = int
+	size = int_variable_field
 }
 
 ### Check if state is owned by.
@@ -1380,6 +1391,9 @@ alias[trigger:any_province_building_level] = {
 		### Limits the province scope to provinces with a naval base
 		## cardinality = 0..1
 		limit_to_naval_base = bool
+		### Limits the province scope to provinces with victory points
+		## cardinality = 0..1
+		limit_to_victory_point = bool
 		### Picks the first valid after reduction
 		## cardinality = 0..1
 		first = bool
@@ -1393,6 +1407,8 @@ alias[trigger:any_province_building_level] = {
 		limit_to_coastal = bool
 		## cardinality = 0..1
 		limit_to_naval_base = bool
+		## cardinality = 0..1
+		limit_to_victory_point = bool
 	}
 	building = <building.provincial>
 	level = int
