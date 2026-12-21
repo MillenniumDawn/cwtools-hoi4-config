@@ -3636,7 +3636,7 @@ alias[effect:add_ai_strategy] = {
 ## scope = country
 alias[effect:add_ai_strategy] = {
 	type = intelligence_agency_branch_desire_factor
-	id = enum[intel_branches]
+	id = <intelligence_agency_branch>
 	value = int
 }
 

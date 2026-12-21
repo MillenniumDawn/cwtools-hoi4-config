@@ -365,7 +365,7 @@ alias[ai_strategy_rule:ai_strategy] = {
 }
 alias[ai_strategy_rule:ai_strategy] = {
 	type = intelligence_agency_branch_desire_factor
-	id = enum[intel_branches]
+	id = <intelligence_agency_branch>
 	value = int
 }
 alias[ai_strategy_rule:ai_strategy] = {
@@ -647,13 +647,6 @@ enums = {
 	enum[unit_requests] = {
 		front_unit_request
 		invasion_unit_request
-	}
-	enum[intel_branches] = {
-		branch_intelligence
-		branch_defense
-		branch_operation
-		branch_operative
-		branch_crypto
 	}
 	enum[operative_missions] = {
 		build_intel_network
