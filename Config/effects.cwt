@@ -1537,6 +1537,10 @@ alias[effect:add_resource] = {
 ## scope = country
 alias[effect:remove_unit_leader] = value[unit_leader_ids]
 
+### Remove this character's unit leader role.
+## scope = { character unit_leader }
+alias[effect:remove_unit_leader] = yes
+
 ### Add time limited idea to country idea, supports days/months/years.
 ## scope = country
 alias[effect:add_timed_idea] = {
