@@ -1813,7 +1813,7 @@ alias[effect:create_equipment_variant] = {
 		enum[module_slots] = empty
 	}
 	## cardinality = 0..1
-	obsolete = yes
+	obsolete = bool
 	### Default no. Marks all older (non-chassis) equipment variants as obsolete as long as the following matches: Archetype, niche, mission set (for planes).
 	## cardinality = 0..1
 	mark_older_equipment_obsolete = bool
