@@ -756,9 +756,7 @@ alias[trigger:is_coastal] = bool
 ## scope = country
 alias[trigger:casualties] = int
 
-### Works as an and-trigger with a custom tooltip.
-## error_if_only_match = Alias for custom_override_tooltip trigger (see that trigger for more info). Kept for backward compatibility.Prefer custom_override_tooltip instead.
-## severity = info
+### Works as an and-trigger with a custom tooltip. Alias for custom_override_tooltip, kept for backward compatibility.
 ## scope = any
 alias[trigger:custom_trigger_tooltip] = {
 	## cardinality = 0..1
