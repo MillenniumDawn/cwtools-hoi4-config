@@ -376,6 +376,9 @@ alias[effect:add_unit_bonus] = {
 		alias_name[air_stat] = alias_match_left[air_stat]
 		## cardinality = 0..inf
 		battalion_mult = single_alias_right[battalion_mult]
+		## cardinality = 0..1
+		### Localisation key for the bonus name.
+		name = localisation
     }
 	## cardinality = 0..inf
 	enum[unit_category] = {
@@ -385,6 +388,9 @@ alias[effect:add_unit_bonus] = {
 		alias_name[air_stat] = alias_match_left[air_stat]
 		## cardinality = 0..inf
 		battalion_mult = single_alias_right[battalion_mult]
+		## cardinality = 0..1
+		### Localisation key for the bonus name.
+		name = localisation
 	}
 }
 
