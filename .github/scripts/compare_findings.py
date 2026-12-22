@@ -10,7 +10,13 @@ EXAMPLES = 20
 def read(path):
     with open(path, encoding="utf-8", newline="") as report:
         return Counter(
-            (row["code"], row["file"], int(row["line"]), row["message"])
+            (
+                row["code"],
+                row["file"],
+                int(row["line"]),
+                row["severity"],
+                row["message"],
+            )
             for row in csv.DictReader(report)
         )
 
@@ -26,10 +32,10 @@ def examples(title, findings):
     if not findings:
         return
     print(f"\n### {title}\n\n```text")
-    for code, file, line, message in sorted(findings)[:EXAMPLES]:
-        print(f"{code} {file}:{line} {' '.join(message.split())}")
-    if len(findings) > EXAMPLES:
-        print(f"... and {len(findings) - EXAMPLES} more")
+    for code, file, line, severity, message in sorted(findings.elements())[:EXAMPLES]:
+        print(f"{code} {severity} {file}:{line} {' '.join(message.split())}")
+    if findings.total() > EXAMPLES:
+        print(f"... and {findings.total() - EXAMPLES} more")
     print("```")
 
 
