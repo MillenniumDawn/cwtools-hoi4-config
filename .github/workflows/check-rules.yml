@@ -40,7 +40,8 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Load the rules
-        run: cwtools rules Config --report-type github --fail-on error
+        # A warning is a directive the CLI could not read, so the rule checks less than it says.
+        run: cwtools rules Config --report-type github --fail-on warning
 
       # Text files only: the images, models and sounds are several GB and do not
       # change what a scan without the base game reports.
