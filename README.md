@@ -31,6 +31,11 @@ CWTools is a static code analysis tool for Paradox games. It shows potential err
 2. Regenerate vanilla cache (if it generates immediately your hoi4 path is incorrect)
 3. If you had OS reinstall or a new device, launch the game at least once
 
+## Changing the rules
+Every pull request loads the rules with a released `cwtools` and lists the findings it adds and removes on Millennium Dawn in the run summary. To run the first check yourself, use `cwtools rules Config` with the CLI from the [cwtools-vscode releases](https://github.com/MillenniumDawn/cwtools-vscode/releases).
+
+A merge here does not reach installed extensions until the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves the pin.
+
 ## Limitations
 - CWTools has problems validating variables and arrays - variables linked with `^` and `:` will most likely be reported as a false problem
 - Symbols like `/\&`, brackets not being closed and `RGB` keyword will break file validation
