@@ -25,12 +25,20 @@ scripted_diplomatic_action = {
 	can_be_sent = {
 		alias_name[trigger] = alias_match_left[trigger]
 	}
+	### Whether the receiver can accept the action.
+	## cardinality = 0..1
+	can_be_accepted = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
 
 	### Political power cost.
 	## cardinality = 0..1
 	cost = variable_field
 	## cardinality = 0..1
 	command_power = variable_field
+	### Shown in place of the cost when the action has a custom one.
+	## cardinality = 0..1
+	cost_string = localisation
 	## cardinality = 0..1
 	requires_acceptance = bool
 	## cardinality = 0..1
@@ -65,6 +73,10 @@ scripted_diplomatic_action = {
 	}
 	## cardinality = 0..1
 	reset_send_effect = {
+		alias_name[effect] = alias_match_left[effect]
+	}
+	## cardinality = 0..1
+	reset_receive_effect = {
 		alias_name[effect] = alias_match_left[effect]
 	}
 	## cardinality = 0..1

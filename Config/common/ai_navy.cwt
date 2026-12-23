@@ -57,6 +57,8 @@ ai_navy_taskforce = {
 		enum[base_factor] = variable_field
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
 	}
+	## cardinality = 0..1
+	keep_updated = bool
 	### Exactly one mission. The game only uses the first.
 	mission = {
 		## cardinality = 1..1
@@ -67,6 +69,8 @@ ai_navy_taskforce = {
 		## cardinality = 0..inf
 		<unit> = {
 			amount = int[0..inf]
+			## cardinality = 0..1
+			role = int
 		}
 	}
 	### What the taskforce grows toward.
@@ -74,6 +78,8 @@ ai_navy_taskforce = {
 		## cardinality = 0..inf
 		<unit> = {
 			amount = int[0..inf]
+			## cardinality = 0..1
+			role = int
 		}
 	}
 }
