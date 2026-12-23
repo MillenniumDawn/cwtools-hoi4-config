@@ -248,7 +248,10 @@ unit = {
 	## cardinality = 0..1
 	allow_in_non_army_hq = bool
 	## cardinality = 0..1
-	required_dlc = { enum[dlc] }
+	required_dlc = {
+		## cardinality = 1..inf
+		enum[dlc]
+	}
 	## cardinality = 0..1
 	enable_ability = { <ability> }
 	## cardinality = 0..1
