@@ -149,6 +149,9 @@ unit = {
 		battalion_mult = single_alias_right[battalion_mult]
 	}
 	subtype[ship_unit] = {
+		### 3D map asset. The map and the naval battle results draw the ship with these two icons.
+		## required_instances = { spriteType = GFX_unit_$_icon_medium_white spriteType = GFX_unit_$_icon_medium_black }
+		sprite = scalar
 		## cardinality = 0..1
 		need = {
 			## cardinality = ~1..inf
