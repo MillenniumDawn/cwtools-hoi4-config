@@ -1,8 +1,8 @@
 import json
 import re
 
-path_to_config = "Config\\modifiers.cwt"
-path_to_documentation = "Config\\script_documentation.json"
+path_to_config = "Config/modifiers.cwt"
+path_to_documentation = "Config/script_documentation.json"
 
 FALSE_POSITIVES = [
     '<ModifierStatValue>_value_factor',

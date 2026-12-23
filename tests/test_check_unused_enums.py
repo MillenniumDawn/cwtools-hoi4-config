@@ -2,7 +2,7 @@ import re
 import glob
 from collections import Counter
 
-path_to_config = "Config\\"
+path_to_config = "Config/"
 
 
 def check_unused_enums():

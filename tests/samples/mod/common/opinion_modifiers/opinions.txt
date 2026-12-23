@@ -1,0 +1,16 @@
+opinion_modifiers = {
+	sample_opinion = {
+		value = 25
+		decay = 1
+		months = 6
+	}
+
+	sample_opinion_mistakes = {
+		value = 0.5 # expect CW240
+		decai = 1 # expect CW263
+	}
+
+	sample_opinion_without_value = { # expect CW242
+		decay = 1
+	}
+}

@@ -1,0 +1,30 @@
+sample_subdoctrine = {
+	track = sample_track
+	name = sample_text
+	description = sample_text
+	icon = GFX_sample
+	xp_cost = 100
+	xp_type = army
+	rewards = {
+		# Mastery per reward (#5)
+		sample_reward = {
+			mastery = 50
+			stability_factor = 0.05
+		}
+	}
+}
+
+sample_subdoctrine_mistakes = {
+	track = missing_track # expect CW500
+	name = sample_text
+	description = sample_text
+	icon = GFX_sample
+	xp_cost = cheap # expect CW240
+	xp_type = armi # expect CW240
+	rewards = {
+		sample_reward_mistakes = {
+			mastery = high # expect CW240
+			mastry = 50 # expect CW267
+		}
+	}
+}
