@@ -66,6 +66,10 @@ sample_trigger_fields = {
 		not_tooltip = sample_text
 		has_war = yes
 	}
+	custom_trigger_tooltip = {
+		tooltip = sample_text
+		has_war = yes
+	}
 	has_army_manpower = { size > sample_variable }
 }
 

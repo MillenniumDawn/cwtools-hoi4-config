@@ -1534,6 +1534,10 @@ alias[effect:add_resource] = {
 ## scope = country
 alias[effect:remove_unit_leader] = value[unit_leader_ids]
 
+### Remove this character's unit leader role.
+## scope = { character unit_leader }
+alias[effect:remove_unit_leader] = yes
+
 ### Add time limited idea to country idea, supports days/months/years.
 ## scope = country
 alias[effect:add_timed_idea] = {
@@ -1810,7 +1814,7 @@ alias[effect:create_equipment_variant] = {
 		enum[module_slots] = empty
 	}
 	## cardinality = 0..1
-	obsolete = yes
+	obsolete = bool
 	### Default no. Marks all older (non-chassis) equipment variants as obsolete as long as the following matches: Archetype, niche, mission set (for planes).
 	## cardinality = 0..1
 	mark_older_equipment_obsolete = bool
@@ -3633,7 +3637,7 @@ alias[effect:add_ai_strategy] = {
 ## scope = country
 alias[effect:add_ai_strategy] = {
 	type = intelligence_agency_branch_desire_factor
-	id = enum[intel_branches]
+	id = <intelligence_agency_branch>
 	value = int
 }
 
