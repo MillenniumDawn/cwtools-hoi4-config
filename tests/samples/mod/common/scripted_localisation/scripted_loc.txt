@@ -1,0 +1,20 @@
+defined_text = {
+	name = sample_scripted_loc
+	text = {
+		trigger = { has_war = yes }
+		localization_key = sample_text
+	}
+	text = {
+		localization_key = sample_text
+	}
+}
+
+# This folder was not checked at all
+defined_text = {
+	name = sample_scripted_loc_mistakes
+	text = {
+		trigger = { has_wra = yes } # expect CW263
+		localization_key = missing_text # expect CW272
+	}
+	txet = { } # expect CW262
+}
