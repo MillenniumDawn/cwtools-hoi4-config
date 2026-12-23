@@ -31,6 +31,19 @@ CWTools is a static code analysis tool for Paradox games. It shows potential err
 2. Regenerate vanilla cache (if it generates immediately your hoi4 path is incorrect)
 3. If you had OS reinstall or a new device, launch the game at least once
 
+## Changing the rules
+Every pull request loads the rules with a released `cwtools` and lists the findings it adds and removes on Millennium Dawn in the run summary. To run the first check yourself, use `cwtools rules Config` with the CLI from the [cwtools-vscode releases](https://github.com/MillenniumDawn/cwtools-vscode/releases).
+
+### Tests
+Run these from the repository root. Pull requests run them too.
+
+- `python3 tests/test_samples.py path/to/cwtools` validates the small mod in `tests/samples/mod`. Correct script there must report nothing, and each mistake must report exactly the codes in the comment on its line, such as `# expect CW263`.
+- `tests/test_check_*.py` look for effects, triggers, modifiers and variables that `Config/script_documentation.json` lists and the rules miss, and for enums that no rule uses.
+
+When you change a rule, add a sample that fails without the change. `tests/samples/vanilla` stands in for the base game. `cwtools` accepts any name of a type that has no instances at all, so if a misspelled name goes unreported, add one instance of that type there.
+
+A merge here does not reach installed extensions until the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves the pin.
+
 ## Limitations
 - CWTools has problems validating variables and arrays - variables linked with `^` and `:` will most likely be reported as a false problem
 - Symbols like `/\&`, brackets not being closed and `RGB` keyword will break file validation

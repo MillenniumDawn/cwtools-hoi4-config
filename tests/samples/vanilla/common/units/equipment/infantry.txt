@@ -1,0 +1,6 @@
+equipments = {
+	infantry_equipment = {
+		is_archetype = yes
+		type = infantry
+	}
+}

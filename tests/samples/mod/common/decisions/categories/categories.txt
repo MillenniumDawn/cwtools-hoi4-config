@@ -1,0 +1,12 @@
+sample_category = {
+	icon = GFX_sample
+	priority = 10
+	allowed = { tag = AAA }
+	visible_when_empty = yes
+}
+
+sample_category_mistakes = {
+	priority = high # expect CW240
+	alowed = { tag = AAA } # expect CW262
+	visible_when_empty = perhaps # expect CW240
+}

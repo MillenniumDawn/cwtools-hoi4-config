@@ -1,0 +1,30 @@
+sample_strategy = {
+	allowed = { tag = AAA }
+	enable = { has_war = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = alliance
+		id = BBB
+		value = 100
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = 10
+	}
+}
+
+sample_strategy_mistakes = {
+	enable = { add_political_power = 10 } # expect CW263
+	abort_when_not_enable = yes # expect CW263
+	ai_strategy = {
+		type = aliance # expect CW240
+		id = BBB
+		value = 100
+	}
+	ai_strategy = {
+		type = alliance
+		id = BBB
+		value = high # expect CW240
+	}
+}

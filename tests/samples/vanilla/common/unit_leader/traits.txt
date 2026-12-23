@@ -1,0 +1,6 @@
+leader_traits = {
+	base_trait = {
+		type = land
+		trait_type = assignable_trait
+	}
+}

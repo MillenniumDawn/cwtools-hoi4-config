@@ -1,0 +1,97 @@
+name: Check rules
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-rules-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # A release from https://github.com/MillenniumDawn/cwtools-vscode/releases and the
+  # cwtools-linux-x64.tar.gz line of its SHA256SUMS. Change both together.
+  CWTOOLS_VERSION: v4.2.0
+  CWTOOLS_SHA256: 681c5c4df8c38827858b240cf3458a3f238b32a094298209b13b1450ed55d40b
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The merge commit and both its parents, so HEAD^1 is the base branch.
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Download cwtools
+        run: |
+          archive="$RUNNER_TEMP/cwtools.tar.gz"
+          curl -fsSL --retry 3 -o "$archive" \
+            "https://github.com/MillenniumDawn/cwtools-vscode/releases/download/$CWTOOLS_VERSION/cwtools-linux-x64.tar.gz"
+          echo "$CWTOOLS_SHA256  $archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/bin"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/bin" cwtools
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Load the rules
+        # A warning is a directive the CLI could not read, so the rule checks less than it says.
+        run: cwtools rules Config --report-type github --fail-on warning
+
+      - name: Check the sample mod
+        run: python3 tests/test_samples.py
+
+      - name: Compare the rules with the script documentation
+        run: |
+          failed=0
+          for test in tests/test_check_*.py; do
+            echo "$test"
+            python3 "$test" || failed=1
+          done
+          exit $failed
+
+      # Text files only: the images, models and sounds are several GB and do not
+      # change what a scan without the base game reports.
+      - name: Check out Millennium Dawn
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: MillenniumDawn/Millennium-Dawn
+          path: mod
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            *.txt
+            *.yml
+            *.csv
+            *.gui
+            *.gfx
+            *.asset
+            !/resources/
+            !/docs/
+            !/tools/
+          persist-credentials: false
+          show-progress: false
+
+      # Information for the reviewer. New findings can be what the change is for, so
+      # they never fail the job.
+      - name: Compare the findings on Millennium Dawn
+        if: github.event_name == 'pull_request'
+        run: |
+          git worktree add --quiet "$RUNNER_TEMP/base" HEAD^1
+          touch "$RUNNER_TEMP/empty.toml"
+          scan() {
+            cwtools validate --quiet --game hoi4 --directory mod --rules "$1" \
+              --config "$RUNNER_TEMP/empty.toml" --fail-on none \
+              --report-type csv --output-file "$2"
+          }
+          scan "$RUNNER_TEMP/base/Config" "$RUNNER_TEMP/before.csv"
+          scan Config "$RUNNER_TEMP/after.csv"
+          python3 .github/scripts/compare_findings.py \
+            "$RUNNER_TEMP/before.csv" "$RUNNER_TEMP/after.csv" \
+            | tee -a "$GITHUB_STEP_SUMMARY"

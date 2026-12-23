@@ -1,0 +1,2 @@
+AAA = "countries/Aland.txt"
+BBB = "countries/Bland.txt"

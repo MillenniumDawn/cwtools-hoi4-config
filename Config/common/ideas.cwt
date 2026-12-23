@@ -386,9 +386,6 @@ ideas = {
 			ledger = enum[ledgers]
 		}
 	}
-	### DO NOT REMOVE - these empty entries are needed for amount_taken_ideas to work correctly
-	## cardinality = 0..inf
-	enum[allowed_advisor_role] = { }
 }
 
 enums = {
@@ -401,15 +398,5 @@ enums = {
 		civilian
 		hidden
 		all
-	}
-
-	complex_enum[idea_name] = {
-		path = "game/common/ideas"
-		name = {
-			scalar = {
-				enum_name = {
-				}
-			}
-		}
 	}
 }

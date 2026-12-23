@@ -1,0 +1,11 @@
+idea_categories = {
+	country = {
+		type = national_spirit
+		cost = 0
+		removal_cost = -1
+	}
+	political_advisor = {
+		character_slot = political_advisor
+		cost = 150
+	}
+}

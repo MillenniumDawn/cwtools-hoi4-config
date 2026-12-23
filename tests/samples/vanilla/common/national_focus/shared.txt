@@ -1,0 +1,7 @@
+shared_focus = {
+	id = base_shared_focus
+	icon = GFX_sample
+	cost = 1
+	x = 0
+	y = 0
+}
