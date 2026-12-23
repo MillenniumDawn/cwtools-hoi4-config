@@ -19,7 +19,9 @@ combat_tactic = {
 	is_attacker = bool
 	trigger = {
 		is_attacker = bool
+		## cardinality = 0..inf
 		phase = enum[phases]
+		## cardinality = 0..inf
 		phase = no
 		alias_name[trigger] = alias_match_left[trigger]
 	}

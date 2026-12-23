@@ -1,0 +1,23 @@
+phases = {
+	main
+}
+
+# A tactic does not have to name a phase
+tactic_sample = {
+	is_attacker = yes
+	trigger = { is_attacker = yes }
+	active = yes
+	base = { factor = 1 }
+	picture = sample
+}
+
+tactic_sample_mistakes = {
+	is_attacker = maybe # expect CW240
+	trigger = {
+		is_attacker = yes
+		phase = no
+		phse = no # expect CW263
+	}
+	base = { factor = high } # expect CW240
+	picture = sample
+}

@@ -1,0 +1,16 @@
+sample_collection = {
+	input = game:all_countries
+	name = sample_text
+	operators = {
+		# More than one is fine
+		limit = { has_war = yes }
+		limit = { has_stability > 0.5 }
+	}
+}
+
+sample_collection_mistakes = {
+	input = game:all_countries
+	operators = {
+		limit = { has_wra = yes } # expect CW263
+	}
+}

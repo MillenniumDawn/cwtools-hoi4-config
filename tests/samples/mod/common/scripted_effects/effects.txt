@@ -11,6 +11,11 @@ sample_effect = {
 	add_ideas = sample_idea
 	country_event = { id = sample.1 days = 3 }
 	country_event = sample.1
+	# Delays can be longer than a month, or none
+	country_event = { id = sample.1 days = 365 }
+	country_event = { id = sample.1 hours = 0 }
+	news_event = { id = sample.1 months = 24 }
+	effect_tooltip = { country_event = { id = sample.1 days = 3 } }
 	custom_effect_tooltip = sample_text
 	every_owned_state = {
 		limit = { is_core_of = ROOT }

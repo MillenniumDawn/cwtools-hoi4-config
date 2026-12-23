@@ -818,7 +818,7 @@ shared_focus = {
 
 ## replace_scope = { root = country this = country }
 continous_focus_tree = {
-	id = localisation
+	id = scalar
 
 	country = {
 		## cardinality = 0..1
