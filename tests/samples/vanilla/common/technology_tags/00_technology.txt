@@ -1,0 +1,3 @@
+technology_categories = {
+	infantry_weapons
+}

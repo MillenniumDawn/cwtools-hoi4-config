@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_sample"
+		texturefile = "gfx/interface/sample.dds"
+	}
+}

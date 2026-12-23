@@ -1,0 +1,28 @@
+technologies = {
+	sample_technology = {
+		enable_equipments = { infantry_equipment }
+		path = {
+			leads_to_tech = sample_technology_mistakes
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = sample_folder
+			position = { x = 0 y = 0 }
+		}
+		on_research_complete = { add_political_power = 10 }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 1 }
+	}
+
+	sample_technology_mistakes = {
+		path = {
+			leads_to_tech = missing_technology # expect CW500
+			research_cost_coef = 1 # expect CW263
+		}
+		research_cost = cheap # expect CW240
+		start_year = 2000.5 # expect CW240
+		on_research_complete = { has_war = yes } # expect CW263
+	}
+}

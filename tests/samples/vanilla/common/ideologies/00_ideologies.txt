@@ -1,0 +1,7 @@
+ideologies = {
+	democratic = {
+		types = {
+			liberalism = { }
+		}
+	}
+}

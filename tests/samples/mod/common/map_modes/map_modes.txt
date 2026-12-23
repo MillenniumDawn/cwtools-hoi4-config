@@ -1,0 +1,29 @@
+scripted_map_modes = {
+	# A targets block can hold only target_array (#5)
+	sample_map_mode = {
+		top = {
+			type = state
+			targets = { target_array = sample_array }
+			color = { has_war = yes }
+		}
+		bottom = {
+			type = country
+			targets = { has_war = yes }
+			color = { has_war = yes }
+		}
+		far_text = country
+		update_daily = yes
+	}
+
+	sample_map_mode_mistakes = {
+		top = {
+			type = stat # expect CW240
+			targets = { target_aray = sample_array } # expect CW263
+		}
+		bottom = {
+			type = none
+		}
+		far_text = county # expect CW240
+		update_daily = sometimes # expect CW240
+	}
+}

@@ -1,0 +1,10 @@
+sample_dynamic_modifier = {
+	icon = GFX_sample
+	enable = { always = yes }
+	stability_factor = sample_variable
+}
+
+sample_dynamic_modifier_mistakes = {
+	enable = { add_political_power = 10 } # expect CW263
+	icon = GFX_missing # expect CW500
+}

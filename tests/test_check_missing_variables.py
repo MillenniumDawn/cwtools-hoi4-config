@@ -2,8 +2,8 @@ import re
 import glob
 import json
 
-path_to_config = "Config\\"
-path_to_documentation = "Config\\script_documentation.json"
+path_to_config = "Config/"
+path_to_documentation = "Config/script_documentation.json"
 
 
 def check_missing_variables():

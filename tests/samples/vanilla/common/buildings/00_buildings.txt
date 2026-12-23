@@ -1,0 +1,16 @@
+buildings = {
+	arms_factory = {
+		base_cost = 7200
+		icon_frame = 2
+		level_cap = {
+			state_max = 20
+		}
+	}
+	bunker = {
+		base_cost = 500
+		icon_frame = 5
+		level_cap = {
+			province_max = 10
+		}
+	}
+}
