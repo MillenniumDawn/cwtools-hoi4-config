@@ -9,6 +9,7 @@ sub_units = {
 		type = { infantry }
 		# A group name, not a unit
 		same_support_type = sample_recon_group
+		required_dlc = { "Thunder at Our Gates" "La Resistance" }
 		need = { infantry_equipment = 10 }
 	}
 
@@ -21,6 +22,7 @@ sub_units = {
 		group = support
 		type = { infantry }
 		same_suport_type = sample_recon_group # expect CW263
+		required_dlc = { } # expect CW242
 		need = { infantry_equipment = 10 }
 	}
 }
