@@ -1,0 +1,8 @@
+sample_timed_activity = {
+	equipment_need = { infantry_equipment = 10 }
+}
+
+sample_timed_activity_mistakes = {
+	equipment_need = { infantry_equipment = many } # expect CW240
+	equipment_ned = { infantry_equipment = 10 } # expect CW262
+}

@@ -1,0 +1,27 @@
+medals = {
+	sample_medal = {
+		name = sample_text
+		description = sample_text
+		frames = { 1 1 2 }
+		colors = {
+			{ bronze = { 1.0 1.0 1.0 1.0 } silver = { 1.0 1.0 1.0 1.0 } gold = { 1.0 1.0 1.0 1.0 } }
+		}
+		debug = { attacks }
+		bronze = { always = yes }
+		silver = { always = yes }
+		gold = { always = yes }
+	}
+
+	sample_medal_mistakes = {
+		name = missing_text # expect CW100
+		description = sample_text
+		frames = { first } # expect CW242 CW264
+		colors = {
+			{ bronze = { 1.0 1.0 1.0 1.0 } silver = { 1.0 1.0 1.0 1.0 } gold = { 1.0 } } # expect CW242
+		}
+		bronze = { always = yes }
+		silver = { always = yes }
+		gold = { always = yes }
+		platinum = { always = yes } # expect CW262
+	}
+}

@@ -1,0 +1,28 @@
+scripted_diplomatic_actions = {
+	sample_action = {
+		allowed = { always = yes }
+		visible = { has_war = no }
+		selectable = { ROOT = { has_war = no } }
+		cost = 50
+		requires_acceptance = yes
+		icon = 1
+		send_description = sample_text
+		complete_effect = { add_political_power = 10 }
+		ai_acceptance = {
+			sample_reason = { base = 10 }
+		}
+		ai_desire = { base = 0 }
+	}
+
+	sample_action_mistakes = {
+		visible = { has_wra = no } # expect CW263
+		icon = first # expect CW240
+		requires_acceptance = maybe # expect CW240
+		send_description = missing_text # expect CW100
+		complete_effect = { has_war = yes } # expect CW263
+		ai_acceptance = {
+			sample_reason = { bsae = 10 } # expect CW263
+		}
+		ai_desir = { base = 0 } # expect CW262
+	}
+}

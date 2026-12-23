@@ -1,0 +1,10 @@
+sample_scientist_trait = {
+	icon = GFX_sample
+	modifier = { special_project_speed_factor = 0.1 }
+}
+
+sample_scientist_trait_mistakes = {
+	icon = GFX_missing # expect CW500
+	modifier = { special_project_sped_factor = 0.1 } # expect CW263
+	modifir = { special_project_speed_factor = 0.1 } # expect CW262
+}

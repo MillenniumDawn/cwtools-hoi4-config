@@ -1,0 +1,6 @@
+AAA = {
+	add_political_power = 10
+}
+BBB = {
+	add_politcal_power = 10 # expect CW263
+}

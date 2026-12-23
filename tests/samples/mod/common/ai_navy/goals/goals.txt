@@ -1,0 +1,13 @@
+sample_goal = {
+	objective_type = convoy_raiding
+	available_for = { AAA }
+	min_priority = 10
+	max_priority = 100
+}
+
+sample_goal_mistakes = {
+	objective_type = convoy_raidng # expect CW240
+	min_priority = low # expect CW240
+	max_priority = 100
+	available_fro = { AAA } # expect CW262
+}
