@@ -722,15 +722,15 @@ alias[effect:operative_leader_event] = {
 
 	### The number of hours to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	hours = variable_field[1..24]
+	hours = variable_field[0..inf]
 
 	### The number of days to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	days = variable_field[1..31]
+	days = variable_field[0..inf]
 
 	### The number of months to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	months = variable_field[1..12]
+	months = variable_field[0..inf]
 
 	### A random amount of hours to be added to the delay before firing, from 0 up to but not including random_hours.
 	## cardinality = 0..1

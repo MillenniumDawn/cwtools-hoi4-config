@@ -1143,15 +1143,15 @@ on_action = {
 	# ------------ International Market on actions ------------
 
 	## cardinality = 0..inf
-	## replace_scope = { ROOT = contract this = contract }
+	## replace_scope = { ROOT = purchase_contract this = purchase_contract }
 	on_contract_started = single_alias_right[on_action_effect]
 
 	## cardinality = 0..inf
-	## replace_scope = { ROOT = contract this = contract }
+	## replace_scope = { ROOT = purchase_contract this = purchase_contract }
 	on_contract_finished = single_alias_right[on_action_effect]
 
 	## cardinality = 0..inf
-	## replace_scope = { ROOT = contract this = contract }
+	## replace_scope = { ROOT = purchase_contract this = purchase_contract }
 	on_contract_cancelled = single_alias_right[on_action_effect]
 
 	# ------------taog on actions ------------
