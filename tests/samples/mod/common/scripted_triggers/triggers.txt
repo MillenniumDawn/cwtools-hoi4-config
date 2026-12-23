@@ -1,0 +1,89 @@
+sample_trigger = {
+	has_war = yes
+	has_idea = sample_idea
+	has_country_flag = sample_flag
+	has_political_power > 50
+	NOT = { tag = AAA }
+	amount_taken_ideas = {
+		amount > 1
+		slots = { political_advisor }
+	}
+	any_owned_state = {
+		is_core_of = ROOT
+		arms_factory > 1
+	}
+}
+
+# Contents are triggers, not effects (#1)
+sample_faction_leader = {
+	faction_leader = {
+		tag = AAA
+		has_war_with = ROOT
+		has_country_flag = sample_flag
+	}
+}
+
+# Fields HOI4 1.20 accepts (#2)
+sample_trigger_fields = {
+	any_owned_state = {
+		free_building_slots = {
+			building = arms_factory
+			size > 1
+			include_locked = yes
+			include_constructions = yes
+		}
+		any_province_building_level = {
+			province = {
+				all_provinces = yes
+				limit_to_victory_point = yes
+			}
+			building = bunker
+			level > 1
+		}
+	}
+	any_state_of = {
+		target = { 1 }
+		count = 2
+		is_coastal = yes
+	}
+	any_country_of = {
+		target = { AAA BBB }
+		count = 2
+		has_war = yes
+	}
+	any_country_with_original_tag_of = {
+		target = { AAA }
+		count = 2
+		has_war = yes
+	}
+	any_other_country_of = {
+		target = { AAA BBB }
+		count = 2
+		has_war = yes
+	}
+	custom_override_tooltip = {
+		tooltip = sample_text
+		not_tooltip = sample_text
+		has_war = yes
+	}
+	has_army_manpower = { size > sample_variable }
+}
+
+sample_trigger_mistakes = {
+	has_waar = yes # expect CW263
+	has_war = maybe # expect CW240
+	has_opinion_modifier = missing_opinion # expect CW500
+	add_political_power = 10 # expect CW263
+	any_owned_state = {
+		has_war = yes # expect CW104
+	}
+	faction_leader = {
+		add_political_power = 10 # expect CW263
+	}
+	has_army_manpower = { } # expect CW242
+	any_country_of = {
+		target = { AAA }
+		cuont = 2 # expect CW263
+		has_war = yes
+	}
+}

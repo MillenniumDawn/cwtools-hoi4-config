@@ -1,0 +1,47 @@
+focus_tree = {
+	id = sample_text
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = AAA
+		}
+	}
+	default = no
+
+	focus = {
+		id = sample_first
+		icon = GFX_sample
+		cost = 5
+		x = 0
+		y = 0
+		completion_reward = { add_political_power = 10 }
+	}
+
+	focus = {
+		id = sample_second
+		icon = GFX_sample
+		cost = 5
+		x = 0
+		y = 1
+		relative_position_id = sample_first
+		prerequisite = { focus = sample_first }
+		available = { has_war = no }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.05 }
+	}
+
+	focus = {
+		id = sample_mistakes
+		icon = GFX_missing # expect CW500
+		cost = cheap # expect CW240
+		x = 1
+		y = 1
+		relative_position_id = missing_focus # expect CW500
+		prerequisite = { focus = missing_focus } # expect CW500
+		availible = { has_war = no } # expect CW262
+		available = { add_political_power = 10 } # expect CW263
+		completion_reward = { has_war = yes } # expect CW263
+	}
+}

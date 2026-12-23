@@ -1,0 +1,47 @@
+sample_effect = {
+	add_political_power = 10
+	add_political_power = sample_variable
+	add_stability = 0.05
+	set_country_flag = sample_flag
+	set_country_flag = {
+		flag = sample_flag
+		value = 1
+		days = 30
+	}
+	add_ideas = sample_idea
+	country_event = { id = sample.1 days = 3 }
+	country_event = sample.1
+	custom_effect_tooltip = sample_text
+	every_owned_state = {
+		limit = { is_core_of = ROOT }
+		add_building_construction = {
+			type = arms_factory
+			level = 1
+			instant_build = yes
+		}
+	}
+	if = {
+		limit = { has_war = yes }
+		add_war_support = 0.1
+	}
+	else = {
+		add_war_support = -0.1
+	}
+}
+
+sample_effect_mistakes = {
+	add_politcal_power = 10 # expect CW263
+	add_opinion_modifier = { target = AAA modifier = missing_opinion } # expect CW500
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 1 prodcer = AAA } # expect CW263
+	set_politics = { ruling_party = democratic elections_allowed = maybe } # expect CW240
+	add_opinion_modifier = { target = AAA } # expect CW242
+	has_war = yes # expect CW263
+	every_owned_state = {
+		add_political_power = 10 # expect CW105
+		add_building_construction = {
+			type = arms_factory
+			level = 1
+			instant_build = maybe # expect CW240
+		}
+	}
+}

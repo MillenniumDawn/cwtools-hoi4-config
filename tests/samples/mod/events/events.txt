@@ -1,0 +1,42 @@
+add_namespace = sample
+
+country_event = {
+	id = sample.1
+	title = sample_text
+	desc = sample_text
+	picture = GFX_sample
+	is_triggered_only = yes
+	trigger = { has_war = no }
+	immediate = { sample_effect = yes }
+	option = {
+		name = sample_text
+		ai_chance = { base = 1 }
+		country_event = base.1
+	}
+}
+
+state_event = {
+	id = sample.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		add_manpower = 100
+		owner = { add_political_power = 10 }
+	}
+}
+
+country_event = {
+	id = sample.3
+	title = missing_text # expect CW100
+	desc = sample_text
+	picture = GFX_missing # expect CW500
+	is_triggered_only = yes
+	is_trigered_only = yes # expect CW263
+	timeout_days = soon # expect CW240
+	trigger = { add_political_power = 10 } # expect CW263
+	immediate = { sample_trigger = yes } # expect CW267
+	option = {
+		name = sample_text
+		ad_chance = { factor = 1 } # expect CW262
+	}
+}

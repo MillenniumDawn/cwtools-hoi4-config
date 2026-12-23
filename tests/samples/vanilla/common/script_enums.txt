@@ -1,0 +1,6 @@
+script_enum_equipment_category = {
+	infantry
+}
+script_enum_advisor_slot_type = {
+	political_advisor
+}
