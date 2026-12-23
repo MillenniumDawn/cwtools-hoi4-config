@@ -43,6 +43,18 @@ jobs:
         # A warning is a directive the CLI could not read, so the rule checks less than it says.
         run: cwtools rules Config --report-type github --fail-on warning
 
+      - name: Check the sample mod
+        run: python3 tests/test_samples.py
+
+      - name: Compare the rules with the script documentation
+        run: |
+          failed=0
+          for test in tests/test_check_*.py; do
+            echo "$test"
+            python3 "$test" || failed=1
+          done
+          exit $failed
+
       # Text files only: the images, models and sounds are several GB and do not
       # change what a scan without the base game reports.
       - name: Check out Millennium Dawn

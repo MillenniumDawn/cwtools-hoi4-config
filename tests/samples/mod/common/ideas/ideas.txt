@@ -1,0 +1,37 @@
+ideas = {
+	country = {
+		sample_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				# Decimals are fine here (#4)
+				democratic_acceptance = 0.1
+				country_resource_cost_oil = -0.05
+				# Intelligence operation modifiers (#3)
+				operation_infiltrate_cost = 0.1
+				operation_infiltrate_risk = 0.1
+				operation_risk = 0.1
+				operation_steal_tech_outcome = 0.1
+				operation_steal_tech_risk = 0.1
+				target_sabotage_cost = 0.1
+				target_sabotage_risk = 0.1
+			}
+			on_add = { add_political_power = 10 }
+		}
+
+		sample_idea_mistakes = {
+			removal_cost = cheap # expect CW240
+			remuval_cost = -1 # expect CW263
+			allowed = { add_political_power = 10 } # expect CW263
+			modifier = {
+				stability_facto = 0.05 # expect CW263
+				democratic_acceptance = high # expect CW240
+				# The game rejects these two (#3)
+				operation_steal_tech_cost = 0.1 # expect CW263
+				target_sabotage_outcome = 0.1 # expect CW263
+			}
+			on_add = { has_war = yes } # expect CW263
+		}
+	}
+}

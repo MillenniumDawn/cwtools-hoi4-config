@@ -1,0 +1,33 @@
+sample_category = {
+	sample_decision = {
+		icon = GFX_sample
+		name = sample_text
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		available = { has_war = no }
+		modifier = { stability_factor = 0.05 }
+		complete_effect = { add_political_power = 10 }
+		remove_effect = { add_stability = 0.05 }
+		ai_will_do = { factor = 1 }
+	}
+
+	sample_mission = {
+		icon = GFX_sample
+		name = sample_text
+		days_mission_timeout = 30
+		activation = { has_war = no }
+		available = { has_war = yes }
+		timeout_effect = { add_stability = -0.05 }
+	}
+
+	sample_decision_mistakes = {
+		icon = GFX_sample
+		name = sample_text
+		fire_only_once = maybe # expect CW240
+		avialable = { has_war = no } # expect CW262
+		available = { add_political_power = 10 } # expect CW263
+		complete_effect = { has_war = yes } # expect CW263
+		ai_will_do = { facter = 1 } # expect CW263
+	}
+}

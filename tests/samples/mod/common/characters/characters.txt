@@ -1,0 +1,50 @@
+characters = {
+	sample_character = {
+		name = sample_text
+		portraits = {
+			civilian = { large = GFX_sample }
+			army = { small = GFX_sample }
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "2050.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sample_advisor
+			allowed = { tag = AAA }
+			traits = { }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
+			traits = { base_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	sample_character_mistakes = {
+		name = sample_text
+		portraits = {
+			civilian = { large = GFX_missing } # expect CW500
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sample_advisor_mistakes
+			alowed = { tag = AAA } # expect CW262
+			available = { add_political_power = 10 } # expect CW263
+			cost = cheap # expect CW240
+		}
+		corps_commander = {
+			skill = high # expect CW240
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+		}
+	}
+}
