@@ -20,7 +20,7 @@ EXPECT = re.compile(r"# expect((?: CW\d+)+)\s*$")
 def expected_findings():
     expected = Counter()
     for path in sorted((SAMPLES / "mod").rglob("*.txt")):
-        file = path.relative_to(SAMPLES).as_posix()
+        file = path.relative_to(ROOT).as_posix()
         before = expected.total()
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if match := EXPECT.search(line):
@@ -38,11 +38,13 @@ def reported_findings(cwtools):
         config, report = Path(temp, "empty.toml"), Path(temp, "report.json")
         config.touch()
         subprocess.run(
-            [cwtools, "validate", "--quiet", "--game", "hoi4", "--directory", "mod"]
-            + ["--vanilla", "vanilla", "--no-vanilla-cache"]
+            [cwtools, "validate", "--quiet", "--game", "hoi4"]
+            + ["--directory", SAMPLES / "mod"]
+            + ["--vanilla", SAMPLES / "vanilla", "--no-vanilla-cache"]
             + ["--rules", ROOT / "Config", "--config", config, "--fail-on", "none"]
             + ["--report-type", "json-detailed", "--output-file", report],
-            cwd=SAMPLES,
+            # The report names files relative to the workspace on GitHub, else to this.
+            cwd=ROOT,
             check=True,
         )
         rows = json.loads(report.read_text(encoding="utf-8"))["diagnostics"]
@@ -65,10 +67,9 @@ def main():
         for key in (expected - reported).elements()
     ]
     for (file, line, _), text in sorted(problems):
-        path = f"tests/samples/{file}"
-        print(f"{path}:{line}: {text}")
+        print(f"{file}:{line}: {text}")
         if os.environ.get("GITHUB_ACTIONS"):
-            print(f"::error file={path},line={line}::{text}")
+            print(f"::error file={file},line={line}::{text}")
     if problems:
         sys.exit(f"{len(problems)} differences from the samples")
     print(f"All {expected.total()} expected findings were reported, and no others.")
