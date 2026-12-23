@@ -1,0 +1,104 @@
+types = {
+	type[ai_navy_goal] = {
+		path = "game/common/ai_navy/goals"
+	}
+	type[ai_navy_fleet] = {
+		path = "game/common/ai_navy/fleet"
+	}
+	type[ai_navy_taskforce] = {
+		path = "game/common/ai_navy/taskforce"
+	}
+}
+
+ai_navy_goal = {
+	### The operation the AI uses its navy for.
+	objective_type = enum[ai_navy_objective_types]
+	### If present, only these countries use the goal.
+	## cardinality = 0..1
+	available_for = {
+		## cardinality = 0..inf
+		enum[country_tags]
+	}
+	### If present, these countries do not use the goal.
+	## cardinality = 0..1
+	blocked_for = {
+		## cardinality = 0..inf
+		enum[country_tags]
+	}
+	### Score of an objective with importance 0.
+	min_priority = float
+	### Score of an objective with importance 1.
+	max_priority = float
+}
+
+ai_navy_fleet = {
+	## cardinality = 0..1
+	required_taskforces = {
+		## cardinality = 0..inf
+		<ai_navy_taskforce> = int[0..inf]
+	}
+	## cardinality = 0..1
+	optional_taskforces = {
+		## cardinality = 0..inf
+		<ai_navy_taskforce> = int[0..inf]
+	}
+}
+
+## replace_scope = { root = country this = country }
+ai_navy_taskforce = {
+	## cardinality = 0..1
+	allowed = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	### The AI does not use the template at 0 or below.
+	## cardinality = 0..1
+	ai_will_do = {
+		## cardinality = 0..1
+		enum[base_factor] = variable_field
+		alias_name[modifier_rule] = alias_match_left[modifier_rule]
+	}
+	### Exactly one mission. The game only uses the first.
+	mission = {
+		## cardinality = 1..1
+		enum[ai_navy_missions]
+	}
+	### What the taskforce needs before it can form.
+	min_composition = {
+		## cardinality = 0..inf
+		<unit> = {
+			amount = int[0..inf]
+		}
+	}
+	### What the taskforce grows toward.
+	optimal_composition = {
+		## cardinality = 0..inf
+		<unit> = {
+			amount = int[0..inf]
+		}
+	}
+}
+
+enums = {
+	enum[ai_navy_objective_types] = {
+		naval_invasion_support
+		naval_invasion_defense
+		coast_defense
+		convoy_protection
+		convoy_raiding
+		naval_dominance
+		naval_blockade
+		mines_sweeping
+		mines_planting
+		training
+	}
+	enum[ai_navy_missions] = {
+		naval_patrol
+		naval_strike
+		convoy_raiding
+		convoy_escort
+		mines_planting
+		mines_sweeping
+		training
+		naval_invasion_support
+	}
+}

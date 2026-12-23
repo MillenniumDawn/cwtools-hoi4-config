@@ -1,0 +1,95 @@
+types = {
+	type[scripted_diplomatic_action] = {
+		path = "game/common/scripted_diplomatic_actions"
+		skip_root_key = scripted_diplomatic_actions
+	}
+}
+
+### ROOT is the country that sends the action, THIS is the country that receives it.
+## replace_scope = { root = country this = country from = country }
+scripted_diplomatic_action = {
+	## cardinality = 0..1
+	allowed = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	## cardinality = 0..1
+	visible = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	## cardinality = 0..1
+	selectable = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	### Whether the action can be sent once it is open.
+	## cardinality = 0..1
+	can_be_sent = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+
+	### Political power cost.
+	## cardinality = 0..1
+	cost = variable_field
+	## cardinality = 0..1
+	command_power = variable_field
+	## cardinality = 0..1
+	requires_acceptance = bool
+	## cardinality = 0..1
+	show_acceptance_on_action_button = bool
+	### Frame of the icon.
+	## cardinality = 0..1
+	icon = int
+
+	## cardinality = 0..1
+	send_description = localisation
+	## cardinality = 0..1
+	receive_description = localisation
+	## cardinality = 0..1
+	accept_title = localisation
+	## cardinality = 0..1
+	accept_description = localisation
+	## cardinality = 0..1
+	reject_title = localisation
+	## cardinality = 0..1
+	reject_description = localisation
+
+	### Scripted GUI shown to the sender.
+	## cardinality = 0..1
+	send_scripted_gui = <scripted_gui>
+	### Scripted GUI shown to the receiver.
+	## cardinality = 0..1
+	receive_scripted_gui = <scripted_gui>
+
+	## cardinality = 0..1
+	on_sent_effect = {
+		alias_name[effect] = alias_match_left[effect]
+	}
+	## cardinality = 0..1
+	reset_send_effect = {
+		alias_name[effect] = alias_match_left[effect]
+	}
+	## cardinality = 0..1
+	complete_effect = {
+		alias_name[effect] = alias_match_left[effect]
+	}
+	## cardinality = 0..1
+	reject_effect = {
+		alias_name[effect] = alias_match_left[effect]
+	}
+
+	### Reasons for the AI to accept. The game shows each one by its name.
+	## cardinality = 0..1
+	ai_acceptance = {
+		## cardinality = 0..inf
+		scalar = {
+			## cardinality = 0..1
+			enum[base_factor] = variable_field
+			alias_name[modifier_rule] = alias_match_left[modifier_rule]
+		}
+	}
+	## cardinality = 0..1
+	ai_desire = {
+		## cardinality = 0..1
+		enum[base_factor] = variable_field
+		alias_name[modifier_rule] = alias_match_left[modifier_rule]
+	}
+}
