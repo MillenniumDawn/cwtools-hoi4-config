@@ -243,15 +243,15 @@ alias[effect:country_event] = {
 
 	### The number of hours to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	hours = variable_field[1..24]
+	hours = variable_field[0..inf]
 
 	### The number of days to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	days = variable_field[1..31]
+	days = variable_field[0..inf]
 
 	### The number of months to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	months = variable_field[1..12]
+	months = variable_field[0..inf]
 
 	### A random amount of hours to be added to the delay before firing, from 0 up to but not including random_hours.
 	## cardinality = 0..1
@@ -293,15 +293,15 @@ alias[effect:state_event] = {
 
 	### The number of hours to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	hours = variable_field[1..24]
+	hours = variable_field[0..inf]
 
 	### The number of days to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	days = variable_field[1..31]
+	days = variable_field[0..inf]
 
 	### The number of months to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	months = variable_field[1..12]
+	months = variable_field[0..inf]
 
 	### A random amount of hours to be added to the delay before firing, from 0 up to but not including random_hours.
 	## cardinality = 0..1
@@ -1087,15 +1087,15 @@ alias[effect:news_event] = {
 
 	### The number of hours to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	hours = variable_field[1..24]
+	hours = variable_field[0..inf]
 
 	### The number of days to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	days = variable_field[1..31]
+	days = variable_field[0..inf]
 
 	### The number of months to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	months = variable_field[1..12]
+	months = variable_field[0..inf]
 
 	### A random amount of hours to be added to the delay before firing, from 0 up to but not including random_hours.
 	## cardinality = 0..1
@@ -1505,12 +1505,9 @@ alias[effect:diplomatic_relation] = {
 	active = bool
 }
 
-### Shows just tooltip of effects.
+### Shows just tooltip of effects. You can show unit leader event names via 'country_event'.
 ## scope = any
 alias[effect:effect_tooltip] = {
-	### You can show unit leader event names in effect_tooltip via 'country_event'
-	## cardinality = 0..1
-	country_event = <event.unit_leader_event>
 	alias_name[effect] = alias_match_left[effect]
 }
 
@@ -1536,6 +1533,10 @@ alias[effect:add_resource] = {
 ## severity = info
 ## scope = country
 alias[effect:remove_unit_leader] = value[unit_leader_ids]
+
+### Remove this character's unit leader role.
+## scope = { character unit_leader }
+alias[effect:remove_unit_leader] = yes
 
 ### Add time limited idea to country idea, supports days/months/years.
 ## scope = country
@@ -1813,7 +1814,7 @@ alias[effect:create_equipment_variant] = {
 		enum[module_slots] = empty
 	}
 	## cardinality = 0..1
-	obsolete = yes
+	obsolete = bool
 	### Default no. Marks all older (non-chassis) equipment variants as obsolete as long as the following matches: Archetype, niche, mission set (for planes).
 	## cardinality = 0..1
 	mark_older_equipment_obsolete = bool
@@ -2674,15 +2675,15 @@ alias[effect:unit_leader_event] = {
 
 	### The number of hours to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	hours = variable_field[1..24]
+	hours = variable_field[0..inf]
 
 	### The number of days to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	days = variable_field[1..31]
+	days = variable_field[0..inf]
 
 	### The number of months to wait before firing the event. Note: hours, days, and months can all be used and will simply be added together.
 	## cardinality = 0..1
-	months = variable_field[1..12]
+	months = variable_field[0..inf]
 
 	### A random amount of hours to be added to the delay before firing, from 0 up to but not including random_hours.
 	## cardinality = 0..1
@@ -3636,7 +3637,7 @@ alias[effect:add_ai_strategy] = {
 ## scope = country
 alias[effect:add_ai_strategy] = {
 	type = intelligence_agency_branch_desire_factor
-	id = enum[intel_branches]
+	id = <intelligence_agency_branch>
 	value = int
 }
 

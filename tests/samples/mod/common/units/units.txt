@@ -1,0 +1,26 @@
+sub_units = {
+	sample_recon = {
+		sprite = infantry
+		active = yes
+		map_icon_category = infantry
+		priority = 1
+		ai_priority = 1
+		group = support
+		type = { infantry }
+		# A group name, not a unit
+		same_support_type = sample_recon_group
+		need = { infantry_equipment = 10 }
+	}
+
+	sample_recon_mistakes = {
+		sprite = infantry
+		active = yes
+		map_icon_category = infantry
+		priority = first # expect CW240
+		ai_priority = 1
+		group = support
+		type = { infantry }
+		same_suport_type = sample_recon_group # expect CW263
+		need = { infantry_equipment = 10 }
+	}
+}

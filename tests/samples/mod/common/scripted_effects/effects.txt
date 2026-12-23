@@ -11,6 +11,11 @@ sample_effect = {
 	add_ideas = sample_idea
 	country_event = { id = sample.1 days = 3 }
 	country_event = sample.1
+	# Delays can be longer than a month, or none
+	country_event = { id = sample.1 days = 365 }
+	country_event = { id = sample.1 hours = 0 }
+	news_event = { id = sample.1 months = 24 }
+	effect_tooltip = { country_event = { id = sample.1 days = 3 } }
 	custom_effect_tooltip = sample_text
 	every_owned_state = {
 		limit = { is_core_of = ROOT }
@@ -29,7 +34,33 @@ sample_effect = {
 	}
 }
 
+sample_effect_fields = {
+	every_character = { remove_unit_leader = yes }
+	create_equipment_variant = {
+		name = "Sample"
+		type = infantry_equipment
+		upgrades = { }
+		obsolete = no
+	}
+	add_ai_strategy = {
+		type = intelligence_agency_branch_desire_factor
+		id = branch_sample
+		value = 10
+	}
+	add_unit_bonus = {
+		infantry = {
+			soft_attack = 0.1
+			name = sample_text
+		}
+	}
+}
+
 sample_effect_mistakes = {
+	add_ai_strategy = {
+		type = intelligence_agency_branch_desire_factor
+		id = branch_missing # expect CW500
+		value = 10
+	}
 	add_politcal_power = 10 # expect CW263
 	add_opinion_modifier = { target = AAA modifier = missing_opinion } # expect CW500
 	add_equipment_to_stockpile = { type = infantry_equipment amount = 1 prodcer = AAA } # expect CW263
