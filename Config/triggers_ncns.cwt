@@ -624,7 +624,7 @@ alias[trigger:is_leading_army_in_province] = {
 ## scope = { country }
 alias[trigger:has_mastery_level] = {
 	amount = int #TODO check values and variable support
-	subdoctrine = <subdoctrine>
+	sub_doctrine = <subdoctrine>
 }
 
 ### Checks if the country's faction has a specific active rule

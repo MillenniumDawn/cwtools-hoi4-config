@@ -18,6 +18,7 @@ enums = {
 		"No Compromise, No Surrender"
 		"Peace For Our Time"
 		"Thunder at Our Gates"
+		"To The Bitter End"
 	}
 
 	enum[tech_bonus] = {

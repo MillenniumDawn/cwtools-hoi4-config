@@ -53,6 +53,27 @@ sample_effect_fields = {
 			name = sample_text
 		}
 	}
+	# A template can have a localisation key instead of a name
+	division_template = {
+		localization_key = sample_text
+		is_army_hq = yes
+		regiments = { }
+	}
+	generate_character = {
+		token_base = sample_generated
+		name = sample_text
+		gender = female
+		navy_leader = {
+			traits = { base_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 1
+			coordination_skill = 1
+			legacy_id = 1
+			visible = { NOT = { tag = AAA } }
+		}
+	}
 }
 
 sample_effect_mistakes = {
@@ -60,6 +81,18 @@ sample_effect_mistakes = {
 		type = intelligence_agency_branch_desire_factor
 		id = branch_missing # expect CW500
 		value = 10
+	}
+	generate_character = {
+		token_base = sample_generated_mistakes
+		gender = femal # expect CW240
+		navy_leader = {
+			skill = high # expect CW240
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 1
+			coordination_skill = 1
+			planning_skill = 1 # expect CW263
+		}
 	}
 	add_politcal_power = 10 # expect CW263
 	add_opinion_modifier = { target = AAA modifier = missing_opinion } # expect CW500

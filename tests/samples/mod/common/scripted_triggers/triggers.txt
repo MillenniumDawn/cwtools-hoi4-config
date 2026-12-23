@@ -71,6 +71,11 @@ sample_trigger_fields = {
 		has_war = yes
 	}
 	has_army_manpower = { size > sample_variable }
+	has_dlc = "To The Bitter End"
+	has_mastery_level = {
+		amount = 2
+		sub_doctrine = sample_subdoctrine
+	}
 }
 
 sample_trigger_mistakes = {
@@ -85,6 +90,8 @@ sample_trigger_mistakes = {
 		add_political_power = 10 # expect CW263
 	}
 	has_army_manpower = { } # expect CW242
+	has_dlc = "To The Biter End" # expect CW240
+	has_mastery_level = { amount = 2 sub_doctrine = missing_subdoctrine } # expect CW500
 	any_country_of = {
 		target = { AAA }
 		cuont = 2 # expect CW263
