@@ -1,0 +1,9 @@
+sample_fleet = {
+	required_taskforces = { sample_taskforce = 1 }
+	optional_taskforces = { sample_taskforce = 2 }
+}
+
+sample_fleet_mistakes = {
+	required_taskforces = { missing_taskforce = 1 } # expect CW263
+	optional_taskforces = { sample_taskforce = few } # expect CW240
+}

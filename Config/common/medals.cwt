@@ -1,0 +1,43 @@
+types = {
+	type[career_medal] = {
+		path = "game/common/medals"
+		skip_root_key = medals
+	}
+}
+
+career_medal = {
+	name = localisation
+	description = localisation
+	### Frames of the ribbon sprite layers.
+	frames = {
+		## cardinality = 1..inf
+		int
+	}
+	### Tints of the ribbon sprite layers.
+	colors = {
+		## cardinality = 1..inf
+		{
+			bronze = {
+				## cardinality = 3..4
+				float
+			}
+			silver = {
+				## cardinality = 3..4
+				float
+			}
+			gold = {
+				## cardinality = 3..4
+				float
+			}
+		}
+	}
+	## cardinality = 0..1
+	debug = {
+		## cardinality = 0..inf
+		scalar
+	}
+	### The career profile checks for each tier. They are not documented, so they are not checked.
+	bronze = ignore_field
+	silver = ignore_field
+	gold = ignore_field
+}

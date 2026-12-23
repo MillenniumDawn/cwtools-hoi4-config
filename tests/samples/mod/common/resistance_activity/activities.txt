@@ -1,0 +1,17 @@
+sample_activity = {
+	available = { is_core_of = AAA }
+	weight = { base = 1 }
+	max_amount = 1
+	duration = 30
+	effect = { add_manpower = -10 }
+	alert_text = sample_text
+}
+
+sample_activity_mistakes = {
+	# The scope is the state
+	available = { has_war = yes } # expect CW104
+	effect = { add_political_power = 1 } # expect CW105
+	duration = long # expect CW240
+	alert_text = missing_text # expect CW100
+	max_amout = 1 # expect CW263
+}

@@ -1,0 +1,6 @@
+sub_units = {
+	base_ship = {
+		map_icon_category = ship
+		type = { screen_ship }
+	}
+}

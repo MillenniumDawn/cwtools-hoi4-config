@@ -1,0 +1,15 @@
+types = {
+	type[timed_activity] = {
+		path = "game/common/timed_activities"
+	}
+}
+
+timed_activity = {
+	## cardinality = 0..1
+	equipment_need = {
+		## cardinality = 0..inf
+		<equipment> = float
+		## cardinality = 0..inf
+		enum[equipment_category] = float
+	}
+}

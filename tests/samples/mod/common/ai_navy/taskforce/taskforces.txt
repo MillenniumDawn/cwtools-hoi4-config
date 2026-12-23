@@ -1,0 +1,16 @@
+sample_taskforce = {
+	allowed = { tag = AAA }
+	ai_will_do = { factor = 1 }
+	keep_updated = yes
+	mission = { convoy_raiding }
+	min_composition = { base_ship = { amount = 1 role = 4 } }
+	optimal_composition = { base_ship = { amount = 4 role = 4 } }
+}
+
+sample_taskforce_mistakes = {
+	allowed = { add_political_power = 1 } # expect CW263
+	keep_updated = maybe # expect CW240
+	mission = { convoy_raidng } # expect CW242 CW264
+	min_composition = { base_ship = { amount = many } } # expect CW240
+	optimal_composition = { missing_ship = { amount = 4 } } # expect CW262
+}
