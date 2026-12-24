@@ -24,6 +24,14 @@ types = {
 		## type_key_filter = LineChartType
 		subtype[LineChartType] = { }
 	}
+	## The sprites an idea's picture names: `picture = x` is `GFX_idea_x`.
+	type[idea_picture] = {
+		path = "game/interface"
+		skip_root_key = spriteTypes
+		path_extension = .gfx
+		name_field = "name"
+		name_prefix = GFX_idea_
+	}
 	type[bitmapfonts] = {
 		path = "game/interface"
 		skip_root_key = bitmapfonts
