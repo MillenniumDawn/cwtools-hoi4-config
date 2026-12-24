@@ -17,6 +17,16 @@ types = {
 				position = { x = float y = float }
 			}
 		}	
+		subtype[equipment_icon] = {
+			show_equipment_icon = yes
+		}
+		### Drawn in the technology tree with an icon of its own.
+		## only_if_not = { doctrine equipment_icon }
+		## severity = warning
+		## required_instances = { spriteType = GFX_$_medium }
+		subtype[tree_icon] = {
+			folder = { }
+		}
 	}
 	type[tech_sharing_group] = {
 		path = "game/common/technology_sharing"

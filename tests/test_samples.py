@@ -19,7 +19,8 @@ EXPECT = re.compile(r"# expect((?: CW\d+)+)\s*$")
 
 def expected_findings():
     expected = Counter()
-    for path in sorted((SAMPLES / "mod").rglob("*.txt")):
+    script = (p for p in (SAMPLES / "mod").rglob("*") if p.suffix in {".txt", ".gui"})
+    for path in sorted(script):
         file = path.relative_to(ROOT).as_posix()
         before = expected.total()
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

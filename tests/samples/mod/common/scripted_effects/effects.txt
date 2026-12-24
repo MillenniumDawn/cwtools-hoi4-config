@@ -1,5 +1,6 @@
 sample_effect = {
 	add_political_power = 10
+	set_variable = { sample_variable = 1 }
 	add_political_power = sample_variable
 	add_stability = 0.05
 	set_country_flag = sample_flag
@@ -15,6 +16,9 @@ sample_effect = {
 	country_event = { id = sample.1 days = 365 }
 	country_event = { id = sample.1 hours = 0 }
 	country_event = { id = sample.1 random_hours = 6 random = { chance = 50 add_stability = 0.01 } }
+	# A doctrine folder's name with `_doctrine` is a category too
+	add_doctrine_cost_reduction = { name = sample_text cost_reduction = 0.5 uses = 1 category = land_doctrine }
+	add_doctrine_cost_reduction = { name = sample_text cost_reduction = 0.5 uses = 1 category = infantry_weapons }
 	news_event = { id = sample.1 months = 24 }
 	effect_tooltip = { country_event = { id = sample.1 days = 3 } }
 	custom_effect_tooltip = sample_text
@@ -98,6 +102,7 @@ sample_effect_mistakes = {
 	add_politcal_power = 10 # expect CW263
 	add_opinion_modifier = { target = AAA modifier = missing_opinion } # expect CW500
 	add_equipment_to_stockpile = { type = infantry_equipment amount = 1 prodcer = AAA } # expect CW263
+	add_equipment_to_stockpile = { type = infantry_equipmen amount = 1 } # expect CW500
 	set_politics = { ruling_party = democratic elections_allowed = maybe } # expect CW240
 	add_opinion_modifier = { target = AAA } # expect CW242
 	has_war = yes # expect CW263
