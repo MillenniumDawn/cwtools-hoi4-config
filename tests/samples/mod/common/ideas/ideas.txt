@@ -1,6 +1,7 @@
 ideas = {
 	country = {
 		sample_idea = {
+			picture = sample_army
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -21,6 +22,7 @@ ideas = {
 		}
 
 		sample_idea_mistakes = {
+			picture = GFX_idea_sample_army # expect CW500
 			removal_cost = cheap # expect CW240
 			remuval_cost = -1 # expect CW263
 			allowed = { add_political_power = 10 } # expect CW263

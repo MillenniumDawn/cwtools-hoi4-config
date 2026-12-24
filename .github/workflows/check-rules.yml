@@ -15,8 +15,8 @@ concurrency:
 env:
   # A release from https://github.com/MillenniumDawn/cwtools-vscode/releases and the
   # cwtools-linux-x64.tar.gz line of its SHA256SUMS. Change both together.
-  CWTOOLS_VERSION: v4.2.0
-  CWTOOLS_SHA256: 681c5c4df8c38827858b240cf3458a3f238b32a094298209b13b1450ed55d40b
+  CWTOOLS_VERSION: v4.2.1
+  CWTOOLS_SHA256: 50dc52ffd8e9666eed4ed35b366e352ecbf2b7089cca462218bfabb7d0bfc5ab
 
 jobs:
   check:

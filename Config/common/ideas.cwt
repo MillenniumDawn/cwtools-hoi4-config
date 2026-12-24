@@ -54,7 +54,7 @@ ideas = {
 				alias_name[trigger] = alias_match_left[trigger]
 			}
 			## cardinality = 0..1
-			picture = scalar
+			picture = <idea_picture>
 			## cardinality = 0..1
 			cost = int
 			## cardinality = 0..1
@@ -181,7 +181,7 @@ ideas = {
 				alias_name[trigger] = alias_match_left[trigger]
 			}
 			## cardinality = 0..1
-			picture = scalar
+			picture = <idea_picture>
 			## cardinality = 0..1
 			cost = int
 			## cardinality = 0..1
@@ -311,7 +311,7 @@ ideas = {
 				alias_name[trigger] = alias_match_left[trigger]
 			}
 			## cardinality = 0..1
-			picture = scalar
+			picture = <idea_picture>
 			## cardinality = 0..1
 			cost = int
 			## cardinality = 0..1
