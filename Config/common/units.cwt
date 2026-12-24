@@ -76,6 +76,8 @@ unit = {
 		rangers = bool
 		## cardinality = 0..1
 		is_artillery_brigade = bool
+		## cardinality = 0..1
+		regimental = bool
 
 		## cardinality = 0..1
 		### use this equipment for speed
@@ -145,7 +147,7 @@ unit = {
 		### A group name shared by the units, such as recon or maintenance. It does not have to be a unit.
 		same_support_type = scalar
 
-		## cardinality = 0..1
+		## cardinality = 0..inf
 		battalion_mult = single_alias_right[battalion_mult]
 	}
 	subtype[ship_unit] = {
