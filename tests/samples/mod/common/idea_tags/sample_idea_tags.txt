@@ -1,0 +1,15 @@
+idea_categories = {
+	sample_staff = {
+		hidden = yes
+		character_slot = sample_staff
+		politics_tab = no
+		cost = 150
+		removal_cost = 0
+	}
+
+	sample_staff_mistakes = {
+		character_slot = sample_staff_mistakes
+		politics_tab = never # expect CW240
+		politic_tab = no # expect CW263
+	}
+}

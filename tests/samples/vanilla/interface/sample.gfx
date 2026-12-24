@@ -4,6 +4,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/sample.dds"
 	}
 	spriteType = {
+		name = "GFX_sample_technology_medium"
+		texturefile = "gfx/interface/sample.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_sample_army"
 		texturefile = "gfx/interface/ideas/sample_army.dds"
 	}

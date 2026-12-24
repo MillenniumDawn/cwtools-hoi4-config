@@ -263,6 +263,9 @@ alias[gui:buttonType] = {
     alias_name[gui_localization] = alias_match_left[gui_localization]
     ## cardinality = 0..inf
     shortcut = scalar
+    ### The name of a key binding that players can change.
+    ## cardinality = 0..1
+    keybind = scalar
     ## cardinality = 0..1
     hint_tag = localization
     alias_name[gui_sound] = alias_match_left[gui_sound]
