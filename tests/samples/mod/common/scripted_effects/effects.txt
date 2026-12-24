@@ -1,5 +1,6 @@
 sample_effect = {
 	add_political_power = 10
+	set_variable = { sample_variable = 1 }
 	add_political_power = sample_variable
 	add_stability = 0.05
 	set_country_flag = sample_flag
@@ -97,6 +98,7 @@ sample_effect_mistakes = {
 	add_politcal_power = 10 # expect CW263
 	add_opinion_modifier = { target = AAA modifier = missing_opinion } # expect CW500
 	add_equipment_to_stockpile = { type = infantry_equipment amount = 1 prodcer = AAA } # expect CW263
+	add_equipment_to_stockpile = { type = infantry_equipmen amount = 1 } # expect CW500
 	set_politics = { ruling_party = democratic elections_allowed = maybe } # expect CW240
 	add_opinion_modifier = { target = AAA } # expect CW242
 	has_war = yes # expect CW263
