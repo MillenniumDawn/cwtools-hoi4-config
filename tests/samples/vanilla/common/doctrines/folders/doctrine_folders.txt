@@ -1,0 +1,4 @@
+land = {
+	name = "land_doctrine_folder"
+	ledger = army
+}
