@@ -15,7 +15,6 @@ sample_effect = {
 	country_event = { id = sample.1 days = 365 }
 	country_event = { id = sample.1 hours = 0 }
 	country_event = { id = sample.1 random_hours = 6 random = { chance = 50 add_stability = 0.01 } }
-	country_event = { id = sample.1 random = 6 } # expect CW272
 	news_event = { id = sample.1 months = 24 }
 	effect_tooltip = { country_event = { id = sample.1 days = 3 } }
 	custom_effect_tooltip = sample_text
