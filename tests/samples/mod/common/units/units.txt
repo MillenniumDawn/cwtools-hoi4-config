@@ -11,6 +11,22 @@ sub_units = {
 		same_support_type = sample_recon_group
 		required_dlc = { "Thunder at Our Gates" "La Resistance" }
 		need = { infantry_equipment = 10 }
+		battalion_mult = { category = category_light_infantry soft_attack = 0.05 }
+		battalion_mult = { category = category_army hard_attack = 0.1 }
+	}
+
+	# A headquarters battalion
+	sample_hq_infantry = {
+		sprite = infantry
+		active = yes
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		group = infantry
+		type = { infantry }
+		regimental = no
+		allow_in_army_hq = yes
+		need = { infantry_equipment = 10 }
 	}
 
 	sample_recon_mistakes = {
