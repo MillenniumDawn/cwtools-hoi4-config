@@ -319,8 +319,6 @@ ai_equipment_design_group = {
 
 			### The equipment archetype or equipment type that the variant must use to match.
 			type = <equipment>
-			type = value[nsb_armor_variants]
-			type = value[bba_air_variants]
 			type = enum[md_unique_dupe_archetypes] 	# TODO: Remove this once we have  system for creating custom duplicate archetype things
 			type = enum[equipment_bonus_type]
 
