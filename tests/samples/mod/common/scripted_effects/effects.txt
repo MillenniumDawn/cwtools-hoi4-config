@@ -15,6 +15,7 @@ sample_effect = {
 	# Delays can be longer than a month, or none
 	country_event = { id = sample.1 days = 365 }
 	country_event = { id = sample.1 hours = 0 }
+	country_event = { id = sample.1 random_hours = 6 random = { chance = 50 add_stability = 0.01 } }
 	# A doctrine folder's name with `_doctrine` is a category too
 	add_doctrine_cost_reduction = { name = sample_text cost_reduction = 0.5 uses = 1 category = land_doctrine }
 	add_doctrine_cost_reduction = { name = sample_text cost_reduction = 0.5 uses = 1 category = infantry_weapons }
