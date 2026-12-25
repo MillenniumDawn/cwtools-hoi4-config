@@ -165,7 +165,7 @@ alias[effect:complete_special_project] = value[variable]
 ## scope = country
 alias[effect:complete_special_project] = {
     # project, scientist, state accepts variables and keywords.
-    project =  scope[project].
+    project =  scope[project]
     project =  value[variable]
 	## cardinality = 0..1
     scientist = <character> # Optional if no iteration_output, default to current scientists on the project if active otherwise to none
