@@ -223,7 +223,7 @@ alias[effect:every_neighbor_country] = single_alias_right[every_effect_clause]
 alias[effect:random_neighbor_country] = single_alias_right[random_effect_clause]
 
 
-### Executes children effects on random enemy country that fulfills the "limit" trigger.
+### Executes children effects on every enemy country of the country in scope (or "random_select_amount" of random countries if specified) that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = country
 alias[effect:every_enemy_country] = single_alias_right[every_effect_clause]
@@ -861,10 +861,10 @@ alias[effect:build_railway] = {
 	}
 	## cardinality = 0..1
 	level = int[1..5]
-	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
-	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
-	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
 	### Default no. If yes, each option will try to fallback to next one.
+	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
+	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
+	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
 	## cardinality = 0..1
 	fallback = bool
 }
@@ -898,10 +898,10 @@ alias[effect:build_railway] = {
 		## cardinality = 1..inf
 		enum[provinces]
 	}
-	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
-	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
-	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
 	### Default no. If yes, each option will try to fallback to next one.
+	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
+	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
+	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
 	## cardinality = 0..1
 	fallback = bool
 }
@@ -937,10 +937,10 @@ alias[effect:build_railway] = {
 		## cardinality = 1..inf
 		enum[provinces]
 	}
-	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
-	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
-	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
 	### Default no. If yes, each option will try to fallback to next one.
+	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
+	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
+	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
 	## cardinality = 0..1
 	fallback = bool
 }
@@ -1333,7 +1333,7 @@ alias[effect:army_experience] = value[variable]
 ## scope = country
 alias[effect:navy_experience] = variable_field
 
-### Add air experience for country.
+### Add naval experience for country.
 ## scope = country
 alias[effect:navy_experience] = value[variable]
 
@@ -1372,6 +1372,8 @@ alias[effect:break] = yes
 ### Unlocks a focus for a country.
 ## scope = country
 alias[effect:unlock_national_focus] = <focus>
+### Unlocks a focus for a country.
+## scope = country
 alias[effect:unlock_national_focus] = <shared_focus>
 
 ### Adds a limited use tech bonus.
@@ -1408,7 +1410,7 @@ alias[effect:add_doctrine_cost_reduction] = {
 	name = localisation
 }
 
-### Adds a limited use tech bonus.
+### Sets the demilitarized status for the state in scope.
 ## scope = state
 alias[effect:set_demilitarized_zone] = bool
 
@@ -1482,7 +1484,7 @@ alias[effect:set_party_rule] = {
 	desc = localisation
 }
 
-### Adds rule to country.
+### DEPRECATED: See add_relation_rule_override. Adds rule to country.
 ## scope = country
 alias[effect:set_relation_rule] = {
 	target = scope[country]
@@ -1697,13 +1699,13 @@ alias[effect:goto_state] = <state>
 ## scope = country
 alias[effect:leave_faction] = bool
 
-### Unlocks a focus for a country.
+### Completes a focus for a country.
 ## scope = country
 alias[effect:complete_national_focus] = <focus>
-### Unlocks a focus for a country.
+### Completes a focus for a country.
 ## scope = country
 alias[effect:complete_national_focus] = <shared_focus>
-### Unlocks a focus for a country.
+### Completes a focus for a country.
 ## scope = country
 alias[effect:complete_national_focus] = {
 	focus = <focus>
@@ -1731,7 +1733,7 @@ alias[effect:set_party_name] = {
 ## scope = state
 alias[effect:add_extra_state_shared_building_slots] = int_variable_field
 
-### Add opinion modifier(s) to target(s).
+### Add opinion modifier(s) from target(s) towards the country in scope, the reverse of add_opinion_modifier.
 ## scope = country
 alias[effect:reverse_add_opinion_modifier] = {
 	target = scope[country]
@@ -1760,16 +1762,22 @@ alias[effect:show_ideas_tooltip] = <idea>
 ## scope = country
 alias[effect:show_ideas_tooltip] = value[advisor_token]
 
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = <character>
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[character_token]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[variable]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[event_target]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[global_event_target]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = scope[character]
 
@@ -1862,7 +1870,7 @@ alias[effect:add_ace] = {
 	is_female = yes
 }
 
-### Executes children effects on random owned state that fulfills the "limit" trigger.
+### Executes children effects on random owned and controlled state that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = state
 alias[effect:random_owned_controlled_state] = single_alias_right[random_prio_state_effect_clause]
@@ -2761,7 +2769,7 @@ alias[effect:set_faction_name] = localisation
 ## scope = { character unit_leader }
 alias[effect:add_maneuver] = int
 
-### Adds maneuver skill to a unit leader.
+### Adds coordination skill to a unit leader.
 ## scope = { character unit_leader }
 alias[effect:add_coordination] = int
 
@@ -3795,9 +3803,11 @@ alias[effect:retire_ideology_leader] = <ideology>
 ## scope = country
 alias[effect:retire_ideology_leader] = variable_field
 
+### Plays a song for every player. The song has to be part of a music station. Use scoped_play_song to play it for one country.
 ## scope = country
 alias[effect:play_song] = scalar
 
+### Plays a song only for the player of the country in scope. The song has to be part of a music station.
 ## scope = country
 alias[effect:scoped_play_song] = scalar
 

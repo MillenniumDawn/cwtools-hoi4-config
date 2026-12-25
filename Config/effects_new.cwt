@@ -431,9 +431,7 @@ alias[effect:random_country_with_original_tag] = {
 	alias_name[effect] = alias_match_left[effect]
 }
 
-### random_country_division - Executes children effects on a random division that fulfill the "limit" trigger. tooltip=key can be added to override tooltip title
-### Supported scopes: country
-### Executes children effects on a random division that full the "limit" trigger. tooltip=key can be added to override to override tooltip title
+### Executes children effects on random division of the country in scope that fulfills the "limit" trigger.
 ## scope = { COUNTRY }
 ## push_scope = unit
 alias[effect:random_country_division] = single_alias_right[random_effect_clause]

@@ -263,7 +263,7 @@ alias[trigger:is_owned_by] = scope[country]
 ## scope = state
 alias[trigger:is_owned_by] = enum[country_tags]
 
-### Compare leader skill levels.
+### Compare leader skill level with the enemy leader's, e.g. skill_advantage > 1.
 ## scope = { unit_leader combat }
 alias[trigger:skill_advantage] = int
 
@@ -295,11 +295,11 @@ alias[trigger:has_government] = enum[sub_ideology]
 ## scope = country
 alias[trigger:has_government] = value[variable]
 
-### Does country government (ruling party) belong to ideology group.
+### Checks the ideology of the active country leader.
 ## scope = country
 alias[trigger:has_country_leader_ideology] = <ideology>
 
-### Does country government (ruling party) belong to ideology group.
+### Checks the ideology of the active country leader.
 ## scope = country
 alias[trigger:has_country_leader_ideology] = enum[sub_ideology]
 
@@ -586,7 +586,7 @@ alias[trigger:is_defender] = bool
 ## scope = combat
 alias[trigger:has_combat_modifier] = enum[combat_modifiers]
 
-### Check if defender side in combat.
+### Check if side is winning the combat.
 ## scope = combat
 alias[trigger:is_winning] = bool
 
@@ -839,7 +839,7 @@ alias[trigger:is_major] = bool
 ## scope = state
 alias[trigger:is_on_continent] = enum[continents]
 
-### Is state located on same continent and the capital of right hand side.
+### Is state located on the same continent as the capital of the country.
 ## scope = state
 alias[trigger:is_on_continent] = scope[country]
 
@@ -984,11 +984,11 @@ alias[trigger:has_army_manpower] = {
 	size = int_variable_field
 }
 
-### Check if state is owned by.
+### Check if state is owned and controlled by the country.
 ## scope = state
 alias[trigger:is_owned_and_controlled_by] = scope[country]
 
-### Check if state is owned by.
+### Check if state is owned and controlled by the country.
 ## scope = state
 alias[trigger:is_owned_and_controlled_by] = enum[country_tags]
 
@@ -1065,7 +1065,7 @@ alias[trigger:num_claimed_peace_conference_neighbour_states] = {
 	count = int
 }
 
-### Always returns specified value.
+### Checks if the state is made up of one-province islands only: none of its provinces has a land neighbor, unless they are connected by a strait.
 ## scope = state
 alias[trigger:is_island_state] = bool
 
@@ -1224,7 +1224,7 @@ alias[trigger:has_tech_bonus] = {
 ## scope = country
 alias[trigger:has_template_majority_unit] = <unit>
 
-### Check if side has maximal planning bonus.
+### Check if side has at least this planning bonus.
 ## scope = combat
 alias[trigger:min_planning] = float
 
@@ -1270,11 +1270,11 @@ alias[trigger:has_air_experience] = variable_field
 ## scope = country
 alias[trigger:has_navy_experience] = variable_field
 
-### Check controller for state(s).
+### Check if country has full control of the state, not only of some of its provinces.
 ## scope = country
 alias[trigger:has_full_control_of_state] = scope[state]
 
-### Check controller for state(s).
+### Check if country has full control of the state, not only of some of its provinces.
 ## scope = country
 alias[trigger:has_full_control_of_state] = <state>
 
@@ -1487,22 +1487,22 @@ alias[trigger:all_unit_leader] = single_alias_right[any_all_trigger_clause]
 ## push_scope = { unit_leader character }
 alias[trigger:any_unit_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if all unit leaders meets the trigger.
+### Check if all army leaders meet the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:all_army_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if any unit leader meets the trigger.
+### Check if any army leader meets the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:any_army_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if all unit leaders meets the trigger.
+### Check if all navy leaders meet the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:all_navy_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if any unit leader meets the trigger.
+### Check if any navy leader meets the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:any_navy_leader] = single_alias_right[any_all_trigger_clause]
@@ -1724,7 +1724,7 @@ alias[trigger:is_exile_host] = bool
 ## scope = country
 alias[trigger:is_government_in_exile] = bool
 
-### Checks for amount of divisions in specified state owned by current country.
+### Checks for amount of divisions of the current country in state, along its border with border_state.
 ## scope = country
 alias[trigger:divisions_in_border_state] = {
 	## cardinality = 0..1
@@ -1748,7 +1748,7 @@ alias[trigger:stockpile_ratio] = {
 ## scope = state
 alias[trigger:state_strategic_value] = variable_field_32
 
-### Checks for state strategic value.
+### Checks for state strategic value, including terrain.
 ## scope = state
 alias[trigger:state_and_terrain_strategic_value] = variable_field_32
 

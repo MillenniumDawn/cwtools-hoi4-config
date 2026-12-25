@@ -77,7 +77,7 @@ alias[trigger:has_resistance] = bool
 ## scope = { STATE }
 alias[trigger:has_active_resistance] = bool
 
-###Compares occupied country that creates resistance to a tag.
+### Checks if state has the resistance or compliance modifier.
 ## scope = { STATE }
 alias[trigger:has_occupation_modifier] = <resistance_compliance_modifier>
 

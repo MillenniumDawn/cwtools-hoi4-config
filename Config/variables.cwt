@@ -1044,7 +1044,7 @@ values = {
 		### Variable to access current air chief
 		air_chief
 
-		### KR-specifc variables
+		# KR-specific variables
 		is_in_coalition_with_@token:<ideology>
 		preparing_for_war_with_scope[country]
 		preparing_for_war_with_enum[country_tags]
@@ -1074,7 +1074,7 @@ values = {
 		number_of_unused_trait_points
 
 
-		#### wuw patch variables
+		# wuw patch variables
 
 		### total produced equipment of typecrossing_support_vehicle
 		total_equipment_produced_crossing_support_vehicle
@@ -1142,7 +1142,7 @@ values = {
 		
 		# end of wuw
 
-		### NCNS Variables
+		# NCNS Variables
 
 		### total amount of resources extracted by the world
 		global_resource_extracted_total
@@ -1170,17 +1170,17 @@ values = {
 		total_equipment_produced_support_ship
 		### Compare current energy fulfilment to the factories, with 1 being 100% and 0 being 0%
 		energy_ratio
-		### end NCNS variables
+		# end NCNS variables
 
-		###  TO be sorted
-		### global
+		# TO be sorted
+		# global
 		### An array of controller countries for each province. In this case, the province ID serves as the index: the controller of province 1234 is province_controllers^1234. 
 		province_controllers
 		### Same but with scoping to a specific province - returns country tag
 		province_controllers^enum[provinces]
 		### Every state that exists in the game. Array
 		states
-		### Checks turn number in PC.\nExample:\npc_turn > 20
+		### Checks turn number in PC. Example: pc_turn > 20
 		pc_turn
 		### The current daily change in the value of the balance of power. Can be targeted @ITA_power_balance
 		power_balance_daily_change
@@ -1192,7 +1192,7 @@ values = {
 		num_of_career_profile_points
 		### Maximum fuel of country in thousands. 
 
-		### country scoped
+		# country scoped
 		max_fuel_k
 		### The number of upgrade done in the intelligence agency. 
 		agency_upgrade_number
@@ -1219,7 +1219,7 @@ values = {
 		### Check number of months the country has been at war
 		longest_war_length
 
-		### unit_leader_scoped
+		# unit_leader_scoped
 		### Number of order groups assigned to the unit leader. 
 		num_orders_groups
 
