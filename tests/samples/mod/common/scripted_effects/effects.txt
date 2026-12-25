@@ -9,6 +9,8 @@ sample_effect = {
 		value = 1
 		days = 30
 	}
+	# The days can come from a variable
+	set_country_flag = { flag = sample_flag value = 1 days = sample_variable }
 	add_ideas = sample_idea
 	country_event = { id = sample.1 days = 3 }
 	country_event = sample.1

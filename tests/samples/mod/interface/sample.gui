@@ -17,5 +17,19 @@ guiTypes = {
 			spriteType = "GFX_sample"
 			key_bind = "divisions_select_half" # expect CW263
 		}
+
+		iconType = {
+			name = "sample_icon"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sample"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "sample_icon_mistakes"
+			positoin = { x = 0 y = 0 } # expect CW262
+			position = { x = 1s y = 0 } # expect CW240
+			spriteType = "GFX_sampel" # expect CW500
+		}
 	}
 }
