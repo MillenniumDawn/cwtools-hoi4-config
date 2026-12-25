@@ -96,7 +96,7 @@ scripted_gui = {
 		## cardinality = ~1..inf
 		value[gridBoxType_element_name] = {
 			### The array that will be used for populating the grid.
-			array = variable_field
+			array = single_alias_right[array]
 			## cardinality = 0..1
 			### Since our array contains scope objects (countries) we can set change_scope to yes, which will chance current scope to array element while displaying the lists.
 			# This will mess up scopes, as CWTools cannot determine what sort of scope will be in an array.
