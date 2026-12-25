@@ -1,5 +1,5 @@
-import re
 import glob
+import re
 from collections import Counter
 
 path_to_config = "Config/"
@@ -9,17 +9,17 @@ FALSE_POSITIVES = ["event_namespace"]
 
 
 def check_unused_enums():
-    '''
+    """
     Find all enums that are not used
     Enums can be added to ignore by including them into FALSE_POSITIVES list
-    '''
+    """
     counter = Counter()
-    effect_pattern = r'enum\[(.*?)\]'
+    effect_pattern = r"enum\[(.*?)\]"
     for filename in glob.iglob(path_to_config + "**/*.cwt", recursive=True):
-        with open(filename, 'r') as text_file:
+        with open(filename) as text_file:
             config_file = text_file.read()
 
-            if 'enum[' in config_file:
+            if "enum[" in config_file:
                 pattern_matches = re.findall(effect_pattern, config_file)
                 if len(pattern_matches) > 0:
                     for match in pattern_matches:
@@ -29,7 +29,7 @@ def check_unused_enums():
     for i in counter:
         value = counter[i]
         if value == 1 and i not in FALSE_POSITIVES:
-            print(f'- [] - {i}')
+            print(f"- [] - {i}")
             raise_error = True
 
     if raise_error:
@@ -38,5 +38,5 @@ def check_unused_enums():
     print("No unused enums found. Good job!")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     check_unused_enums()
