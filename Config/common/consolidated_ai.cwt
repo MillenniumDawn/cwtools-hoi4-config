@@ -417,19 +417,18 @@ ai_faction_theater = {
 		alias_name[trigger] = alias_match_left[trigger]
 	}
 
-	### NOTE - the areas of the theater must be connected
-	###
 	### List of strategic region IDs in this theater
+	###
+	### NOTE - the areas of the theater must be connected
 	regions = {
 		## cardinality = ~1..inf
 		<strategic_region>
 	}
 
-	###
-	### - if the number of countries needed for the theater is less than are in this list, the remaining countries will be left not assigned to the theater.
-	### - Note, that AI will *not* try to assign every country from this list
-	### - The AI will try to assign countries going from top to bottom until theater's needs are fulfilled
 	### Priority list for countries to be assigned to the theater, if those countries are present in the faction.
+	### - The AI will try to assign countries going from top to bottom until theater's needs are fulfilled
+	### - Note, that AI will *not* try to assign every country from this list
+	### - if the number of countries needed for the theater is less than are in this list, the remaining countries will be left not assigned to the theater.
 	## cardinality = 0..1
 	preferred_countries = {
 		#TODO check if this is actually how it works
@@ -437,9 +436,9 @@ ai_faction_theater = {
 		enum[country_tags]
 	}
 
-	### - Defaults to "no"
-	### - This flag allows to override that behavior and create the theater anyway, as long as at least one region is available
 	### By default, the first region in the list of regions must be available in order for the theater to be created
+	### - This flag allows to override that behavior and create the theater anyway, as long as at least one region is available
+	### - Defaults to "no"
 	## cardinality = 0..1
 	can_skip_first_region = bool
 }

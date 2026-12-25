@@ -15,17 +15,17 @@ types = {
 	}
 }
 
-### - Tracks are slots for Subdoctrines - they limit how many of them and which type can be used
-### - Grand Doctrine defines what Tracks are available and gives Milestones bonuses (tradition tree finisher bonus)
-### - Subdoctrine Rewards are singular traditions that can be unlocked by spending Mastery (Unity)
-### - Subdoctrines are Tradition Trees that can be selected depending on a track
-### Personal note - doctrine changes as Tradition Trees from Stellaris. When viewing them that way
-###
-### - For each track, the grand doctrine has a **Milestone** which is additional reward for completing that track
-### - Also, activating a grand doctrine makes available its corresponding **Subdoctrine Tracks**
-### - Activating a grand doctrine gives immediate effects, like unit stat bonuses or unlocking tactics
-### - The player can choose any available grand doctrine for that folder and activate it by paying an XP cost
 ### **Grand doctrines** are at the root of each doctrine **Folder**
+### - The player can choose any available grand doctrine for that folder and activate it by paying an XP cost
+### - Activating a grand doctrine gives immediate effects, like unit stat bonuses or unlocking tactics
+### - Also, activating a grand doctrine makes available its corresponding **Subdoctrine Tracks**
+### - For each track, the grand doctrine has a **Milestone** which is additional reward for completing that track
+###
+### Personal note - doctrine changes as Tradition Trees from Stellaris. When viewing them that way
+### - Subdoctrines are Tradition Trees that can be selected depending on a track
+### - Subdoctrine Rewards are singular traditions that can be unlocked by spending Mastery (Unity)
+### - Grand Doctrine defines what Tracks are available and gives Milestones bonuses (tradition tree finisher bonus)
+### - Tracks are slots for Subdoctrines - they limit how many of them and which type can be used
 ## replace_scope = { this = country root = country }
 grand_doctrine = {
 	### The doctrine folder this grand doctrine belongs to. Vanilla uses land, air or
@@ -57,9 +57,9 @@ grand_doctrine = {
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
 	}
 
-	### Activating a grand doctrine makes available its corresponding **Subdoctrine Tracks**
-	###
 	### Refer to script names of tracks
+	###
+	### Activating a grand doctrine makes available its corresponding **Subdoctrine Tracks**
 	## cardinality = 0..1
 	tracks = {
 		## cardinality = ~1..inf
@@ -82,9 +82,9 @@ grand_doctrine = {
 		alias_name[effect] = alias_match_left[effect]
 	}
 
-	### Do not use add_equipment_bonus since its effect will not remove bonus if doctrine is changed
-	###
 	### Add equipment bonuses
+	###
+	### Do not use add_equipment_bonus since its effect will not remove bonus if doctrine is changed
 	## cardinality = 0..1
 	equipment_bonus = {
 		## cardinality = 0..inf
@@ -141,9 +141,9 @@ grand_doctrine = {
 	## cardinality = 0..inf
 	alias_name[modifier] = alias_match_left[modifier]
 
-	### For each track, the grand doctrine has a **Milestone** which is additional reward for completing that track
-	###
 	### Milestones rewards
+	###
+	### For each track, the grand doctrine has a **Milestone** which is additional reward for completing that track
 	milestones = {
 		## cardinality = ~1..inf
 		{
@@ -155,9 +155,9 @@ grand_doctrine = {
 				alias_name[effect] = alias_match_left[effect]
 			}
 
-			### Do not use add_equipment_bonus since its effect will not remove bonus if doctrine is changed
-			###
 			### Add equipment bonuses
+			###
+			### Do not use add_equipment_bonus since its effect will not remove bonus if doctrine is changed
 			## cardinality = 0..1
 			equipment_bonus = {
 				## cardinality = 0..inf

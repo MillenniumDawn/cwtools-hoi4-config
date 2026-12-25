@@ -75,9 +75,9 @@ faction_goal = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}
 
-		### - SCOPE = faction leader: COUNTRY
-		### - NOTE if empty - the goal is never completed!
 		### Trigger - checks if goal completion condition is fulfilled
+		### - NOTE if empty - the goal is never completed!
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		completed = {
 			## cardinality = ~1..inf
@@ -109,16 +109,16 @@ faction_goal = {
 			alias_name[modifier_rule] = alias_match_left[modifier_rule]
 		}
 
-		### - SCOPE = faction leader: COUNTRY
 		### Effect - runs once when the goal is completed
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		complete_effect = {
 			## cardinality = ~1..inf
 			alias_name[effect] = alias_match_left[effect]
 		}
 		
-		### - SCOPE = faction leader: COUNTRY
 		### Trigger - checks if goal should be removed from faction
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		## cardinality = 0..1
 		cancel = {
@@ -126,8 +126,8 @@ faction_goal = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}
 
-		### - SCOPE = faction leader: COUNTRY
 		### Effect - runs once if the goal is canceled
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		## cardinality = 0..1
 		cancel_effect = {
