@@ -38,6 +38,7 @@ Run these from the repository root. Pull requests run them too.
 - `python3 tests/test_check_script_documentation.py` lists the effects, triggers, math functions, modifiers and variables that `Config/script_documentation.json` has and the rules lack. After a game update, copy in the new file from the game's `documentation` folder and run this.
 - `python3 tests/test_check_modifier_enums.py` checks that the enums at the end of `Config/modifiers.cwt` match its modifiers. Add `--write` to rebuild them.
 - `python3 tests/test_check_unused_enums.py` lists enums that no rule uses.
+- `ruff check .` and `ruff format .` lint and format these scripts.
 
 When you change a rule, add a sample that fails without the change. `tests/samples/vanilla` stands in for the base game. `cwtools` accepts any name of a type that has no instances at all, so if a misspelled name goes unreported, add one instance of that type there.
 
