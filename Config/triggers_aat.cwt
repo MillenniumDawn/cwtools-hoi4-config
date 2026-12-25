@@ -31,10 +31,6 @@ alias[trigger:has_military_industrial_organization] = <military_industrial_organ
 ## scope = country
 alias[trigger:has_military_industrial_organization] = value[variable]
 
-### Checks if MIO is available AND visible
-## scope = military_industrial_organization
-alias[trigger:is_mio_available] = bool
-
 ### Checks if the visible trigger in the Military Industrial Organisation in scope returns true
 ## scope = military_industrial_organization
 alias[trigger:is_mio_visible] = bool

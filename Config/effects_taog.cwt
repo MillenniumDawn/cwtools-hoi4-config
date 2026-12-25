@@ -22,7 +22,7 @@ alias[effect:release_captured_generals_from] = enum[country_tags]
 alias[effect:release_captured_generals_from] = {
 	target = scope[country]
 	target = enum[country_tags]
-	## cardinality 0..1
+	## cardinality = 0..1
 	province = enum[provinces]
 }
 
@@ -41,6 +41,6 @@ alias[effect:capture_by] = enum[country_tags]
 alias[effect:capture_by] = {
 	target = scope[country]
 	target = enum[country_tags]
-	## cardinality 0..1
+	## cardinality = 0..1
 	province = enum[provinces]
 }

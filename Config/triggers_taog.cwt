@@ -30,7 +30,7 @@ alias[trigger:has_completed_goal] = <faction_goal>
 ## scope = any
 alias[trigger:debug_math_expr] = {
 	value = variable_field
-	## cardinality 0..inf	
+	## cardinality = 0..inf
 	alias_name[mathexpr] = alias_match_left[mathexpr]
 }
 
@@ -69,7 +69,7 @@ alias[trigger:is_deployed] = bool
 ### Example: has_volunteers = from
 ## scope = country
 alias[trigger:has_volunteers] = scope[country]
-###C hecks if scope has volunteers in target.
+### Checks if scope has volunteers in target.
 ### Example: has_volunteers = from
 ## scope = country
 alias[trigger:has_volunteers] = enum[country_tags]
@@ -77,7 +77,7 @@ alias[trigger:has_volunteers] = enum[country_tags]
 ### Evaluates a math expression and returns true when the result is non-zero.
 alias[trigger:check_expr] = {
 	value = variable_field
-	## cardinality 0..inf	
+	## cardinality = 0..inf
 	alias_name[mathexpr] = alias_match_left[mathexpr]
 }
 
@@ -94,10 +94,10 @@ alias[mathexpr:add] = single_alias_right[mathexprnest]
 ### Adds a value to the accumulator.
 alias[mathexpr:add] = variable_field
 
+### Subtracts a value from the accumulator.
 alias[mathexpr:subtract] = single_alias_right[mathexprnest]
 ### Subtracts a value from the accumulator.
 alias[mathexpr:subtract] = variable_field
-### Subtracts a value from the accumulator.
 
 ### Divides the accumulator by a value.
 alias[mathexpr:divide] = single_alias_right[mathexprnest]
@@ -161,13 +161,12 @@ alias[mathexpr:not_equals] = single_alias_right[mathexprnest]
 alias[mathexpr:not_equals] = variable_field
 
 ### Returns 1 if exactly one of the accumulator and the value is non-zero, otherwise 0.
-alias[mathexpr:not_equals] = single_alias_right[mathexprnest]
+alias[mathexpr:xor] = single_alias_right[mathexprnest]
 ### Returns 1 if exactly one of the accumulator and the value is non-zero, otherwise 0.
-alias[mathexpr:not_equals] = variable_field
+alias[mathexpr:xor] = variable_field
 
 ### Returns 1 if the accumulator is zero, otherwise 0.
-alias[mathexpr:round] = bool
-
+alias[mathexpr:not] = bool
 
 ### Rounds the accumulator to the nearest integer.
 alias[mathexpr:round] = bool
@@ -235,10 +234,10 @@ alias[mathexpr:or] = variable_field
 alias[mathexpr:if] = {
 	limit = {
 		value = variable_field
-		## cardinality 0..inf
+		## cardinality = 0..inf
 		alias_name[mathexpr] = alias_match_left[mathexpr]
 	}
-	## cardinality 1..inf
+	## cardinality = 1..inf
 	alias_name[mathexpr] = alias_match_left[mathexpr]
 }
 ### Conditional statement that modifies the accumulator based on a condition.
@@ -246,14 +245,14 @@ alias[mathexpr:if] = {
 alias[mathexpr:else_if] = {
 	limit = {
 		value = variable_field
-		## cardinality 0..inf
+		## cardinality = 0..inf
 		alias_name[mathexpr] = alias_match_left[mathexpr]
 	}
-	## cardinality 1..inf
+	## cardinality = 1..inf
 	alias_name[mathexpr] = alias_match_left[mathexpr]
 }
 alias[mathexpr:else] = {
-	## cardinality 1..inf
+	## cardinality = 1..inf
 	alias_name[mathexpr] = alias_match_left[mathexpr]
 }
 
@@ -263,13 +262,13 @@ alias[mathexpr:else] = {
 ### result is decided
 alias[mathexpr:every_collection] = {
 	named_collection = <collection>
-	## cardinality 1..inf
+	## cardinality = 1..inf
 	alias_name[mathexpr] = alias_match_left[mathexpr]
 }
 
 
 single_alias[mathexprnest] = {
 	value = variable_field
-	## cardinality 0..inf
+	## cardinality = 0..inf
 	alias_name[mathexpr] = alias_match_left[mathexpr]
 }
