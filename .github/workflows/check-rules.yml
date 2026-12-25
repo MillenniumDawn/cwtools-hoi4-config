@@ -29,6 +29,12 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: Lint the scripts
+        run: pipx run --spec ruff==0.17.7 ruff check .
+
+      - name: Lint the workflow
+        uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
+
       - name: Download cwtools
         run: |
           archive="$RUNNER_TEMP/cwtools.tar.gz"
