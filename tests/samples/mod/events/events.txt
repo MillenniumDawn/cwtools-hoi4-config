@@ -40,3 +40,16 @@ country_event = {
 		ad_chance = { factor = 1 } # expect CW262
 	}
 }
+
+# Two events with the same ID
+country_event = { # expect CW261
+	id = sample.4
+	hidden = yes
+	is_triggered_only = yes
+}
+
+news_event = { # expect CW261
+	id = sample.4
+	hidden = yes
+	is_triggered_only = yes
+}
