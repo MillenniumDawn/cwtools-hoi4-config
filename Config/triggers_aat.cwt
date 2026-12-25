@@ -136,7 +136,7 @@ alias[trigger:any_military_industrial_organization] = single_alias_right[any_all
 ## push_scope = purchase_contract
 alias[trigger:any_purchase_contract] = single_alias_right[any_all_trigger_clause]
 
-### Checks if all purchase contracts of the Country in scope matches the triggers.\ntooltip=key can be defined to override title
+### Checks if all purchase contracts of the Country in scope matches the triggers. tooltip=key can be defined to override title
 ## scope = country
 ## push_scope = purchase_contract
 alias[trigger:all_purchase_contracts] = single_alias_right[any_all_trigger_clause]

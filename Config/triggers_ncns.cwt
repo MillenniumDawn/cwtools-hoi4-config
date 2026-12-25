@@ -1,17 +1,18 @@
-# markdown resolves from bottom to top, todo also make it prettier?
-### Checks for amount of resources in a given collection.	
-### Example:  
-### has_resources_in_collection = {  
-### &nbsp;&nbsp;&nbsp;&nbsp;collection = {  # you can also pass existing collection instead of delcaring anonymous one here
-### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;game:scope  
-### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;operators =  { country_and_all_subjects }  
-### &nbsp;&nbsp;&nbsp;&nbsp;}  
-### &nbsp;&nbsp;&nbsp;&nbsp;resource = chromium  
-### &nbsp;&nbsp;&nbsp;&nbsp;amount > 10  
-### &nbsp;&nbsp;&nbsp;&nbsp;extracted = yes # (optional, default: no) checks extracted amount instead of country balance  
-### &nbsp;&nbsp;&nbsp;&nbsp;buildings = no # (optional, default: no) checks only amount from local buildings instead of country balance  
-### &nbsp;&nbsp;&nbsp;&nbsp;Note: extracted and buildings are mutually exclusive  
+### Checks for amount of resources in a given collection.
+### Example:
+### ```
+### has_resources_in_collection = {
+### 	collection = {  # you can also pass existing collection instead of declaring an anonymous one here
+### 		game:scope
+### 		operators =  { country_and_all_subjects }
+### 	}
+### 	resource = chromium
+### 	amount > 10
+### 	extracted = yes # (optional, default: no) checks extracted amount instead of country balance
+### 	buildings = no # (optional, default: no) checks only amount from local buildings instead of country balance
 ### }
+### ```
+### Note: extracted and buildings are mutually exclusive
 ## scope = country
 alias[trigger:has_resources_in_collection] = {
 	### A reference to another collection that will be used as input
@@ -644,7 +645,14 @@ alias[trigger:has_faction_military_unlocked] = bool
 alias[trigger:has_enough_influence_for_leadership] = bool
 
 ### Compares the ideology support of the country's ruling party for the ideology of the faction it wants to join
-### Example\n```\ncompare_ideology_with_faction = {\n\tvalue > 0.5\n\tleader = FROM\n}\n```\n"
+###
+### Example:
+### ```
+### compare_ideology_with_faction = {
+### 	value > 0.5
+### 	leader = FROM
+### }
+### ```
 ## scope = { country }
 alias[trigger:compare_ideology_with_faction] = {
 	value = float #TODO check variables and ranges
@@ -652,49 +660,17 @@ alias[trigger:compare_ideology_with_faction] = {
 	leader = enum[country_tags]
 }
 
-## hidden_trigger
-
-# * Supported Scopes: STATE, COUNTRY, CHARACTER, COMBATANT, ACE, STRATEGIC_REGION, OPERATION, INDUSTRIAL_ORG, PURCHASE_CONTRACT, RAID_INSTANCE, SPECIAL_PROJECT, FACTION
-# * Supported Targets: THIS, ROOT, PREV, FROM, OWNER, CONTROLLER, OCCUPIED, CAPITAL
-
-
-
-# * The trigger has a side effect (e.g. temporary variables).
-# * The trigger uses random numbers (e.g. acts on a random state)
-
-# There are three possible evaluation techniques to use when computing tooltips for
-# hidden_triggers:
-
-# * `eval` - Standard evalulation of the trigger.
-# This is most likely what you need if you have a trigger that has side effects or random parts.
-# * `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
-# * `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable.
-# Using this explicitly is very likely a bug.
-
-
-#### Examples
-
-hidden_trigger = {
-    tooltip_evaluation = eval
-    set_temp_variable = { unlock_compare = 0 }            
-    all_collection_elements = {
-        collection = {
-            input = game:scope
-            operators =  { faction_members }
-        }
-        add_to_temp_variable = { unlock_compare = num_armies }
-    }
-}
-
 ### A hidden trigger, that will not be displayed in the tooltip.
 ### The trigger can still be evaluate when generating a tooltip.
 ### This might be required in the following cases:
 ### - The trigger has a side effect (e.g. temporary variables).
 ### - The trigger uses random numbers (e.g. acts on a random state)
+###
 ### There are three possible evaluation techniques to use when computing tooltips for hidden_triggers
 ### - `eval` - Standard evalulation of the trigger. This is most likely what you need if you have a trigger that has side effects or random parts.
 ### - `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
 ### - `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable. Using this explicitly is very likely a bug
+###
 ### Examples
 ### ```hidden_trigger = { tooltip_evaluation = no_eval add_political_power = 10 }```
 ### ```
@@ -718,10 +694,12 @@ alias[trigger:tooltip_evaluation] = eval
 ### This might be required in the following cases:
 ### - The trigger has a side effect (e.g. temporary variables).
 ### - The trigger uses random numbers (e.g. acts on a random state)
+###
 ### There are three possible evaluation techniques to use when computing tooltips for hidden_triggers
 ### - `eval` - Standard evalulation of the trigger. This is most likely what you need if you have a trigger that has side effects or random parts.
 ### - `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
 ### - `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable. Using this explicitly is very likely a bug
+###
 ### Examples
 ### ```hidden_trigger = { tooltip_evaluation = no_eval add_political_power = 10 }```
 ### ```

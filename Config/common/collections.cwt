@@ -17,6 +17,7 @@ types = {
 ### - *game:all_countries* - all currently existing countries in the game
 ### - *game:all_possible_countries* - all possible countries in the game
 ### - *game:all_states* - all states in the game
+###
 ### Built-in collections (Scope - Country)
 ### - *country:faction_members* - all members of the country's faction if any, otherwise - empty collection
 ### 
@@ -62,6 +63,7 @@ collection = {
 	### - *game:all_countries* - all currently existing countries in the game
 	### - *game:all_possible_countries* - all possible countries in the game
 	### - *game:all_states* - all states in the game
+	###
 	### Built-in collections (Scope - Country)
 	### - *country:faction_members* - all members of the country's faction if any, otherwise - empty collection
 	### 
@@ -127,6 +129,7 @@ single_alias[anonymous_collection] = {
 	### - *game:all_countries* - all currently existing countries in the game
 	### - *game:all_possible_countries* - all possible countries in the game
 	### - *game:all_states* - all states in the game
+	###
 	### Built-in collections (Scope - Country)
 	### - *country:faction_members* - all members of the country's faction if any, otherwise - empty collection
 	### 

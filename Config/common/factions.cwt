@@ -1,4 +1,4 @@
-#### TODO - DOCUMENTATION! and validation of rules
+# TODO - DOCUMENTATION! and validation of rules
 
 types = {
 	type[faction_goal] = {

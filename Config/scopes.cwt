@@ -1,44 +1,54 @@
 alias[trigger:scope_field] = { alias_name[trigger] = alias_match_left[trigger] }
 
+### Checks triggers on the overlord of the country in scope, if it is a subject.
 ## scope = country
 ## push_scope = country
 alias[trigger:OVERLORD] = { alias_name[trigger] = alias_match_left[trigger] }
 
 
+### Checks triggers on the state where the capital of the country in scope is located.
 ## scope = country
 ## push_scope = state
 alias[trigger:capital_scope] = { alias_name[trigger] = alias_match_left[trigger] }
 
+### Checks triggers on the state where the capital of THIS is located.
 ## scope = country
 ## push_scope = state
 alias[trigger:THIS.capital_scope] = { alias_name[trigger] = alias_match_left[trigger] }
 
+### Checks triggers on the state where the capital of FROM is located.
 ## scope = country
 ## push_scope = state
 alias[trigger:FROM.capital_scope] = { alias_name[trigger] = alias_match_left[trigger] }
 
+### Checks triggers on the state where the capital of ROOT is located.
 ## scope = country
 ## push_scope = state
 alias[trigger:ROOT.capital_scope] = { alias_name[trigger] = alias_match_left[trigger] }
 
+### Checks triggers on the state where the capital of PREV is located.
 ## scope = country
 ## push_scope = state
 alias[trigger:PREV.capital_scope] = { alias_name[trigger] = alias_match_left[trigger] }
 
+### Checks triggers on the leader of the faction of the country in scope.
 ## scope = country
 ## push_scope = country
 alias[trigger:faction_leader] = { alias_name[trigger] = alias_match_left[trigger] }
 
 alias[effect:scope_field] = { alias_name[effect] = alias_match_left[effect] }
 
+### True if none of the triggers inside are true.
 alias[trigger:NOT] = {
 	alias_name[trigger] = alias_match_left[trigger]
 }
 
+### True if all of the triggers inside are true.
 #NOR and NAND are not available for use in HoI4; well NOR is, but that's Norway's TAG in base game
 #alias[trigger:NOR] = { alias_name[trigger] = alias_match_left[trigger] }
 #alias[trigger:NAND] = { alias_name[trigger] = alias_match_left[trigger] }
 alias[trigger:AND] = { alias_name[trigger] = alias_match_left[trigger] }
+### True if at least one of the triggers inside is true.
 alias[trigger:OR] = { alias_name[trigger] = alias_match_left[trigger] }
 
 alias[effect:NOT] = {
@@ -51,33 +61,41 @@ alias[effect:NOT] = {
 alias[effect:AND] = { alias_name[effect] = alias_match_left[effect] }
 alias[effect:OR] = { alias_name[effect] = alias_match_left[effect] }
 
+### Executes effects on the overlord of the country in scope, if it is a subject.
 ## scope = country
 ## push_scope = country
 alias[effect:OVERLORD] = { alias_name[effect] = alias_match_left[effect] }
+### Executes effects on the country that controls the state in scope.
 ## scope = state
 ## push_scope = country
 alias[effect:CONTROLLER] = { alias_name[effect] = alias_match_left[effect] }
 
+### Executes effects on the state where the capital of the country in scope is located.
 ## scope = country
 ## push_scope = state
 alias[effect:capital_scope] = { alias_name[effect] = alias_match_left[effect] }
 
+### Executes effects on the state where the capital of THIS is located.
 ## scope = country
 ## push_scope = state
 alias[effect:THIS.capital_scope] = { alias_name[effect] = alias_match_left[effect] }
 
+### Executes effects on the state where the capital of FROM is located.
 ## scope = country
 ## push_scope = state
 alias[effect:FROM.capital_scope] = { alias_name[effect] = alias_match_left[effect] }
 
+### Executes effects on the state where the capital of ROOT is located.
 ## scope = country
 ## push_scope = state
 alias[effect:ROOT.capital_scope] = { alias_name[effect] = alias_match_left[effect] }
 
+### Executes effects on the state where the capital of PREV is located.
 ## scope = country
 ## push_scope = state
 alias[effect:PREV.capital_scope] = { alias_name[effect] = alias_match_left[effect] }
 
+### Executes effects on the leader of the faction of the country in scope.
 ## scope = country
 ## push_scope = country
 alias[effect:faction_leader] = { alias_name[effect] = alias_match_left[effect] }

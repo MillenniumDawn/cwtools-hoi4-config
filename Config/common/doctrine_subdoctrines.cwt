@@ -1,4 +1,4 @@
-#### TODO - DOCUMENTATION!
+# TODO - DOCUMENTATION!
 
 types = {
 	type[subdoctrine] = {
@@ -73,7 +73,7 @@ subdoctrine = {
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
 	}
 
-	#### Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
+	# Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
 	### Any scripted effects
 	## cardinality = 0..1
 	effect = {
@@ -150,7 +150,7 @@ subdoctrine = {
 			## cardinality = 0..1
 			mastery = int
 
-			#### Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
+			# Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
 			### Any scripted effects
 			## cardinality = 0..1
 			effect = {

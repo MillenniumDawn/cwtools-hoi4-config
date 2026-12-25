@@ -42,6 +42,9 @@ focus_tree = {
 		prerequisite = { focus = missing_focus } # expect CW500
 		availible = { has_war = no } # expect CW262
 		available = { add_political_power = 10 } # expect CW263
-		completion_reward = { has_war = yes } # expect CW263
+		completion_reward = {
+			has_war = yes # expect CW263
+			promote_officer_to_general = yes # expect CW105
+		}
 	}
 }

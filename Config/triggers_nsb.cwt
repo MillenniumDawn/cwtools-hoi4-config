@@ -32,12 +32,14 @@ alias[trigger:has_railway_level] = {
   state = <state>
 }
 
+### Not in the game's documentation, which lists has_resources_in_country instead.
 ## scope = country
 alias[trigger:has_available_resources_in_country] = {
 	resource = <resource>
 	amount = int_variable_field
 }
 
+### Checks for resources rights in state. Always returns false if the state has no resource.
 ## scope = country
 alias[trigger:has_resources_rights] = {
 	state = scope[state]
@@ -49,6 +51,7 @@ alias[trigger:has_resources_rights] = {
 	}
 }
 
+### Checks for resources rights in state. Always returns false if the state has no resource.
 ## scope = state
 alias[trigger:has_resources_rights] = {
 	receiver = enum[country_tags]

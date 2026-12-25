@@ -11,12 +11,12 @@ alias[effect:add_breakthrough_points] = {
 ## scope = state
 alias[effect:raid_reduce_project_progress_ratio] = float[0.0..1.0]
 
-### Executes children effects on random scientists that fulfills the "limit" trigger.
+### Executes children effects on random scientist that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:random_scientist] = single_alias_right[random_effect_clause]
 
-### Executes children effects on every scientist (or "random_select_amount" of random character if specified) of the country in scope, that fulfills the \\\"limit\\\" trigger.
+### Executes children effects on every scientist (or "random_select_amount" of random character if specified) of the country in scope, that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:every_scientist] = single_alias_right[every_effect_clause]
@@ -76,7 +76,7 @@ alias[effect:clr_project_flag] = value[project_flag]
 ## push_scope = character
 alias[effect:every_active_scientist] = single_alias_right[every_effect_clause]
 
-### Executes children effects on random scientists that fulfills the "limit" trigger.
+### Executes children effects on random active scientist that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:random_active_scientist] = single_alias_right[random_effect_clause]
@@ -273,7 +273,8 @@ alias[effect:random_allied_country] = single_alias_right[random_effect_clause]
 ## push_scope = country
 alias[effect:every_allied_country] = single_alias_right[every_effect_clause]
 
-### Damage the units performing the raid in scope (the attackers inflict losses).  Damage is applied to ground units while damage to plane is defined as the amount of planes lost.\nIf 'ratio = yes', then all damage / losses are applied as a fraction of the current amount. For units, damage can be defined through one value 'damage' or separately through 'org_damage' and 'str_damage'
+### Damage the units performing the raid in scope (the attackers inflict losses).  Damage is applied to ground units while damage to plane is defined as the amount of planes lost.
+### If 'ratio = yes', then all damage / losses are applied as a fraction of the current amount. For units, damage can be defined through one value 'damage' or separately through 'org_damage' and 'str_damage'
 ## scope = raid
 alias[effect:raid_damage_units] = {
 	## cardinality = 0..1
@@ -294,7 +295,7 @@ alias[effect:raid_damage_units] = {
 alias[effect:raid_add_unit_experience] = variable_field
 
 ### Promote the officer of the division to a general
-### scope = unit
+## scope = unit
 alias[effect:promote_officer_to_general] = bool
 
 ### Removes a contested owner to a state. The effect can be used either from a country or a state scope and accepts the other as parameter.
@@ -355,7 +356,8 @@ alias[bindable_loc:scalar] = {
 	alias_name[bindable_loc] = alias_match_left[bindable_loc]
 }
 
-### Complete a prototype reward option for the project in scope \nThe effect will respect the fire only once and allowed property of prototype rewards.
+### Complete a prototype reward option for the project in scope
+### The effect will respect the fire only once and allowed property of prototype rewards.
 ## scope = project
 alias[effect:complete_prototype_reward_option] = {
     prototype_reward = <sp_prototype_reward>

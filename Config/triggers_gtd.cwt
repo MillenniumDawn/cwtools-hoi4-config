@@ -150,6 +150,7 @@ alias[trigger:has_shine_effect_on_focus] = <focus>
 ## scope = country
 alias[trigger:has_shine_effect_on_focus] = <shared_focus>
 
+### An AND trigger with a custom tooltip. "not_tooltip" is used inside a NOT. If it is missing, the key of "tooltip" with _NOT appended is used.
 alias[trigger:custom_override_tooltip] = {
 	## cardinality = 0..1
     tooltip = localisation

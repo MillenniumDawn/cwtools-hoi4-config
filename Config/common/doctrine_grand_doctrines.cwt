@@ -1,4 +1,4 @@
-#### TODO - DOCUMENTATION!
+# TODO - DOCUMENTATION!
 
 types = {
 	type[grand_doctrine] = {
@@ -74,7 +74,7 @@ grand_doctrine = {
 	## cardinality = 0..1
     max_track_columns = int #
 
-	#### Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
+	# Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
 	### Any scripted effects
 	## cardinality = 0..1
 	effect = {
@@ -147,7 +147,7 @@ grand_doctrine = {
 	milestones = {
 		## cardinality = ~1..inf
 		{
-			#### Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
+			# Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
 			### Any scripted effects
 			## cardinality = 0..1
 			effect = {

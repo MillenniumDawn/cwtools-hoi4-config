@@ -220,7 +220,7 @@ special_project = {
 	project_output = single_alias_right[sp_iteration_output]
 
 
-	#### PROTOTYPES
+	# PROTOTYPES
 
 	### Random rewards drawn upon completing each prototype phase
 	### - Small pseudo-events that provide scientist experience and other minor buffs/ddebuffs
@@ -422,6 +422,7 @@ single_alias[sp_iteration_output] = {
 	### Facility state effect block
 	### - Example - *add_province_modifier  = { static_modifiers = { my_modifier } province = var:facility_province_id }*
 	### - var:facility_province_id : temporary variable with the province ID of the facility
+	###
 	### **!Warning: if the project is completed via script, there may be no facility and this will be skipped**
 	###
 	### *Scope: state. FROM: project*
@@ -435,6 +436,7 @@ single_alias[sp_iteration_output] = {
 	### Asigned scientist effect block
 	### - Example `retire = yes` - do not eat yellow snow...
 	### - Example `add_scientist_xp = 100` - add experience to scientist
+	###
 	### **!Warning: if the project is completed via script, there may be no scientist and this will be skipped**
 	###
 	### *Scope: character. FROM: project*

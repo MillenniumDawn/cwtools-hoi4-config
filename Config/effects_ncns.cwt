@@ -1,12 +1,13 @@
-# markdown resolves from bottom to top, todo also make it prettier?
-### Reduce the cost needed to complete a specific focus. The cost accepts script constants.  
-### The focus can be a uniform list or a single token.  
+### Reduce the cost needed to complete a specific focus. The cost accepts script constants.
+### The focus can be a uniform list or a single token.
 ###
-### Example:  
-### reduce_focus_completion_cost = {  
-### &nbsp;&nbsp;&nbsp;&nbsp;focus = focus_to_be_reduced  
-### &nbsp;&nbsp;&nbsp;&nbsp;cost = 15  
+### Example:
+### ```
+### reduce_focus_completion_cost = {
+### 	focus = focus_to_be_reduced
+### 	cost = 15
 ### }
+### ```
 ## scope = country
 alias[effect:reduce_focus_completion_cost] = {
 	focus = <focus>
@@ -276,10 +277,10 @@ alias[effect:every_collection_element] = {
 	alias_name[effect] = alias_match_left[effect]
 }
  
-### Sets wheter the current countries faction can make changes to the faction research section
+### Sets whether the current country's faction can make changes to the faction research section
 ## scope = { any }
 alias[effect:set_faction_research_unlocked] = bool
 
-### Sets wheter the current countries faction can make changes to the faction research section
+### Sets whether the current country's faction can make changes to the faction military section
 ## scope = { any }
 alias[effect:set_faction_military_unlocked] = bool
