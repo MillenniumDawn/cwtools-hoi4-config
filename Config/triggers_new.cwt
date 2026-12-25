@@ -414,10 +414,6 @@ alias[trigger:network_national_coverage] = {
 	value = variable_field
 }
 
-###Checks whether a state is impassable.
-## scope = { state }
-alias[trigger:impassable] = bool
-
 ###Number of researched technologies.
 ## scope = { COUNTRY }
 alias[trigger:num_researched_technologies] = int_variable_field

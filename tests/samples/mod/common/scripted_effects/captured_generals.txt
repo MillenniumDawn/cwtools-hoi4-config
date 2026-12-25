@@ -1,0 +1,10 @@
+# province is optional in both effects
+sample_effect_captured_generals = {
+	capture_by = { target = AAA }
+	capture_by = { target = AAA province = 1 }
+	release_captured_generals_from = { target = AAA }
+}
+
+sample_effect_captured_generals_mistakes = {
+	capture_by = { province = 1 } # expect CW242
+}
