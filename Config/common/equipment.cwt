@@ -107,6 +107,10 @@ types = {
 	type[module] = {
 		skip_root_key = equipment_modules
 		path = "game/common/units/equipment/modules"
+		### The designer draws the module with either of these two icons.
+		## severity = warning
+		## required_any_instance = { spriteType = GFX_EMI_$ spriteType = GFX_SMI_$ }
+		subtype[module_icon] = { }
 	}
 	type[critical_part] = {
 		skip_root_key = critical_parts
