@@ -96,6 +96,7 @@ alias[trigger:check_variable] = {
 	#### Without this line, 4.2.2 and older report a scoped built-in such as `global.num_days`
 	var = scalar
 	value = variable_field
+	value = scope_field
 	#### This exists to cull unsupported values. Values above provide some autofill
 	value = scalar
 	## cardinality = 0..1
@@ -110,6 +111,8 @@ alias[trigger:check_variable] = {
 alias[trigger:check_variable] = {
 	## cardinality = 1..4
 	value[variable] = variable_field
+	## cardinality = 1..4
+	value[variable] = scope_field
 	#### This exists to cull unsupported values. Values above provide some autofill
 	## cardinality = 1..4
 	value[variable] = scalar
@@ -1800,12 +1803,20 @@ alias[trigger:game_rules_allow_achievements] = yes
 ## scope = any
 alias[trigger:is_in_array] = {
 	array = single_alias_right[array]
+	value = variable_field
+	value = scope_field
+	value = value[token]
+	#### Any other element passes too. The lines above offer the likely ones
 	value = scalar
 }
 
 ### Checks if an element is in array.
 ## scope = any
 alias[trigger:is_in_array] = {
+	value[array] = variable_field
+	value[array] = scope_field
+	value[array] = value[token]
+	#### Any other element passes too. The lines above offer the likely ones
 	value[array] = scalar
 }
 
