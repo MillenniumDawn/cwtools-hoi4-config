@@ -1842,7 +1842,6 @@ alias[effect:create_equipment_variant] = {
 	name = value_set[variant_name]
 	type = <equipment.regular_equip>
 	type = enum[equipment_bonus_type]
-	type = enum[md_unique_dupe_archetypes] 	# TODO: Remove this once we have  system for creating custom duplicate archetype things
 
 	## cardinality = 0..1
 	name_group = <ship_name>
@@ -1890,7 +1889,6 @@ alias[effect:create_equipment_variant] = {
 alias[effect:add_equipment_production] = {
 	equipment = {
 		type = <equipment>
-		type = enum[md_unique_dupe_archetypes] 	# TODO: Remove this once we have  system for creating custom duplicate archetype things
 		## cardinality = 0..1
 		creator = enum[country_tags]
 		## cardinality = 0..1
@@ -1954,7 +1952,6 @@ alias[effect:random_other_country] = single_alias_right[random_effect_clause]
 alias[effect:add_equipment_to_stockpile] = {
 	type = <equipment>
 	type = value[variable]
-	type = enum[md_unique_dupe_archetypes] 	# TODO: Remove this once we have  system for creating custom duplicate archetype things
 
 	amount = int_variable_field
 	## cardinality = 0..1

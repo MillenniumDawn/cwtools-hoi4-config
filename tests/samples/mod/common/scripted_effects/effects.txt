@@ -49,6 +49,12 @@ sample_effect_fields = {
 		upgrades = { }
 		obsolete = no
 	}
+	# The game makes small_plane_cas_airframe_1 from a duplicate_archetypes entry
+	add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 10 }
+	add_equipment_production = { equipment = { type = small_plane_cas_airframe_1 } }
+	# No entry makes this one
+	add_equipment_to_stockpile = { type = small_plane_strike_airframe_1 amount = 10 } # expect CW500
+	add_equipment_production = { equipment = { type = small_plane_strike_airframe_1 } } # expect CW500
 	add_ai_strategy = {
 		type = intelligence_agency_branch_desire_factor
 		id = branch_sample
