@@ -1,0 +1,15 @@
+# A MIO needs an initial trait, unless it includes another MIO.
+
+SAM_sample_organization = {
+	initial_trait = {
+		equipment_bonus = { reliability = 0.05 }
+	}
+}
+
+SAM_sample_organization_copy = {
+	include = SAM_sample_organization
+}
+
+SAM_sample_organization_without_a_trait = { # expect CW242
+	task_capacity = 1
+}
