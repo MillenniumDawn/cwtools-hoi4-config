@@ -99,6 +99,12 @@ sample_trigger_mistakes = {
 	}
 }
 
+sample_trigger_states = {
+	army_manpower_in_state = { state = 1 amount > 1000 }
+	army_manpower_in_state = { state = var:sample_variable amount > 1000 }
+	army_manpower_in_state = { state = 999 amount > 1000 } # expect CW500
+}
+
 # Math operators, including xor and not
 sample_trigger_math = {
 	check_expr = {

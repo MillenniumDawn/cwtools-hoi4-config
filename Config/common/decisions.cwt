@@ -179,7 +179,7 @@ decision_category = {
 			## cardinality = ~1..inf
 			state = scope[state]
 			## cardinality = ~1..inf
-			state = variable_field
+			state = value[variable]
 		}
 
 		## cardinality = 0..1
@@ -388,7 +388,7 @@ decision = {
 			## cardinality = ~1..inf
 			state = scope[state]
 			## cardinality = ~1..inf
-			state = variable_field
+			state = value[variable]
 		}
 
 		## cardinality = 0..1
@@ -542,7 +542,7 @@ decision = {
 				## cardinality = ~1..inf
 				state = scope[state]
 				## cardinality = ~1..inf
-				state = variable_field
+				state = value[variable]
 			}
 
 			## cardinality = 0..1

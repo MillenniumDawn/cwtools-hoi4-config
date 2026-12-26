@@ -43,4 +43,15 @@ sample_category = {
 		icon = GFX_decision_sample_talk # expect CW500
 		icon = { key = sample_talk trigger = { has_war = yes } } # expect CW500
 	}
+
+	sample_decision_states = {
+		icon = GFX_sample
+		name = sample_text
+		highlight_states = {
+			highlight_state_targets = {
+				state = 1
+				state = 999 # expect CW500
+			}
+		}
+	}
 }
