@@ -336,20 +336,20 @@ alias[effect:custom_override_tooltip] = {
     alias_name[effect] = alias_match_left[effect]
 }
 
-### Bindable loc single alias
+### A text with parameters
 single_alias[bindable_loc] = {
-	### Localisation single alias
+	### The text to show. A key such as `NAME = ...` next to it replaces `$NAME$` in the text.
     localization_key = localisation
 	## cardinality = 0..inf
     alias_name[bindable_loc] = alias_match_left[bindable_loc]
 }
 
-### Bindable loc singleline any = any
+### Replaces the parameter of this name, written `$NAME$`, in the text.
 alias[bindable_loc:scalar] = scalar
 
-### Bindable loc multiline
+### Replaces the parameter of this name, written `$NAME$`, in the text with another text.
 alias[bindable_loc:scalar] = {
-	### Localisation multiline
+	### The text to show. A key such as `NAME = ...` next to it replaces `$NAME$` in the text.
 	localization_key = localisation
 	## cardinality = 0..inf
 	alias_name[bindable_loc] = alias_match_left[bindable_loc]
