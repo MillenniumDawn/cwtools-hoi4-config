@@ -1,0 +1,12 @@
+technology_sharing_group = {
+	id = sample_group
+	name = sample_text
+	desc = sample_text
+	picture = GFX_sample
+	research_sharing_per_country_bonus = some # expect CW240
+}
+
+# The game does not read a block with another name
+tech_sharing = {
+	id = sample_group_in_unknown_block
+}
