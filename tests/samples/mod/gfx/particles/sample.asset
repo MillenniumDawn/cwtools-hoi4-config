@@ -1,0 +1,16 @@
+particle = {
+	name = "sample_smoke_particle"
+	subsystem = {
+		name = "smoke"
+		max_amount = 10
+		emitter_type = point
+		duration = 1.0
+		life = { 2.0 0.5 }
+		emission = 10.0
+		size = 1.0
+		# A second number is how far the value may differ from the first one.
+		emission_pulse_duration = { 10.0 2.0 }
+		emission_pulse_silence = { 5.0 2.0 }
+		rotation_speed = { 1.0 } # expect CW242
+	}
+}
