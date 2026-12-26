@@ -91,6 +91,8 @@ sample_effect_fields = {
 			legacy_id = 1
 			visible = { NOT = { tag = AAA } }
 		}
+		# The game adds the culture of the country, as in `GFX_idea_generic_sample_asian_2d`
+		portraits = { army = { small = "GFX_idea_generic_sample" } }
 	}
 	# The project can be a scope keyword as well as a variable
 	complete_special_project = { project = PREV show_modifiers = no }
