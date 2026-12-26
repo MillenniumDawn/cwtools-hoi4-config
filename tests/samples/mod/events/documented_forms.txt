@@ -29,6 +29,19 @@ country_event = {
 			is_core_of = PREV
 			count = 3
 		}
+		collection_size = {
+			input = {
+				input = game:scope
+				operators = {
+					owned_states
+					limit = {
+						is_coastal = yes
+						is_core_of = PREV
+					}
+				}
+			}
+			value > 2
+		}
 		has_resources_rights = { state = 1 receiver = BBB resources = { oil } }
 		capital_scope = {
 			all_other_country = { has_war = no }
