@@ -142,6 +142,8 @@ alias[effect:set_country_flag] = value_set[country_flag]
 ## scope = country
 alias[effect:set_country_flag] = {
 	flag = value_set[country_flag]
+	### 1 when left out
+	## cardinality = 0..1
 	value = int
 	## cardinality = 0..1
 	days = int_variable_field
@@ -159,6 +161,8 @@ alias[effect:set_global_flag] = value_set[global_flag]
 ## scope = any
 alias[effect:set_global_flag] = {
 	flag = value_set[global_flag]
+	### 1 when left out
+	## cardinality = 0..1
 	value = int
 	## cardinality = 0..1
 	days = int_variable_field
@@ -856,6 +860,8 @@ alias[effect:set_state_flag] = value_set[state_flag]
 ## scope = state
 alias[effect:set_state_flag] = {
 	flag = value_set[state_flag]
+	### 1 when left out
+	## cardinality = 0..1
 	value = int
 	## cardinality = 0..1
 	days = int_variable_field
@@ -2398,6 +2404,8 @@ alias[effect:set_unit_leader_flag] = value_set[leader_flag]
 ## scope = { unit_leader character operative }
 alias[effect:set_unit_leader_flag] = {
 	flag = value_set[leader_flag]
+	### 1 when left out
+	## cardinality = 0..1
 	value = int
 	## cardinality = 0..1
 	days = int_variable_field

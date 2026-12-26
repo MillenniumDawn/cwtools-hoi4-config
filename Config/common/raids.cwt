@@ -440,6 +440,8 @@ single_alias[raid_factors] = {
     scalar = {
         ## cardinality = 0..1
         scope = enum[raidscope] # Needed because we need to sample a dynamic variable from the country scope
+        # `scope` above decides, and a rule cannot follow it
+        ## replace_scope = { this = any root = any }
         formula = {
             base = float
             # MTTH block

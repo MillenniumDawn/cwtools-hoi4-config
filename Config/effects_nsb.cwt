@@ -88,6 +88,8 @@ alias[effect:add_corps_commander_role] = {
 	## cardinality = 0..1
 	character = scope[character]
 	## cardinality = 0..1
+	character = scope[unit_leader]
+	## cardinality = 0..1
 	desc = localisation
 	## cardinality = 0..1
 	traits = {
@@ -179,6 +181,8 @@ alias[effect:add_field_marshal_role] = {
 	## cardinality = 0..1
 	character = scope[character]
 	## cardinality = 0..1
+	character = scope[unit_leader]
+	## cardinality = 0..1
 	desc = localisation
 	## cardinality = 0..1
 	traits = {
@@ -221,6 +225,8 @@ alias[effect:add_naval_commander_role] = {
 	## cardinality = 0..1
 	character = scope[character]
 	## cardinality = 0..1
+	character = scope[unit_leader]
+	## cardinality = 0..1
 	desc = localisation
 	## cardinality = 0..1
 	traits = {
@@ -261,6 +267,8 @@ alias[effect:add_country_leader_role] = {
 	### required in country scope, optional in character scope
 	## cardinality = 0..1
 	character = scope[character]
+	## cardinality = 0..1
+	character = scope[unit_leader]
 	### makes character lead their ideology party, default no
 	## cardinality = 0..1
 	promote_leader = bool
@@ -301,6 +309,8 @@ alias[effect:remove_country_leader_role] = {
 	### required in country scope, optional in character scope
 	## cardinality = 0..1
 	character = scope[character]
+	## cardinality = 0..1
+	character = scope[unit_leader]
 	### makes character lead their ideology party, default no
 	## cardinality = 0..1
 	ideology = enum[sub_ideology]
@@ -327,6 +337,8 @@ alias[effect:add_advisor_role] = {
 	### required in country scope, optional in character scope
 	## cardinality = 0..1
 	character = scope[character]
+	## cardinality = 0..1
+	character = scope[unit_leader]
 	### hires advisor bypassing cost, default no
 	## cardinality = 0..1
 	activate = bool
@@ -401,6 +413,8 @@ alias[effect:remove_advisor_role] = {
 	### required in country scope, optional in character scope
 	## cardinality = 0..1
 	character = scope[character]
+	## cardinality = 0..1
+	character = scope[unit_leader]
 	slot = value[character_advisor_slot]
 }
 
@@ -448,6 +462,8 @@ alias[effect:set_character_name] = {
 	character = value[global_event_target]
 	## cardinality = 0..1
 	character = scope[character]
+	## cardinality = 0..1
+	character = scope[unit_leader]
 	name = localisation
 }
 
@@ -506,6 +522,8 @@ alias[effect:set_character_flag] = value_set[character_flag]
 ## scope = { character unit_leader }
 alias[effect:set_character_flag] = {
 	flag = value_set[character_flag]
+	### 1 when left out
+	## cardinality = 0..1
 	value = int
 	## cardinality = 0..1
 	days = int_variable_field
@@ -544,6 +562,8 @@ alias[effect:add_trait] = {
 	character = value[global_event_target]
 	## cardinality = 0..1
 	character = scope[character]
+	## cardinality = 0..1
+	character = scope[unit_leader]
 	trait = <country_leader_trait>
 	trait = <unit_leader_trait>
 	### must match the character's country leader sub-ideology
@@ -564,13 +584,13 @@ alias[effect:remove_trait] = {
 	## cardinality = 0..1
 	character = scope[character]
 	## cardinality = 0..1
+	character = scope[unit_leader]
+	## cardinality = 0..1
 	character = value[variable]
 	## cardinality = 0..1
 	character = value[event_target]
 	## cardinality = 0..1
 	character = value[global_event_target]
-	## cardinality = 0..1
-	character = scope[character]
 	trait = <country_leader_trait>
 	trait = <unit_leader_trait>
 	## cardinality = 0..1
@@ -590,6 +610,7 @@ alias[effect:set_nationality] = {
 	character = value[event_target]
 	character = value[global_event_target]
 	character = scope[character]
+	character = scope[unit_leader]
 }
 
 ### Transfer from one country to another for the character in scope. Note that this is not related to operative nationalities added via add_nationality. Note that for operative, this will temporarily lock their slot on the country of origin
@@ -648,6 +669,8 @@ alias[effect:set_portraits] = {
 	character = value[global_event_target]
 	## cardinality = 0..1
 	character = scope[character]
+	## cardinality = 0..1
+	character = scope[unit_leader]
 	### Portrait(s), army and/or civilian
 	## cardinality = ~1..3
 	enum[character_portrait_types] = {

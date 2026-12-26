@@ -11,6 +11,8 @@ sample_effect = {
 	}
 	# The days can come from a variable
 	set_country_flag = { flag = sample_flag value = 1 days = sample_variable }
+	# Without a value it is 1
+	set_country_flag = { flag = sample_flag days = 30 }
 	add_ideas = sample_idea
 	country_event = { id = sample.1 days = 3 }
 	country_event = sample.1
@@ -43,6 +45,8 @@ sample_effect = {
 
 sample_effect_fields = {
 	every_character = { remove_unit_leader = yes }
+	# A unit leader is a character
+	every_unit_leader = { set_nationality = { character = THIS target_country = AAA } }
 	create_equipment_variant = {
 		name = "Sample"
 		type = infantry_equipment
