@@ -24,7 +24,23 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/sample_rifle.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_sample_advisor_western_european_2d"
+		texturefile = "gfx/interface/ideas/sample_advisor.dds"
+	}
+	spriteType = {
 		name = "GFX_FOCUS_FILTER_POLITICAL"
+		texturefile = "gfx/interface/sample.dds"
+	}
+}
+
+# The core.gfx of the game has sprites in here as well
+bitmapfonts = {
+	bitmapfont = {
+		name = "sample_font"
+		path = "gfx/fonts/sample"
+	}
+	spriteType = {
+		name = "GFX_sample_circle"
 		texturefile = "gfx/interface/sample.dds"
 	}
 }

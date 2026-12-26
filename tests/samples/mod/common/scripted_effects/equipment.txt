@@ -5,6 +5,11 @@ sample_equipment = {
 		target = BBB
 		equipment = { type = infantry_equipment_0 version_name = "Sample" }
 	}
+	# As the base game writes it: more experience than 1, and equipment with a creator only
+	create_unit = {
+		division = "division_template = \"Sample Division\" start_experience_factor = 2 force_equipment_variants = { infantry_equipment_0 = { creator = \"BBB\" } }"
+		owner = BBB
+	}
 }
 
 sample_equipment_mistakes = {
