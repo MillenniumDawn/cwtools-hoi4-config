@@ -294,9 +294,10 @@ values = {
 
 		### Number of deployed planes with equipment type. example num_deployed_planes_with_type@fighter.
 		num_deployed_planes_with_type@<equipment>
+		num_deployed_planes_with_type@enum[air_units]
 
-		### Number of equipment in country. Example num_equipment@infantry_equipment.
-		num_equipment@<equipment>
+		### Number of equipment in country. Example num_equipment@infantry_equipment. Only an archetype works: for a single model, such as num_equipment@infantry_equipment_1, the game always returns 0.
+		num_equipment@<equipment.archetype_equip>
 
 		### Number of equipment in armies of the country, equipment type token is defined in target. Example num_equipment_in_armies@infantry_equipment.
 		num_equipment_in_armies@<equipment>
@@ -804,8 +805,12 @@ values = {
 		### Number of ships controlled by leader.
 		num_ships
 
-		### Number of ships controlled by leader, ship type is defined in target. Example num_ships_with_type@carrier.
+		### Number of ships controlled by the country or the leader, ship type is defined in target: a sub unit or one of `carrier`, `capital`, `screen` and `submarine`. Example num_ships_with_type@carrier.
 		num_ships_with_type@<unit>
+		num_ships_with_type@carrier
+		num_ships_with_type@capital
+		num_ships_with_type@screen
+		num_ships_with_type@submarine
 
 		### Number of units with special dominant type.
 		num_special
