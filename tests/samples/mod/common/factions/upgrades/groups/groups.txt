@@ -1,0 +1,21 @@
+sample_research_group = {
+	name = sample_text
+	desc = sample_text
+	icon = GFX_sample
+	upgrade_type = upgrade_research
+	default_upgrade = sample_research_sharing
+	display_as_percentage = no
+	upgrades = {
+		sample_research_sharing
+	}
+}
+
+sample_research_group_mistakes = {
+	name = sample_text
+	icon = GFX_sampel # expect CW500
+	upgrade_type = upgrade_reserch # expect CW240
+	default_upgrade = sample_reserch_sharing # expect CW500
+	upgrades = {
+		sample_reserch_sharing # expect CW500
+	}
+}

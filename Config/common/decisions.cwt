@@ -79,12 +79,20 @@ types = {
 
 decision_category = {
 	### Displays an icon to the left of the decision or category's name.
+	### `x` is the sprite `GFX_decision_category_x`. The full name of any sprite works too.
 	## cardinality = 0..inf
-	icon = scalar
+	## severity = warning
+	icon = <decision_category_icon>
+	## cardinality = 0..inf
+	## severity = warning
+	icon = <spriteType>
 	## replace_scope = { this = country root = country }
 	## cardinality = 0..inf
 	icon = {
-		key = scalar
+		## severity = warning
+		key = <decision_category_icon>
+		## severity = warning
+		key = <spriteType>
 		trigger = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}
@@ -230,12 +238,26 @@ decision_category = {
 }
 
 decision = {
+	### Displays an icon to the left of the decision's name.
+	### `x` is the sprite `GFX_decision_x`. The full name of any sprite works too.
 	## cardinality = 0..inf
-	icon = scalar
+	## severity = warning
+	icon = <decision_icon>
+	## cardinality = 0..inf
+	## severity = warning
+	icon = <spriteType>
+	## cardinality = 0..inf
+	## severity = warning
+	icon = decision_<decision_icon>
 	## replace_scope = { this = country root = country }
 	## cardinality = 0..inf
 	icon = {
-		key = scalar
+		## severity = warning
+		key = <decision_icon>
+		## severity = warning
+		key = <spriteType>
+		## severity = warning
+		key = decision_<decision_icon>
 		trigger = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}

@@ -192,8 +192,10 @@ equipment = {
 		type = scalar
 	}
 
-	### GFX reference used to define equipment picture in land-lease.
+	### GFX reference used to define equipment picture in land-lease. `x` is the sprite `GFX_x_medium`.
 	## cardinality = 0..1
+	## severity = warning
+	## required_instances = { spriteType = GFX_$_medium }
 	picture = scalar
 	## cardinality = 0..1
 	carrier_capable = yes
