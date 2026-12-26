@@ -1,9 +1,9 @@
 ## scope = any
 alias[effect:<scripted_effect>] = yes
 
-### Adds the stability to the country in scope. Example: add_stability = 5.
+### Adds stability to the country in scope. 0.05 adds 5%, -0.05 takes 5% away. Example: add_stability = 0.05.
 ## scope = country
-alias[effect:add_stability] = variable_field
+alias[effect:add_stability] = variable_field[-1..1]
 
 ### Adds manpower to the country in scope or locally on a state if in state scope.
 ## scope = { state country }
@@ -657,7 +657,7 @@ alias[effect:set_politics] = {
 ## scope = country
 alias[effect:set_popularities] = {
 	## cardinality = 1..inf
-	<ideology> = variable_field
+	<ideology> = variable_field[0..100]
 }
 
 ### Add idea(s) to country.
@@ -1162,7 +1162,7 @@ alias[effect:add_popularity] = {
 	ideology = variable_field
 	ideology = enum[country_tags]
 	ideology = scope[country]
-	popularity = variable_field
+	popularity = variable_field[-1..1]
 }
 
 ### Remove all ideas with specified trait from country.
@@ -2034,7 +2034,7 @@ alias[effect:modify_tech_sharing_bonus] = {
 ### Adds % freedom score to the autonomy.
 ## scope = country
 alias[effect:add_autonomy_ratio] = {
-	value = variable_field
+	value = variable_field[-1..1]
 	## cardinality = 0..1
 	localization = localisation
 }
@@ -2210,15 +2210,15 @@ alias[effect:set_building_level] = {
 	}
 }
 
-### Sets the stability to the country in scope. Example: set_stability = 80.
+### Sets the stability of the country in scope. 0.8 is 80%. Example: set_stability = 0.8.
 ## scope = country
 alias[effect:set_stability] = variable_field[0..1]
 
-### Adds the war support to the country in scope. Example: add_war_support = 5.
+### Adds war support to the country in scope. 0.05 adds 5%, -0.05 takes 5% away. Example: add_war_support = 0.05.
 ## scope = country
 alias[effect:add_war_support] = variable_field[-1..1]
 
-### Sets the war support to the country in scope. Example: set_war_support = 80.
+### Sets the war support of the country in scope. 0.8 is 80%. Example: set_war_support = 0.8.
 ## scope = country
 alias[effect:set_war_support] = variable_field[0..1]
 
@@ -2742,7 +2742,7 @@ alias[effect:remove_exile_tag] = yes
 
 ### Set_legitimacy = 10. Sets legitimacy on scope country to specified value. Value has to be 0-100.
 ## scope = country
-alias[effect:set_legitimacy] = int_variable_field
+alias[effect:set_legitimacy] = int_variable_field[0..100]
 
 ### Become exile in target nation. become_exiled_in = { target = TAG legitimacy = 0-100 (optional) }.
 ## scope = country
@@ -2750,7 +2750,7 @@ alias[effect:become_exiled_in] = {
 	target = scope[country]
 	target = enum[country_tags]
 	## cardinality = 0..1
-	legitimacy = float
+	legitimacy = float[0..100]
 }
 
 ### Set_faction_name = NEW_LOC_KEY. Sets the faction name to whatever the new key localises to.
@@ -3275,7 +3275,7 @@ alias[effect:add_mines] = { region = <strategic_region> amount = int_variable_fi
 
 ### Set country's current fuel ratio relative to its capacity.
 ## scope = country
-alias[effect:set_fuel_ratio] = float
+alias[effect:set_fuel_ratio] = float[0..1]
 
 ### Ends the exile of of the current scope's country.
 ## scope = country
@@ -3785,7 +3785,7 @@ alias[effect:hidden_effect] = {
 
 ### Adds legitimacy to scope country. Value has to be 0-100.
 ## scope = country
-alias[effect:add_legitimacy] = int_variable_field
+alias[effect:add_legitimacy] = int_variable_field[-100..100]
 
 ### Kills a ideology leader and removes him completely, making the next in line the new party leader.
 ## scope = country

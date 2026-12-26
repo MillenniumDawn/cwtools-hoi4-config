@@ -541,7 +541,7 @@ alias[trigger:all_allied_country] = single_alias_right[any_all_trigger_clause]
 
 ### Check if a country is close to surrendering.
 ## scope = country
-alias[trigger:surrender_progress] = variable_field
+alias[trigger:surrender_progress] = variable_field[0..1]
 
 ### Checks if daily political power increase is more or less that specified value. Example: political_power_daily > 1.5.
 ## scope = country
@@ -1150,7 +1150,7 @@ alias[trigger:has_autonomy_state] = <autonomy>
 
 ### Check if autonomy progress ratio is higher than value, example.
 ## scope = country
-alias[trigger:compare_autonomy_progress_ratio] = float
+alias[trigger:compare_autonomy_progress_ratio] = float[0..1]
 
 ### Check if autonomy state is higher than other one, example.
 ## scope = country
@@ -1178,7 +1178,7 @@ alias[trigger:has_state_category] = <state_category>
 
 ### Check that ratio of cavalry brigades in the composition of a side of combating troops are over a certain level.
 ## scope = combat
-alias[trigger:has_cavalry_ratio] = float
+alias[trigger:has_cavalry_ratio] = float[0..1]
 
 ### Check the number of states occupied by nation.
 ## scope = country
@@ -1471,11 +1471,11 @@ alias[trigger:alliance_naval_strength_ratio] = float
 
 ### Check value of stability 0-1. Example has_stability < 0.6.
 ## scope = country
-alias[trigger:has_stability] = variable_field_32
+alias[trigger:has_stability] = variable_field_32[0..1]
 
 ### Check value of war_support 0-1. Example has_war_support < 0.6.
 ## scope = country
-alias[trigger:has_war_support] = variable_field_32
+alias[trigger:has_war_support] = variable_field_32[0..1]
 
 ### Check if all unit leaders meets the trigger.
 ## scope = country
@@ -1942,7 +1942,7 @@ alias[trigger:has_country_leader_with_trait] = <country_leader_trait>
 
 ### Check scope country legitimacy 0-100. Example: has_legitimacy < 60.
 ## scope = country
-alias[trigger:has_legitimacy] = int
+alias[trigger:has_legitimacy] = int[0..100]
 
 ### Checks if a rule set for a country. Example: has_rule = can_puppet.
 ## scope = country
@@ -2061,7 +2061,7 @@ alias[trigger:naval_strength_comparison] = {
 
 ### Compares the fuel ratio to a variable.
 ## scope = country
-alias[trigger:fuel_ratio] = float
+alias[trigger:fuel_ratio] = variable_field[0..1]
 
 ### Checks the days since last strategic bombing.
 ## scope = { state }
@@ -2109,7 +2109,7 @@ alias[trigger:<building>] = int_variable_field
 
 ### Checks ideology popularity.
 ## scope = country
-alias[trigger:<ideology>] = variable_field
+alias[trigger:<ideology>] = variable_field[0..1]
 
 ### Checks ideology popularity.
 ## scope = country
@@ -2151,27 +2151,27 @@ alias[trigger:impassable] = bool
 
 ### Check value of casualties_war_support. This becomes more negative as the malus grows (it won't be positive). Example casualties_war_support < 0.
 ## scope = country
-alias[trigger:has_casualties_war_support] = float
+alias[trigger:has_casualties_war_support] = float[0..1]
 
 ### Check value of casualties_war_support. This becomes more negative as the malus grows (it won't be positive). Example casualties_war_support < 0.
 ## scope = country
-alias[trigger:has_casualties_war_support] = variable_field_32
+alias[trigger:has_casualties_war_support] = variable_field_32[0..1]
 
 ### Check value of convoys_war_support. This becomes more negative as the malus grows (it won't be positive). Example convoys_war_support < 0.
 ## scope = country
-alias[trigger:has_convoys_war_support] = float
+alias[trigger:has_convoys_war_support] = float[0..1]
 
 ### Check value of convoys_war_support. This becomes more negative as the malus grows (it won't be positive). Example convoys_war_support < 0.
 ## scope = country
-alias[trigger:has_convoys_war_support] = variable_field_32
+alias[trigger:has_convoys_war_support] = variable_field_32[0..1]
 
 ### Check value of bombing_war_support. This becomes more negative as the malus grows (it won't be positive). Example bombing_war_support < 0.
 ## scope = country
-alias[trigger:has_bombing_war_support] = float
+alias[trigger:has_bombing_war_support] = float[0..1]
 
 ### Check value of bombing_war_support. This becomes more negative as the malus grows (it won't be positive). Example bombing_war_support < 0.
 ## scope = country
-alias[trigger:has_bombing_war_support] = variable_field_32
+alias[trigger:has_bombing_war_support] = variable_field_32[0..1]
 
 ### Checks for amount of resources in country
 ## scope = country
