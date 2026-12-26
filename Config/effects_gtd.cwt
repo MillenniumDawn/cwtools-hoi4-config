@@ -168,8 +168,9 @@ alias[effect:complete_special_project] = value[variable]
 ### Complete a special project for the country in scope. This effect will not take into account the current state of the project tree and will allow you to unlock a project even if the one before is not unlocked. Since the project is not completed within a facility, the facility state and scientist effects are NOT applied.
 ## scope = country
 alias[effect:complete_special_project] = {
-	project = scope[project]
-	project = value[variable]
+    # project, scientist, state accepts variables and keywords.
+    project =  scope[project]
+    project =  value[variable]
 	### By default the scientist who works on the project, if any. `iteration_output` needs one.
 	## cardinality = 0..1
 	scientist = <character>
