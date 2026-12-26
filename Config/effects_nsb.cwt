@@ -486,7 +486,7 @@ alias[effect:set_character_flag] = {
 	flag = value_set[character_flag]
 	value = int
 	## cardinality = 0..1
-	days = int
+	days = int_variable_field
 }
 
 ## scope = { character unit_leader }

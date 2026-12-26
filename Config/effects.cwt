@@ -144,7 +144,7 @@ alias[effect:set_country_flag] = {
 	flag = value_set[country_flag]
 	value = int
 	## cardinality = 0..1
-	days = int
+	days = int_variable_field
 }
 
 ### Clear country flag.
@@ -161,7 +161,7 @@ alias[effect:set_global_flag] = {
 	flag = value_set[global_flag]
 	value = int
 	## cardinality = 0..1
-	days = int
+	days = int_variable_field
 }
 
 ### Clear global flag.
@@ -808,7 +808,7 @@ alias[effect:set_state_flag] = {
 	flag = value_set[state_flag]
 	value = int
 	## cardinality = 0..1
-	days = int
+	days = int_variable_field
 }
 
 ### Clear state flag.
@@ -2286,7 +2286,7 @@ alias[effect:set_unit_leader_flag] = {
 	flag = value_set[leader_flag]
 	value = int
 	## cardinality = 0..1
-	days = int
+	days = int_variable_field
 }
 
 ### Modify unit leader flag. Only modifies if flag already exists.
