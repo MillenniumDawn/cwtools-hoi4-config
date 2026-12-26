@@ -1,6 +1,7 @@
 # TODO - DOCUMENTATION!
 
 types = {
+	## unique = yes
 	type[doctrine_track] = {
 		path = "game/common/doctrines/tracks"
 	}

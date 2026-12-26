@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[ace] = {
 		path = "game/common/aces"
 		skip_root_key = modifiers

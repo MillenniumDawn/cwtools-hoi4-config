@@ -1,8 +1,10 @@
 types = {
+	## unique = yes
 	type[ai_area] = {
 		path = "game/common/ai_areas"
 		skip_root_key = areas
 	}
+	## unique = yes
 	type[ai_focus] = {
 		path = "game/common/ai_focuses"
 		subtype[research] = {
@@ -22,12 +24,15 @@ types = {
 	type[ai_peace] = {
 		path = "game/common/ai_peace"
 	}
+	## unique = yes
 	type[ai_template] = {
 		path = "game/common/ai_templates"
 	}
+	## unique = yes
 	type[ai_equipment_design_group] = {
 		path = "game/common/ai_equipment"
 	}
+	## unique = yes
 	type[ai_faction_theater] = {
 		path = "game/common/ai_faction_theaters"
 	}

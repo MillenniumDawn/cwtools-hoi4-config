@@ -1,5 +1,6 @@
 types = {
 	## type_key_filter = adjacency_rule
+	## unique = yes
 	type[adjaceny_rule] = {
 		path = "game/map"
 		path_file = "adjacency_rules.txt"

@@ -1,6 +1,7 @@
 # TODO - DOCUMENTATION! and validation of rules
 
 types = {
+	## unique = yes
 	type[faction_goal] = {
 		path = "game/common/factions/goals"
 		subtype[manifest] = {
@@ -11,13 +12,16 @@ types = {
 
 		}
 	}
+	## unique = yes
 	type[faction_member_upgrade] = {
 		path = "game/common/factions/member_upgrades"
 		path_strict = yes
 	}
+	## unique = yes
 	type[faction_member_upgrade_group] = {
 		path = "game/common/factions/member_upgrades/member_groups"
 	}
+	## unique = yes
 	type[faction_rule] = {
 		path = "game/common/factions/rules"
 		path_strict = yes
@@ -25,16 +29,20 @@ types = {
 			type = peace_conference_rules
 		}
 	}
+	## unique = yes
 	type[faction_rule_group] = {
 		path = "game/common/factions/rules/groups"
 	}
+	## unique = yes
 	type[faction_template] = {
 		path = "game/common/factions/templates"
 	}
+	## unique = yes
 	type[faction_upgrade] = {
 		path = "game/common/factions/upgrades"
 		path_strict = yes
 	}
+	## unique = yes
 	type[faction_upgrade_group] = {
 		path = "game/common/factions/upgrades/groups"
 	}

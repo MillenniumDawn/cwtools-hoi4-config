@@ -1,5 +1,6 @@
 types = {
 	## type_key_filter <> phases
+	## unique = yes
 	type[combat_tactic] = {
 		path = "game/common"
 		path_file = "combat_tactics.txt"

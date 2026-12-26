@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[scripted_diplomatic_action] = {
 		path = "game/common/scripted_diplomatic_actions"
 		skip_root_key = scripted_diplomatic_actions

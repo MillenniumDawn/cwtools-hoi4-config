@@ -1,5 +1,6 @@
 types = {
 	## type_key_filter = pdxmesh
+	## unique = yes
 	type[pdxmesh] = {
 		skip_root_key = objectTypes
 		path = "game/gfx"
@@ -8,6 +9,7 @@ types = {
 	}
 
 	## type_key_filter = entity
+	## unique = yes
 	type[entity] = {
 		path = "game/gfx"
 		path_extension = .asset
@@ -15,6 +17,7 @@ types = {
 	}
 
 	## type_key_filter = animation
+	## unique = yes
 	type[model_animation] = {
 		path = "game/gfx"
 		path_extension = .asset

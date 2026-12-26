@@ -1,5 +1,6 @@
 types = {
 	## type_key_filter = pdxparticle
+	## unique = yes
 	type[pdxparticle] = {
 		name_field = name
 		path = "game/gfx/particles"
@@ -8,6 +9,7 @@ types = {
 		skip_root_key = objectTypes
 	}
 	## type_key_filter = particle
+	## unique = yes
 	type[particle] = {
 		name_field = name
 		path = "game/gfx/particles"

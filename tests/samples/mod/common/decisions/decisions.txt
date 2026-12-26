@@ -21,6 +21,10 @@ sample_category = {
 		timeout_effect = { add_stability = -0.05 }
 	}
 
+	# The game keeps only one of two definitions with the same name
+	sample_decision_twice = { icon = GFX_sample name = sample_text cost = 50 } # expect CW261
+	sample_decision_twice = { icon = GFX_sample name = sample_text cost = 50 } # expect CW261
+
 	sample_decision_mistakes = {
 		icon = GFX_sample
 		name = sample_text

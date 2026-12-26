@@ -8,3 +8,6 @@ sample_dynamic_modifier_mistakes = {
 	enable = { add_political_power = 10 } # expect CW263
 	icon = GFX_missing # expect CW500
 }
+
+sample_dynamic_modifier_twice = { stability_factor = 0.05 } # expect CW261
+sample_dynamic_modifier_twice = { stability_factor = 0.05 } # expect CW261

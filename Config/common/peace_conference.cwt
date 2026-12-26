@@ -1,4 +1,5 @@
 types = {
+    ## unique = yes
     type[peace_action_categories] = {
 		path = "game/common/peace_conference/categories"
 		skip_root_key = peace_action_categories
@@ -6,10 +7,12 @@ types = {
             default = yes
         }
     }
+    ## unique = yes
     type[peace_ai_desires] = {
 		path = "game/common/peace_conference/ai_peace"
 		skip_root_key = peace_ai_desires
     }
+    ## unique = yes
     type[peace_action_modifiers] = {
 		path = "game/common/peace_conference/cost_modifiers"
 		skip_root_key = peace_action_modifiers

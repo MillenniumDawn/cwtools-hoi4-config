@@ -1,8 +1,10 @@
 types = {
+	## unique = yes
 	type[country_leader_trait] = {
 		skip_root_key = leader_traits
 		path = "game/common/country_leader"
 	}
+	## unique = yes
 	type[unit_leader_trait] = {
 		path = "game/common/unit_leader"
 		skip_root_key = leader_traits
@@ -43,6 +45,7 @@ types = {
 			slot = scalar
 		}
 	}
+	## unique = yes
 	type[scientist_trait] = {
 		path = "game/common/scientist_traits"
 	}

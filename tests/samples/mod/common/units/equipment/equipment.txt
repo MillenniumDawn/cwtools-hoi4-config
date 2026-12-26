@@ -10,4 +10,7 @@ equipments = {
 		type = infantry
 		picture = sample_rifle_medium # expect CW500
 	}
+
+	sample_rifle_twice = { is_archetype = yes type = infantry picture = sample_rifle } # expect CW261
+	sample_rifle_twice = { is_archetype = yes type = infantry picture = sample_rifle } # expect CW261
 }

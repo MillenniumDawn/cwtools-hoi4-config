@@ -1,8 +1,10 @@
 types = {
+    ## unique = yes
     type[raid_category] = {
         path = "game/common/raids/categories"
         skip_root_key = categories
     }
+    ## unique = yes
     type[raid] = {
         path = "game/common/raids"
         skip_root_key = types

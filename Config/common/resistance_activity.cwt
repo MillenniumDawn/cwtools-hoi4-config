@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[resistance_activity] = {
 		path = "game/common/resistance_activity"
 	}

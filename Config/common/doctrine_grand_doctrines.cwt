@@ -1,6 +1,7 @@
 # TODO - DOCUMENTATION!
 
 types = {
+	## unique = yes
 	type[grand_doctrine] = {
 		path = "game/common/doctrines/grand_doctrines"
 		subtype[land_grand_doctrine] = {

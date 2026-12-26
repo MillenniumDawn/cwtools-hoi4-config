@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[equipment] = {
 		skip_root_key = equipments
 		skip_root_key = duplicate_archetypes
@@ -87,6 +88,7 @@ types = {
 			archetype = <equipment.railway_gun_archetype>
 		}
 	}
+	## unique = yes
 	type[upgrade] = {
 		skip_root_key = upgrades
 		path = "game/common/units/equipment/upgrades"
@@ -104,6 +106,7 @@ types = {
 		}
 	}
 	## type_key_filter <> limit
+	## unique = yes
 	type[module] = {
 		skip_root_key = equipment_modules
 		path = "game/common/units/equipment/modules"
@@ -112,10 +115,12 @@ types = {
 		## required_any_instance = { spriteType = GFX_EMI_$ spriteType = GFX_SMI_$ }
 		subtype[module_icon] = { }
 	}
+	## unique = yes
 	type[critical_part] = {
 		skip_root_key = critical_parts
 		path = "game/common/units/critical_parts"
 	}
+	## unique = yes
 	type[duplicate_archetypes] = {
 		skip_root_key = duplicate_archetypes
 		path = "game/common/units/equipment"

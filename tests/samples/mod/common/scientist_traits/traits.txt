@@ -8,3 +8,6 @@ sample_scientist_trait_mistakes = {
 	modifier = { special_project_sped_factor = 0.1 } # expect CW263
 	modifir = { special_project_speed_factor = 0.1 } # expect CW262
 }
+
+sample_scientist_trait_twice = { icon = GFX_sample } # expect CW261
+sample_scientist_trait_twice = { icon = GFX_sample } # expect CW261

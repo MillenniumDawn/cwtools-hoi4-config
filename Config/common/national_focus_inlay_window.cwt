@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[focus_inlay_window] = {
 		path = "game/common/focus_inlay_windows"
 	}

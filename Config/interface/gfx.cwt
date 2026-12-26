@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[spriteType] = {
 		path = "game/interface"
 

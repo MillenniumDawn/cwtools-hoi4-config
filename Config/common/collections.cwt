@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[collection] = {
 		path = "game/common/collections"
 	}

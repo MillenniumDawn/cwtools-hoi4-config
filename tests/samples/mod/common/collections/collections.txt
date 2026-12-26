@@ -14,3 +14,6 @@ sample_collection_mistakes = {
 		limit = { has_wra = yes } # expect CW263
 	}
 }
+
+sample_collection_twice = { input = game:all_countries } # expect CW261
+sample_collection_twice = { input = game:all_countries } # expect CW261

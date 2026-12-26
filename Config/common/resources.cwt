@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[resource] = {
 		skip_root_key = resources
 		path = "game/common/resources"

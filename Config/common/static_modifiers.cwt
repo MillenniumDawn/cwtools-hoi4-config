@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[static_modifier] = {
 		path = "game/common/modifiers"
 		path_strict = yes

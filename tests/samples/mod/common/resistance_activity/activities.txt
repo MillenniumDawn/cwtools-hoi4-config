@@ -15,3 +15,6 @@ sample_activity_mistakes = {
 	alert_text = missing_text # expect CW100
 	max_amout = 1 # expect CW263
 }
+
+sample_activity_twice = { duration = 30 } # expect CW261
+sample_activity_twice = { duration = 30 } # expect CW261

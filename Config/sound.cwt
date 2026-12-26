@@ -7,6 +7,7 @@ types = {
 		path_extension = .asset
     }
     ## type_key_filter = soundeffect
+    ## unique = yes
     type[soundeffect] = {
 		path = "game/sound"
 		path = "game/integrated_dlc"
@@ -14,6 +15,7 @@ types = {
 		path_extension = .asset
     }
     ## type_key_filter = sound
+    ## unique = yes
     type[sound] = {
 		path = "game/sound"
 		path = "game/integrated_dlc"

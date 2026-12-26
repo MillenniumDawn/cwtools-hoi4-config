@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[building] = {
 		path = "game/common/buildings"
 		skip_root_key = buildings
@@ -27,6 +28,7 @@ types = {
 			}
 		}
 	}
+	## unique = yes
 	type[spawn_point] = {
 		path = "game/common/buildings"
 		skip_root_key = spawn_points

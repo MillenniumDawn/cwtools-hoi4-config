@@ -28,3 +28,6 @@ sample_strategy_mistakes = {
 		value = high # expect CW240
 	}
 }
+
+sample_strategy_twice = { enable = { has_war = yes } } # expect CW261
+sample_strategy_twice = { enable = { has_war = yes } } # expect CW261

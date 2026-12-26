@@ -9,3 +9,6 @@ sample_faction_template_mistakes = {
 	icon = GFX_sampel # expect CW500
 	manifest = sample_manifest
 }
+
+sample_faction_template_twice = { name = sample_text icon = GFX_sample manifest = sample_manifest } # expect CW261
+sample_faction_template_twice = { name = sample_text icon = GFX_sample manifest = sample_manifest } # expect CW261

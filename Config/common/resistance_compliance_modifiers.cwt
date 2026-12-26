@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[resistance_compliance_modifier] = {
 		path = "game/common/resistance_compliance_modifiers"
 		subtype[compliance] = {

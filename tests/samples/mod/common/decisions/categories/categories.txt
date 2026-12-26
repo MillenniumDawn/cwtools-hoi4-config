@@ -19,3 +19,6 @@ sample_category_mistakes = {
 	alowed = { tag = AAA } # expect CW262
 	visible_when_empty = perhaps # expect CW240
 }
+
+sample_category_twice = { icon = GFX_sample } # expect CW261
+sample_category_twice = { icon = GFX_sample } # expect CW261
