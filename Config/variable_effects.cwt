@@ -1,32 +1,19 @@
 ### Sets a variable to a value or another variable.
 ## scope = any
 alias[effect:set_variable] = {
-	## cardinality = 1..2
 	value_set[variable] = variable_field
-	## cardinality = 1..2
 	value_set[variable] = scope_field
-	## cardinality = 1..2
 	value_set[variable] = token:<ideology>
-	## cardinality = 1..2
 	value_set[variable] = token:<ideology>_subtype
-	## cardinality = 1..2
 	value_set[variable] = token:<operation>
-	## cardinality = 1..2
 	value_set[variable] = token:<equipment>
-	## cardinality = 1..2
 	value_set[variable] = token:<technology>
-	## cardinality = 1..2
 	value_set[variable] = token:<idea>
-	## cardinality = 1..2
 	value_set[variable] = token:<country_leader_trait>
-	## cardinality = 1..2
 	value_set[variable] = token:<unit_leader_trait>
-	## cardinality = 1..2
 	value_set[variable] = token:<module>
-	## cardinality = 1..2
 	value_set[variable] = token:<building>
 	# This exists to cull unsupported values. Values above provide some autofill
-	## cardinality = 1..2
 	value_set[variable] = scalar
 
 	## cardinality = 0..1
@@ -58,7 +45,6 @@ alias[effect:set_variable] = {
 ### Sets a variable to the result of a math expression.
 ## scope = any
 alias[effect:set_variable] = {
-	## cardinality = 1..2
 	value_set[variable] = single_alias_right[mathexprnest]
 	## cardinality = 0..1
 	tooltip = localisation
@@ -103,9 +89,7 @@ alias[effect:multiply_variable] = single_alias_right[var_and_value_clause]
 ### Divides a variable to a value or another variable.
 ## scope = any
 alias[effect:divide_variable] = { # var_equals_value_clause
-	## cardinality = 1..2
 	value[variable] = variable_field
-	## cardinality = 1..2
 	value[variable] = scalar
 	## cardinality = 0..1
 	tooltip = localisation

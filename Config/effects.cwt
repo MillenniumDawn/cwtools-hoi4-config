@@ -3027,9 +3027,7 @@ alias[effect:resize_array] = {
 ### Resizes array.
 ## scope = any
 alias[effect:resize_array] = {
-	## cardinality = 1..2
 	value_set[array] = int_variable_field_32
-	## cardinality = 1..2
 	value_set[variable] = int_variable_field_32
 	## cardinality = 0..1
 	### Optional, if not specified and array grows the new elements are set to this (default 0).

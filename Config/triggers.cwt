@@ -109,12 +109,9 @@ alias[trigger:check_variable] = {
 ### Compares a variable to a number or variable.
 ## scope = any
 alias[trigger:check_variable] = {
-	## cardinality = 1..4
 	value[variable] = variable_field
-	## cardinality = 1..4
 	value[variable] = scope_field
 	#### This exists to cull unsupported values. Values above provide some autofill
-	## cardinality = 1..4
 	value[variable] = scalar
 	### Defaults to greater_than_or_equals.
 	## cardinality = 0..1
