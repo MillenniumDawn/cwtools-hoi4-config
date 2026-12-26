@@ -2866,14 +2866,17 @@ alias[effect:add_to_array] = {
 ### Removes an element from an array using value or index.
 ## scope = any
 alias[effect:remove_from_array] = {
-	array = value_set[array]
-	array = value_set[variable]
+	array = value[array]
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = variable_field_32
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = scope_field
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = enum[country_tags]
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = value_set[token]
 }
@@ -2881,9 +2884,7 @@ alias[effect:remove_from_array] = {
 ### Removes an element from an array using value or index.
 ## scope = any
 alias[effect:remove_from_array] = {
-	array = value_set[array]
-	array = value_set[variable]
-	array = value_set[token]
+	array = value[array]
 	### Optional, use value or this. If neither it removes last element.
     index = int_variable_field_32
 }
@@ -2891,14 +2892,10 @@ alias[effect:remove_from_array] = {
 ### Removes an element from an array using value or index.
 ## scope = any
 alias[effect:remove_from_array] = {
-	value_set[array] = variable_field_32
-	value_set[variable] = variable_field_32
-	value_set[array] = scope_field
-	value_set[variable] = scope_field
-	value_set[array] = enum[country_tags]
-	value_set[variable] = enum[country_tags]
-	value_set[array] = value_set[token]
-	value_set[variable] = value_set[token]
+	value[array] = variable_field_32
+	value[array] = scope_field
+	value[array] = enum[country_tags]
+	value[array] = value_set[token]
 }
 
 ### Clears the contents of array.
@@ -2975,14 +2972,17 @@ alias[effect:add_to_temp_array] = {
 ### Removes an element from a temporary array using value or index.
 ## scope = any
 alias[effect:remove_from_temp_array] = {
-	array = value_set[array]
-	array = value_set[variable]
+	array = value[array]
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = variable_field_32
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = scope_field
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = enum[country_tags]
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = value_set[token]
 }
@@ -2990,9 +2990,7 @@ alias[effect:remove_from_temp_array] = {
 ### Removes an element from a temporary array using value or index.
 ## scope = any
 alias[effect:remove_from_temp_array] = {
-	array = value_set[array]
-	array = value_set[variable]
-	array = value_set[token]
+	array = value[array]
 	### Optional, use value or this. If neither it removes last element.
     index = int_variable_field_32
 }
@@ -3000,22 +2998,15 @@ alias[effect:remove_from_temp_array] = {
 ### Removes an element from a temporary array using value or index.
 ## scope = any
 alias[effect:remove_from_temp_array] = {
-	value_set[array] = variable_field_32
-	value_set[variable] = variable_field_32
-	value_set[array] = scope_field
-	value_set[variable] = scope_field
-	value_set[array] = enum[country_tags]
-	value_set[variable] = enum[country_tags]
-	value_set[array] = value_set[token]
-	value_set[variable] = value_set[token]
+	value[array] = variable_field_32
+	value[array] = scope_field
+	value[array] = enum[country_tags]
+	value[array] = value_set[token]
 }
 
 ### Clears the contents of a temporary array.
 ## scope = any
 alias[effect:clear_temp_array] = value[array]
-### Clears the contents of a temporary array.
-## scope = any
-alias[effect:clear_temp_array] = variable_field_32
 
 ### Resizes a temp array.
 ## scope = any
@@ -3186,7 +3177,7 @@ alias[effect:for_loop_effect] = {
 	add = variable_field_32
 	## cardinality = 0..1
 	### Optional (default 'v') current value of iteration will be stored in this temp variable.
-	value = scalar
+	value = value_set[variable]
 	## cardinality = 0..1
 	### Optional (default 'break') set this temp variable to non zero to break the loop.
 	break = scalar

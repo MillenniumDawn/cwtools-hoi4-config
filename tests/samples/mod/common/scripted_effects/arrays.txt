@@ -1,0 +1,52 @@
+sample_effect_arrays = {
+	add_to_array = { sample_array = AAA }
+	add_to_array = { array = sample_array value = THIS index = 0 }
+	# Without a value it adds the scope
+	add_to_array = { array = global.sample_array }
+	resize_array = { sample_array = 3 }
+	remove_from_array = { sample_array = AAA }
+	remove_from_array = { array = sample_array value = THIS }
+	remove_from_array = { array = sample_array index = 0 }
+	# Without a value or an index it removes the last element
+	remove_from_array = { array = sample_array }
+	clear_array = sample_array
+	add_to_temp_array = { sample_temp_array = 1 }
+	remove_from_temp_array = { array = sample_temp_array }
+	clear_temp_array = sample_temp_array
+	for_each_scope_loop = {
+		array = potential_and_current_enemies
+		add_political_power = 1
+	}
+	# The variable of a loop is set for the effects in it
+	for_loop_effect = {
+		start = 1
+		end = 5
+		value = sample_loop_counter
+		add_political_power = sample_loop_counter
+	}
+	if = {
+		limit = {
+			is_in_array = { global.sample_array = THIS }
+			is_in_array = { array = ROOT.sample_array value = THIS }
+			any_of_scopes = { array = sample_array has_war = yes }
+		}
+		add_political_power = 1
+	}
+}
+
+sample_effect_arrays_mistakes = {
+	for_each_scope_loop = {
+		array = sample_array
+		brek = sample_break # expect CW263
+		add_political_power = 1
+	}
+	find_highest_in_array = {
+		array = sample_array
+		value = sample_highest
+		indx = sample_highest_index # expect CW263
+	}
+	for_loop_effect = {
+		value = sample_loop_index
+		add_political_power = sample_loop_indx # expect CW246
+	}
+}
