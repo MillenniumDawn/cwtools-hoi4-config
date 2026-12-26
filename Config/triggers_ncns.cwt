@@ -129,6 +129,9 @@ alias[trigger:any_collection_element] = {
 	collection = enum[built_in_collections]
 	### Anonymous collection
 	collection = single_alias_right[anonymous_collection]
+	### How many elements have to match, by default 1.
+	## cardinality = 0..1
+	count = int_variable_field
 	alias_name[trigger] = alias_match_left[trigger]
 }
 

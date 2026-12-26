@@ -70,6 +70,9 @@ alias[effect:add_mastery] = {
 	### Add mastery to all tracks of a specified folder (land/naval/air by default)
 	## cardinality = 0..1
 	folder = <doctrine_folder>
+	### Add mastery only to the track at this position in its folder, counted from 0
+	## cardinality = 0..1
+	index = int[0..inf]
 }
 
 ### Add daily progress made within a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
@@ -97,6 +100,9 @@ alias[effect:add_daily_mastery] = {
 	### Add mastery to all tracks of a specified folder (land/naval/air by default)
 	## cardinality = 0..1
 	folder = <doctrine_folder>
+	### Add mastery only to the track at this position in its folder, counted from 0
+	## cardinality = 0..1
+	index = int[0..inf]
 }
 
 ### Add % modifier for mastery income of a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
@@ -124,6 +130,9 @@ alias[effect:add_mastery_bonus] = {
 	### Add mastery to all tracks of a specified folder (land/naval/air by default)
 	## cardinality = 0..1
 	folder = <doctrine_folder>
+	### Add mastery only to the track at this position in its folder, counted from 0
+	## cardinality = 0..1
+	index = int[0..inf]
 }
 
 ### Enables specified tactic.

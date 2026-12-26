@@ -99,6 +99,7 @@ collection = {
 		## cardinality = 0..inf
 		is_not_core_of = value[variable]
 		## cardinality = 0..inf
+		## push_scope = any
 		limit = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}
@@ -153,6 +154,7 @@ single_alias[anonymous_collection] = {
 		## cardinality = 0..inf
 		value[arrays_compatible_with_operators]
 		## cardinality = 0..inf
+		## push_scope = any
 		limit = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}
