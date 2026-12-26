@@ -53,6 +53,13 @@ sample_effect_fields = {
 		upgrades = { }
 		obsolete = no
 	}
+	create_equipment_variant = { name = Sample-2 type = infantry_equipment }
+	# The name of a variant is not a localisation key, with quotes or without
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 1 variant_name = Sample-2 }
+	add_equipment_production = {
+		equipment = { type = infantry_equipment version_name = Sample-2 }
+		amount = 1
+	}
 	add_ai_strategy = {
 		type = intelligence_agency_branch_desire_factor
 		id = branch_sample

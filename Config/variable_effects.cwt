@@ -70,6 +70,10 @@ alias[effect:add_to_variable]  = single_alias_right[set_var_equals_value_clause]
 
 ### Adds a value or a variable to another one. Can define numerical variable with value = 0
 ## scope = any
+alias[effect:add_to_variable] = single_alias_right[set_var_equals_value_clause_mathexpr]
+
+### Adds a value or a variable to another one. Can define numerical variable with value = 0
+## scope = any
 alias[effect:add_to_variable] = single_alias_right[set_var_and_value_clause]
 
 ### Subtracts a value or a variable to another one. Can define numerical variable with value = 0
@@ -78,11 +82,19 @@ alias[effect:subtract_from_variable] = single_alias_right[set_var_equals_value_c
 
 ### Subtracts a value or a variable to another one. Can define numerical variable with value = 0
 ## scope = any
+alias[effect:subtract_from_variable] = single_alias_right[set_var_equals_value_clause_mathexpr]
+
+### Subtracts a value or a variable to another one. Can define numerical variable with value = 0
+## scope = any
 alias[effect:subtract_from_variable] = single_alias_right[set_var_and_value_clause]
 
 ### Multiplies a variable to a value or another variable.
 ## scope = any
 alias[effect:multiply_variable] = single_alias_right[var_equals_value_clause]
+
+### Multiplies a variable to a value or another variable.
+## scope = any
+alias[effect:multiply_variable] = single_alias_right[var_equals_value_clause_mathexpr]
 
 ### Multiplies a variable to a value or another variable.
 ## scope = any
