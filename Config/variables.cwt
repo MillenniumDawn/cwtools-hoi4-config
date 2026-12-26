@@ -1144,6 +1144,7 @@ values = {
 		victim_country
 		target_state
 		target_province
+		target_leader
 		
 		# end of wuw
 
