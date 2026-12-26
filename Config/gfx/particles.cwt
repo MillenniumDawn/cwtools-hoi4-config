@@ -224,7 +224,17 @@ particle = {
 			scalar
 		}
 		## cardinality = 0..1
+		emission_pulse_duration = {
+			## cardinality = 2..2
+			float
+		}
+		## cardinality = 0..1
 		emission_pulse_duration = float
+		## cardinality = 0..1
+		emission_pulse_silence = {
+			## cardinality = 2..2
+			float
+		}
 		## cardinality = 0..1
 		emission_pulse_silence = float
 		## cardinality = 0..1
@@ -428,7 +438,17 @@ particle = {
 				scalar
 			}
 			## cardinality = 0..1
+			emission_pulse_duration = {
+				## cardinality = 2..2
+				float
+			}
+			## cardinality = 0..1
 			emission_pulse_duration = float
+			## cardinality = 0..1
+			emission_pulse_silence = {
+				## cardinality = 2..2
+				float
+			}
 			## cardinality = 0..1
 			emission_pulse_silence = float
 			## cardinality = 0..1
@@ -512,7 +532,7 @@ alias[subsystem_color:color] = {
 	b = { float[0.0..255.0] }
 	## cardinality = 0..1
 	alpha = {
-		## cardinality = 0..1
+		## cardinality = 0..2
 		float[0.0..255.0]
 		## cardinality = 0..2
 		scalar
