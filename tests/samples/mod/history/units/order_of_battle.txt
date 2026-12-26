@@ -1,0 +1,47 @@
+units = {
+	division = {
+		name = "First"
+		location = 1
+		division_template = "Sample Division"
+		force_equipment_variants = {
+			infantry_equipment_0 = { owner = AAA version_name = "Sample" }
+		}
+		officer = {
+			name = "Sample"
+			portraits = { army = { large = "GFX_sample" small = "GFX_sample" } }
+		}
+	}
+	division = {
+		name = "Second"
+		location = 1
+		division_template = "Sample Division"
+		officer = {
+			name = "Sample"
+			portraits = { army = { large = "GFX_missing" } } # expect CW500
+		}
+	}
+	fleet = {
+		name = "Fleet"
+		naval_base = 1
+		task_force = {
+			name = "Force"
+			location = 1
+			ship = {
+				name = "First"
+				definition = base_ship
+				equipment = { sample_ship = { amount = 1 owner = AAA version_name = "Sample" } }
+			}
+			# The game creates this variant.
+			ship = {
+				name = "Second"
+				definition = base_ship
+				equipment = { sample_ship = { amount = 1 owner = AAA version_name = "New" create_if_missing = yes } }
+			}
+			ship = {
+				name = "Third"
+				definition = base_ship
+				equipment = { sample_ship = { amuont = 1 amount = 1 owner = AAA } } # expect CW263
+			}
+		}
+	}
+}

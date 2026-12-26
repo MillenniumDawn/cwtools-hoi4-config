@@ -31,9 +31,9 @@ country_file = {
 		## cardinality = 0..inf
 		use_legacy_ai_pp_spend = bool
 		## cardinality = 0..inf
-		graphical_culture = scalar
+		graphical_culture = enum[graphical_culture]
 		## cardinality = 0..inf
-		graphical_culture_2d = scalar
+		graphical_culture_2d = enum[graphical_culture]
 		color = {
 			## cardinality = 3..3
 			int
@@ -68,6 +68,14 @@ country_file = {
 	}
 }
 enums = {
+	complex_enum[graphical_culture] = {
+		path = "game/common"
+		path_file = "graphicalculturetype.txt"
+		start_from_root = yes
+		name = {
+			enum_name
+		}
+	}
 	# country tags + country tag aliases
 	complex_enum[country_tags] = {
 		path = "game/common/country_tags"

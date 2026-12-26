@@ -1488,13 +1488,9 @@ alias[effect:send_equipment] = {
 	## cardinality = 0..1
 	type = <equipment>
 	## cardinality = 0..1
-	type = value[equipment_variant]
-	## cardinality = 0..1
 	type = value[variable]
 	## cardinality = 0..1
 	equipment = <equipment>
-	## cardinality = 0..1
-	equipment = value[equipment_variant]
 	amount = int_variable_field
 	target = scope[country]
 	target = enum[country_tags]
@@ -2250,8 +2246,6 @@ alias[effect:create_production_license] = {
 	equipment = {
 		### The type of the variant to select. Must be specified
 		type = <equipment.regular_equip>
-		### The type of the variant to select. Must be specified
-		type = value[equipment_variant]
 		### Optional. Default 0. Select the variant with the given version
 		## cardinality = 0..1
 		version = int

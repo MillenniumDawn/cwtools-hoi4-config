@@ -1,0 +1,19 @@
+scripted_gui = {
+	sample_gui = {
+		context_type = player_context
+		window_name = sample_window
+		dirty = sample_variable
+		dynamic_lists = {
+			sample_grid = {
+				array = sample_array
+				entry_container = sample_entry
+			}
+		}
+	}
+
+	sample_gui_mistakes = {
+		context_type = player_context
+		window_name = sample_window
+		dirty = smaple_variable # expect CW246
+	}
+}

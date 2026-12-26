@@ -627,10 +627,6 @@ enums = {
 		navy
 		operative
 	}
-	enum[character_portrait_sizes] = {
-		large
-		small
-	}
 	enum[character_roles] = {
 		country_leader
 		navy_leader

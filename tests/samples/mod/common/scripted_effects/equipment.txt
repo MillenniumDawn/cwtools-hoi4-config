@@ -1,0 +1,17 @@
+sample_equipment = {
+	send_equipment = { type = infantry_equipment_0 amount = 1 target = BBB }
+	send_equipment = { equipment = small_plane_cas_airframe_1 amount = 1 target = BBB }
+	create_production_license = {
+		target = BBB
+		equipment = { type = infantry_equipment_0 version_name = "Sample" }
+	}
+}
+
+sample_equipment_mistakes = {
+	send_equipment = { type = infantry_equpiment_0 amount = 1 target = BBB } # expect CW500
+	send_equipment = { equipment = infantry_equpiment_0 amount = 1 target = BBB } # expect CW500
+	create_production_license = {
+		target = BBB
+		equipment = { type = infantry_equpiment_0 } # expect CW500
+	}
+}
