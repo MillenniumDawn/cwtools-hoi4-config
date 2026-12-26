@@ -1,0 +1,15 @@
+@sample_increase = 5
+
+leader_traits = {
+	sample_leader_trait = {
+		random = no
+		command_cap_increase = @sample_increase
+		command_power = 20
+	}
+
+	sample_leader_trait_mistakes = {
+		random = no
+		command_cap_increase = a_lot # expect CW240
+		command_power = a_lot # expect CW240
+	}
+}

@@ -89,10 +89,10 @@ country_leader_trait = {
 	}
 	### Define how much CP max will be increased when advisor is appointed
 	## cardinality = 0..1
-	command_cap_increase = enum[command_cap_increase]
+	command_cap_increase = float
 	### Define how much CP will be subtracted when advisor is appointed
 	## cardinality = 0..1
-	command_power = enum[command_power_cost]
+	command_power = float
 }
 
 ## push_scope = { unit_leader character }
