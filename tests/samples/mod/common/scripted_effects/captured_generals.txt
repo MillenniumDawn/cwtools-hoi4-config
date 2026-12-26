@@ -1,7 +1,7 @@
 # province is optional in both effects
 sample_effect_captured_generals = {
-	capture_by = { target = AAA }
-	capture_by = { target = AAA province = 1 }
+	capture_by = { country = AAA }
+	capture_by = { country = AAA province = 1 }
 	release_captured_generals_from = { target = AAA }
 }
 

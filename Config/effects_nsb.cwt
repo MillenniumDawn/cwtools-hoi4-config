@@ -1,7 +1,9 @@
+### Executes children effects on every core state of the country in scope (or "random_select_amount" of random states if specified) that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = state
 alias[effect:every_core_state] = single_alias_right[every_effect_clause]
 
+### Executes children effects on random core state that fulfills the "limit" trigger. States in "prioritize" are picked first.
 ## scope = country
 ## push_scope = state
 alias[effect:random_core_state] = single_alias_right[random_prio_state_effect_clause]
@@ -41,6 +43,7 @@ alias[effect:release_puppet_on_controlled] = enum[country_tags]
 ## scope = { country }
 alias[effect:release_puppet_on_controlled] = scope[country]
 
+### Uncompletes a focus for a country. The 'on_uncomplete' effect of each uncompleted focus is executed.
 ## scope = country
 alias[effect:uncomplete_national_focus] = {
 	focus = <focus>
@@ -53,14 +56,17 @@ alias[effect:uncomplete_national_focus] = {
 	refund_political_power = bool
 }
 
+### Executes children effects on every character of the country in scope (or "random_select_amount" of random characters if specified) that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:every_character] = single_alias_right[every_effect_clause]
 
+### Executes children effects on random character of the country in scope that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:random_character] = single_alias_right[random_effect_clause]
 
+### Add corps commander role to character
 ## scope = { character country unit_leader }
 alias[effect:add_corps_commander_role] = {
 	### required in country scope, optional in character scope
@@ -113,32 +119,34 @@ alias[effect:add_corps_commander_role] = {
 	}
 }
 
-### Remove unit leader role to character
+### Remove unit leader role from character
 ## scope = { character unit_leader }
 alias[effect:remove_unit_leader_role] = bool
 
-### Remove unit leader role to character
+### Remove unit leader role from character
 ## scope = { country }
 alias[effect:remove_unit_leader_role] = <character>
+### Remove unit leader role from character
+## scope = { country }
 alias[effect:remove_unit_leader_role] = value[character_token]
 
-### Remove unit leader role to character
+### Remove unit leader role from character
 ## scope = { country }
 alias[effect:remove_unit_leader_role] = value[variable]
 
-### Remove unit leader role to character
+### Remove unit leader role from character
 ## scope = { country }
 alias[effect:remove_unit_leader_role] = value[event_target]
 
-### Remove unit leader role to character
+### Remove unit leader role from character
 ## scope = { country }
 alias[effect:remove_unit_leader_role] = value[global_event_target]
 
-### Remove unit leader role to character
+### Remove unit leader role from character
 ## scope = { country }
 alias[effect:remove_unit_leader_role] = scope[character]
 
-### Remove unit leader role to character
+### Remove unit leader role from character
 ## scope = { country }
 alias[effect:remove_unit_leader_role] = {
 	character = <character>
@@ -149,6 +157,7 @@ alias[effect:remove_unit_leader_role] = {
 	character = scope[character]
 }
 
+### Add field marshal role to character
 ## scope = { character country unit_leader }
 alias[effect:add_field_marshal_role] = {
 	### required in country scope, optional in character scope
@@ -190,6 +199,7 @@ alias[effect:add_field_marshal_role] = {
 	}
 }
 
+### Add naval commander role to character
 ## scope = { character country unit_leader }
 alias[effect:add_naval_commander_role] = {
 	### required in country scope, optional in character scope
@@ -230,6 +240,7 @@ alias[effect:add_naval_commander_role] = {
 	}
 }
 
+### Add country leader role to character
 ## scope = { character country unit_leader }
 alias[effect:add_country_leader_role] = {
 	### required in country scope, optional in character scope
@@ -269,6 +280,7 @@ alias[effect:add_country_leader_role] = {
 	}
 }
 
+### Remove country leader role from character
 ## scope = { character country unit_leader }
 alias[effect:remove_country_leader_role] = {
 	### required in country scope, optional in character scope
@@ -294,6 +306,7 @@ alias[effect:remove_country_leader_role] = {
 	ideology = enum[sub_ideology]
 }
 
+### Add advisor role to character. Use activate = yes to hire the advisor directly.
 ## scope = { character country unit_leader }
 alias[effect:add_advisor_role] = {
 	### required in country scope, optional in character scope
@@ -326,6 +339,11 @@ alias[effect:add_advisor_role] = {
 		name = localisation
 		## cardinality = 0..1
 		desc = localisation
+		## replace_scope = { this = character root = country }
+		## cardinality = 0..1
+		allowed = {
+			alias_name[trigger] = alias_match_left[trigger]
+		}
 		### Sets advsior effects.
 		## cardinality = ~1..1
 		traits = {
@@ -362,6 +380,7 @@ alias[effect:add_advisor_role] = {
 	}
 }
 
+### Remove advisor role from character
 ## scope = { character country unit_leader }
 alias[effect:remove_advisor_role] = {
 	### required in country scope, optional in character scope
@@ -469,6 +488,7 @@ alias[effect:promote_character] = {
 	ideology = <ideology>
 }
 
+### Swap 2 traits on a country leader
 ## scope = { character unit_leader }
 alias[effect:swap_country_leader_traits] = {
 	remove = <country_leader_trait>
@@ -478,9 +498,11 @@ alias[effect:swap_country_leader_traits] = {
 	ideology = enum[sub_ideology]
 }
 
+### Set character flag.
 ## scope = { character unit_leader }
 alias[effect:set_character_flag] = value_set[character_flag]
 
+### Set character flag.
 ## scope = { character unit_leader }
 alias[effect:set_character_flag] = {
 	flag = value_set[character_flag]
@@ -489,11 +511,13 @@ alias[effect:set_character_flag] = {
 	days = int
 }
 
+### Modify character flag. Only modifies if flag already exists.
 ## scope = { character unit_leader }
 alias[effect:modify_character_flag] = {
 	flag = value[character_flag]
 	value = int_variable_field
 }
+### Clear character flag.
 ## scope = { character unit_leader }
 alias[effect:clr_character_flag] = value[character_flag]
 
@@ -505,7 +529,7 @@ alias[effect:activate_advisor] = value[advisor_token]
 ## scope = { country }
 alias[effect:deactivate_advisor] = value[advisor_token]
 
-### makes character head of their ideology party
+### Add trait to character. The slot is only required for the trait of an advisor, the ideology for the trait of a country leader.
 ## scope = { country character unit_leader }
 alias[effect:add_trait] = {
 	## cardinality = 0..1
@@ -530,6 +554,7 @@ alias[effect:add_trait] = {
 	## cardinality = 0..1
 	slot = enum[character_roles]
 }
+### Remove trait from character. The slot is only required for the trait of an advisor, the ideology for the trait of a country leader.
 ## scope = { country character unit_leader }
 alias[effect:remove_trait] = {
 	## cardinality = 0..1
@@ -662,7 +687,7 @@ alias[effect:add_ideas] = value[advisor_token]
 alias[effect:remove_ideas] = value[advisor_token]
 
 ### damages units for given conditions. no tooltip generated
-## scope = { country state unit_leader }
+## scope = any
 alias[effect:damage_units] = {
 	### specify a location
 	## cardinality = 0..1
@@ -702,8 +727,14 @@ alias[effect:damage_units] = {
 }
 
 ### This is to force the update of a custom map mode.
-## scope = { country }
+## scope = any
 alias[effect:force_update_map_mode] = {
+	### Checked against the player.
+	## cardinality = 0..1
+	## push_scope = country
+	limit = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
 	## cardinality = ~1..2
 	mapmode = <scripted_map_modes>
 }
@@ -892,18 +923,13 @@ alias[effect:destroy_entity] = value[entity_id]
 ### A positive change in rotation results in counter-clockwise rotation, a full 360 degrees rotation is approximately 6.28 radians. 
 ## scope = any
 alias[effect:set_entity_movement] = {
-    id = value[entity_id]
-    start = {
-        x = float
-        y = float
-		## cardinality = 0..1
-        z = float
-    }
-    target = {
-        province = enum[provinces]
-    }
-    ratio = float
-    rotation = float
+	id = value[entity_id]
+	start = single_alias_right[entity_position]
+	target = single_alias_right[entity_position]
+	### Where the entity is between the two, from 0 to 1.
+	ratio = float
+	### Added to the direction of the movement.
+	rotation = float
 }
 
 ### Sets the position of an existing entity.
@@ -911,12 +937,20 @@ alias[effect:set_entity_movement] = {
 ## scope = any
 alias[effect:set_entity_position] = {
 	id = value[entity_id]
+	### Shifts the position of the province or state, if there is one.
+	## cardinality = 0..1
 	x = float
+	## cardinality = 0..1
 	y = float
+	### Shifts the height.
 	## cardinality = 0..1
 	z = float
-	province = enum
+	## cardinality = 0..1
+	province = enum[provinces]
+	## cardinality = 0..1
 	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
 }
 
 ### Sets the currently-facing angle of an existing entity.
@@ -991,3 +1025,20 @@ alias[effect:party_leader] = {
 ### Teleport the target country's railway guns to the province to which railway guns are deployed
 ## scope = country
 alias[effect:teleport_railway_guns_to_deploy_province] = scope[country]
+
+single_alias[entity_position] = {
+	### Shifts the position of the province or state, if there is one.
+	## cardinality = 0..1
+	x = float
+	## cardinality = 0..1
+	y = float
+	### Shifts the height.
+	## cardinality = 0..1
+	z = float
+	## cardinality = 0..1
+	province = enum[provinces]
+	## cardinality = 0..1
+	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
+}
