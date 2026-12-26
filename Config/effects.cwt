@@ -374,7 +374,13 @@ alias[effect:state_event] = {
 	## cardinality = 0..1
 	tooltip = localisation
 
-	### Which country the event applies to, such as `controller`, `owner` or a tag.
+	### Which country the event applies to: the `controller` or `owner` of the state, the country it is `occupied` from, `FROM`, `PREV`, `ROOT` or a tag.
+	## cardinality = 0..1
+	trigger_for = controller
+	## cardinality = 0..1
+	trigger_for = owner
+	## cardinality = 0..1
+	trigger_for = occupied
 	## cardinality = 0..1
 	trigger_for = scope[country]
 	## cardinality = 0..1

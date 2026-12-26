@@ -58,6 +58,8 @@ country_event = {
 		remove_building = { type = arms_factory level = 1 state = 1 }
 		damage_building = { type = arms_factory damage = 1 province = 1 }
 		state_event = { id = documented.2 trigger_for = controller }
+		state_event = { id = documented.2 trigger_for = occupied }
+		state_event = { id = documented.2 trigger_for = ROOT }
 		state_event = documented.2
 		add_resource = { type = oil amount = 5 state = 1 days = 60 show_state_in_tooltip = no }
 		add_equipment_production = {
@@ -84,12 +86,17 @@ country_event = {
 			prefix = sample_text
 			bonus = { infantry_equipment = { soft_attack = 3 instant = yes } }
 		}
-		complete_special_project = {
-			project = PREV
-			scientist = FROM
-			state = 1
-			iteration_output = { sample_reward sample_other_reward = sample_option }
-			show_modifiers = no
+		# FROM may be a project
+		FROM = {
+			ROOT = {
+				complete_special_project = {
+					project = PREV
+					scientist = FROM
+					state = 1
+					iteration_output = { sample_reward sample_other_reward = sample_option }
+					show_modifiers = no
+				}
+			}
 		}
 		add_mastery = { amount = 100 folder = land index = 1 }
 		add_daily_mastery = { amount = 0.1 days = 90 name = sample_text index = 0 }
