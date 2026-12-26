@@ -19,7 +19,7 @@ EXPECT = re.compile(r"# expect((?: CW\d+)+)\s*$")
 
 def expected_findings():
     expected = Counter()
-    script = (p for p in (SAMPLES / "mod").rglob("*") if p.suffix in {".txt", ".gui"})
+    script = (p for p in (SAMPLES / "mod").rglob("*") if p.suffix in {".txt", ".gui", ".asset"})
     for path in sorted(script):
         file = path.relative_to(ROOT).as_posix()
         before = expected.total()
