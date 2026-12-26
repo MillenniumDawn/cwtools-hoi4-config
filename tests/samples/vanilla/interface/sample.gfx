@@ -23,4 +23,8 @@ spriteTypes = {
 		name = "GFX_sample_rifle_medium"
 		texturefile = "gfx/interface/technologies/sample_rifle.dds"
 	}
+	spriteType = {
+		name = "GFX_FOCUS_FILTER_POLITICAL"
+		texturefile = "gfx/interface/sample.dds"
+	}
 }

@@ -362,6 +362,7 @@ focus_tree = {
 		## cardinality = 0..1
 		search_filters = {
 			## cardinality = ~1..inf
+			## required_any_instance = { spriteType = GFX_$ localisation = $ }
 			value_set[focus_filter]
 		}
 	}
@@ -583,6 +584,7 @@ focus_tree = {
 		## cardinality = 0..1
 		search_filters = {
 			## cardinality = ~1..inf
+			## required_any_instance = { spriteType = GFX_$ localisation = $ }
 			value_set[focus_filter]
 		}
 	}
@@ -812,6 +814,7 @@ shared_focus = {
 	## cardinality = 0..1
 	search_filters = {
 		## cardinality = ~1..inf
+		## required_any_instance = { spriteType = GFX_$ localisation = $ }
 		value_set[focus_filter]
 	}
 }
