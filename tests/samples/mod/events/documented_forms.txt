@@ -111,6 +111,7 @@ country_event = {
 		}
 		set_entity_position = { id = 1 x = 42 y = 21 province = 1 state = 1 z = 3 }
 		capital_scope = {
+			force_update_map_mode = { limit = { has_war = yes } mapmode = sample_map_mode }
 			add_resource = { type = oil amount = 5 state = 1 days = 60 }
 			random_other_country = { limit = { has_war = no } include_invisible = yes add_stability = 0.1 }
 			activate_targeted_decision = { target = AAA decision = sample_decision }
@@ -146,6 +147,7 @@ country_event = {
 		set_entity_position = { id = 1 provnce = 1 } # expect CW263
 		add_equipment_bonus = { nam = sample_text bonus = { } } # expect CW263
 		capital_scope = {
+			force_update_map_mode = { limit = { is_coastal = yes } mapmode = sample_map_mode } # expect CW104
 			add_equipment_bonus = { name = sample_text bonus = { } } # expect CW105
 		}
 	}
