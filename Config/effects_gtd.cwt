@@ -54,6 +54,8 @@ alias[effect:set_project_flag] =  value_set[project_flag]
 ## scope = project
 alias[effect:set_project_flag] = {
 	flag = value_set[project_flag]
+	### 1 when left out
+	## cardinality = 0..1
 	value = int
 	## cardinality = 0..1
 	days = int
