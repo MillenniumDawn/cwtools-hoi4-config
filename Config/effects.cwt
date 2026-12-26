@@ -542,6 +542,38 @@ alias[effect:create_country_leader] = {
 ## scope = any
 alias[effect:log] = localisation
 
+# The script in the text of `division` in `create_unit`. cwtools looks this block up by its name.
+single_alias[create_unit_division] = {
+	## cardinality = 0..1
+	name = "scalar"
+	## cardinality = 0..1
+	division_name = {
+		is_name_ordered = bool
+		## cardinality = 0..1
+		name_order = int
+	}
+	division_template = "value[division_template_name]"
+	## cardinality = 0..1
+	start_experience_factor = float[0..1]
+	## cardinality = 0..1
+	start_equipment_factor = float[0..1]
+	## cardinality = 0..1
+	start_manpower_factor = float[0..1]
+	## cardinality = 0..1
+	force_equipment_variants = {
+		## cardinality = ~1..inf
+		<equipment.regular_equip> = {
+			owner = enum[country_tags]
+			## cardinality = 0..1
+			creator = enum[country_tags]
+			## cardinality = 0..1
+			version_name = value[variant_name]
+			## cardinality = 0..1
+			amount = int
+		}
+	}
+}
+
 ### Creates a unit effect, just like in OOB, from effect with specified parameters: owner, prioritize_location.
 ## scope = any
 #"name = \"Infantry Division\" division_template = \"Infantry Division\" start_experience_factor = 0.5 start_equipment_factor = 0.5"
