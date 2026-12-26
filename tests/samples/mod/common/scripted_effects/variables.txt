@@ -1,0 +1,37 @@
+sample_effect_variables = {
+	set_variable = { sample_count = 1 }
+	set_variable = { var = sample_total value = sample_count }
+	set_temp_variable = { sample_temp_count = 2 }
+	multiply_variable = { sample_count = 2 }
+	multiply_variable = { var = sample_count value = 2 }
+	divide_variable = { ROOT.sample_count = sample_total if_zero = 1 }
+	divide_variable = { var = sample_count value = 2 }
+	divide_temp_variable = { sample_temp_count = 2 }
+	modulo_variable = { sample_count = 10 }
+	modulo_variable = { var = sample_count value = 10 }
+	clamp_variable = { var = sample_count min = 0 max = sample_total }
+	round_variable = sample_count
+	# A weight can be a number or a variable
+	random_list = {
+		50 = { add_stability = 0.01 }
+		0.5 = { add_stability = 0.02 }
+		sample_count = { add_stability = 0.03 }
+		var:sample_total = { add_stability = 0.04 }
+	}
+	if = {
+		limit = {
+			check_variable = { sample_count > 5 }
+			check_variable = { ROOT.sample_count < sample_total sample_temp_count = 1 }
+			check_variable = { var = sample_count value = 5 compare = greater_than }
+			check_variable = { global.num_days > 100 tooltip = sample_text }
+			divide_temp_variable = { sample_temp_count = 2 }
+		}
+		clear_variable = sample_count
+	}
+}
+
+sample_effect_variables_mistakes = {
+	modulo_variable = { var = sample_cuont value = 10 } # expect CW246
+	clamp_variable = { var = sample_cuont min = 0 max = 100 } # expect CW246
+	round_variable = sample_cuont # expect CW246
+}

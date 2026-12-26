@@ -91,10 +91,14 @@ alias[trigger:any_country] = single_alias_right[any_all_trigger_clause]
 ### Compares a variable to a number or variable.
 ## scope = any
 alias[trigger:check_variable] = {
-	## cardinality = 1..4
-	scalar = scalar
-	### Defaults to greater_than_or_equals.
+	var = value[variable]
+	#### Without this line, 4.2.2 and older report a scoped built-in such as `global.num_days`
+	var = scalar
+	value = variable_field
+	#### This exists to cull unsupported values. Values above provide some autofill
+	value = scalar
 	## cardinality = 0..1
+	### Defaults to greater_than_or_equals.
 	compare = enum[var_compares]
 	## cardinality = 0..1
 	tooltip = localisation
@@ -103,12 +107,13 @@ alias[trigger:check_variable] = {
 ### Compares a variable to a number or variable.
 ## scope = any
 alias[trigger:check_variable] = {
-	var = scalar
-	## error_if_only_match = You can compare variables directly, without "var" and "value"
-	## severity = info
-	value = scalar
-	## cardinality = 0..1
+	## cardinality = 1..4
+	value[variable] = variable_field
+	#### This exists to cull unsupported values. Values above provide some autofill
+	## cardinality = 1..4
+	value[variable] = scalar
 	### Defaults to greater_than_or_equals.
+	## cardinality = 0..1
 	compare = enum[var_compares]
 	## cardinality = 0..1
 	tooltip = localisation

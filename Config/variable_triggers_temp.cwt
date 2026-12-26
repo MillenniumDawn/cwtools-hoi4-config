@@ -103,9 +103,9 @@ alias[trigger:multiply_temp_variable] = single_alias_right[set_var_and_value_cla
 ## scope = any
 alias[trigger:divide_temp_variable] = { # var_equals_value_clause
 	## cardinality = 1..2
-	scope[country].value[variable] = variable_field
+	value[variable] = variable_field
 	## cardinality = 1..2
-	scope[country].value[variable] = scalar
+	value[variable] = scalar
 	## cardinality = 0..1
 	tooltip = localisation
 	### specifies the value to assign if the divisor is zero (default is zero).
@@ -115,7 +115,7 @@ alias[trigger:divide_temp_variable] = { # var_equals_value_clause
 ### Divides a temp variable to a value or another variable.
 ## scope = any
 alias[trigger:divide_temp_variable] = { # var_equals_value_clause_mathexpr
-	scope[country].value[variable] = single_alias_right[mathexprnest]
+	value[variable] = single_alias_right[mathexprnest]
 	## cardinality = 0..1
 	tooltip = localisation
 	### specifies the value to assign if the divisor is zero (default is zero).

@@ -90,9 +90,9 @@ alias[effect:multiply_variable] = single_alias_right[var_and_value_clause]
 ## scope = any
 alias[effect:divide_variable] = { # var_equals_value_clause
 	## cardinality = 1..2
-	scope[country].value[variable] = variable_field
+	value[variable] = variable_field
 	## cardinality = 1..2
-	scope[country].value[variable] = scalar
+	value[variable] = scalar
 	## cardinality = 0..1
 	tooltip = localisation
 	### specifies the value to assign if the divisor is zero (default is zero).
@@ -103,7 +103,7 @@ alias[effect:divide_variable] = { # var_equals_value_clause
 ### Divides a variable to a value or another variable.
 ## scope = any
 alias[effect:divide_variable] = { # var_equals_value_clause_mathexpr
-	scope[country].value[variable] = single_alias_right[mathexprnest]
+	value[variable] = single_alias_right[mathexprnest]
 	## cardinality = 0..1
 	tooltip = localisation
 	### specifies the value to assign if the divisor is zero (default is zero).
@@ -153,13 +153,13 @@ alias[effect:randomize_variable] = {
 ###Modulos a variable with another.
 ## scope = { any }
 alias[effect:modulo_variable] = {
-	scope[country].value[variable] = variable_field
+	value[variable] = variable_field
 }
 
 ###Modulos a variable with another.
 ## scope = { any }
 alias[effect:modulo_variable] = {
-	var = scope[country].value[variable]
+	var = value[variable]
 	value = variable_field
 }
 
@@ -186,7 +186,7 @@ alias[effect:set_variable_to_random] = {
 ### Clamps a variable between two a values or another variables.
 ## scope = any
 alias[effect:clamp_variable] = {
-	var = scope[country].value[variable]
+	var = value[variable]
 	## cardinality = 0..1
 	min = variable_field
 	## cardinality = 0..1
@@ -199,7 +199,7 @@ alias[effect:clamp_variable] = {
 
 ### Rounds a variable.
 ## scope = any
-alias[effect:round_variable] = scope[country].value[variable]
+alias[effect:round_variable] = value[variable]
 
 ### Clears a variable. The input is NOT validated
 ## scope = any
@@ -207,4 +207,4 @@ alias[effect:clear_variable] = variable_field
 
 ### Clears a variable. The input is NOT validated
 ## scope = any
-alias[effect:clear_variable] = scope[country].value[variable]
+alias[effect:clear_variable] = scalar
