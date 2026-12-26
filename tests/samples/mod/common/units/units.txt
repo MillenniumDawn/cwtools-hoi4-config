@@ -26,6 +26,10 @@ sub_units = {
 		type = { infantry }
 		regimental = no
 		allow_in_army_hq = yes
+		deployed_leader_modifiers = {
+			skill_bonus_factor = 0.1
+			fortification_damage = 0.1
+		}
 		need = { infantry_equipment = 10 }
 	}
 

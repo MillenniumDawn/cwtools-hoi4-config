@@ -1,0 +1,18 @@
+critical_parts = {
+	sample_flight_deck = {
+		icon = GFX_sample
+		frame = 1
+		modifier = {
+			naval_speed_factor = -0.1
+			sortie_efficiency = -0.5
+		}
+	}
+
+	sample_flight_deck_mistakes = {
+		icon = GFX_sample
+		frame = first # expect CW240
+		modifier = {
+			sortie_eficiency = -0.5 # expect CW263
+		}
+	}
+}

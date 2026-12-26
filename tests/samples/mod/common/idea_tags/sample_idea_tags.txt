@@ -7,6 +7,10 @@ idea_categories = {
 		removal_cost = 0
 	}
 
+	sample_status = {
+		slot = sample_cycles
+	}
+
 	sample_staff_mistakes = {
 		character_slot = sample_staff_mistakes
 		politics_tab = never # expect CW240

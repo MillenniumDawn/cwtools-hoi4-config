@@ -59,6 +59,29 @@ idea_category = {
 	}
 }
 enums = {
+	### The game makes a modifier <slot>_cost_factor from each of these slots
+	complex_enum[idea_slot] = {
+		path = "game/common/idea_tags"
+		start_from_root = yes
+		name = {
+			idea_categories = {
+				scalar = {
+					slot = enum_name
+				}
+			}
+		}
+	}
+	complex_enum[character_slot] = {
+		path = "game/common/idea_tags"
+		start_from_root = yes
+		name = {
+			idea_categories = {
+				scalar = {
+					character_slot = enum_name
+				}
+			}
+		}
+	}
 	enum[military_spirit_types] = {
 		army_spirit
 		navy_spirit
