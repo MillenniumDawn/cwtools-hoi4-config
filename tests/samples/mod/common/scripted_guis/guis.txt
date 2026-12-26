@@ -11,9 +11,17 @@ scripted_gui = {
 		}
 	}
 
-	sample_gui_mistakes = {
+	sample_gui_random = {
 		context_type = player_context
 		window_name = sample_window
-		dirty = smaple_variable # expect CW246
+		dirty = sample_refresh
+		effects = {
+			sample_button_click = { set_variable_to_random = sample_refresh }
+		}
+	}
+
+	sample_gui_mistakes = {
+		context_type = player_contxt # expect CW240
+		window_name = sample_window
 	}
 }
