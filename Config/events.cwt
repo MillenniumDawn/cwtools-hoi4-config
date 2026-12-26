@@ -1,5 +1,6 @@
 types = {
 	## graph_related_types = { }
+	## unique = yes
 	type[event] = {
 		path = "game/events"
 		name_field = "id"
@@ -32,6 +33,17 @@ types = {
 		localisation = {
 			## primary
 			title = title
+		}
+	}
+}
+
+enums = {
+	## The namespaces that event IDs start with. cwtools looks this name up.
+	complex_enum[event_namespace] = {
+		path = "game/events"
+		start_from_root = yes
+		name = {
+			add_namespace = enum_name
 		}
 	}
 }
