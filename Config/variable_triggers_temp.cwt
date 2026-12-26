@@ -25,7 +25,7 @@ alias[trigger:set_temp_variable] = {
 	value_set[variable] = token:<module>
 	## cardinality = 1..2
 	value_set[variable] = token:<building>
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	## cardinality = 1..2
 	value_set[variable] = value_set[trashcan]
 
@@ -50,13 +50,14 @@ alias[trigger:set_temp_variable] = {
 	value = token:<module>
 	value = token:<building>
 	value = single_alias_right[mathexprnest]
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	value = scalar
 	
 	## cardinality = 0..1
 	tooltip = localisation
 }
 
+### Sets a temp variable to the result of a math expression.
 ## scope = any
 alias[trigger:set_temp_variable] = {
 	## cardinality = 1..2
@@ -129,7 +130,7 @@ alias[trigger:divide_temp_variable] = { # var_and_value_clause
 	var = value[variable]
 	value = variable_field
 	value = single_alias_right[mathexprnest]
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	value = scalar
 	## cardinality = 0..1
 	tooltip = localisation

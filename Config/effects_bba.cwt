@@ -78,6 +78,7 @@ alias[effect:remove_all_power_balance_modifiers] = {
     id = <balance_of_power>
 }
 
+### Adds a random valid trait to a character, based on the division in scope. Only works if ROOT is a division.
 ## scope = unit
 alias[effect:add_random_valid_trait_from_unit] = {
     character = <character>
@@ -88,6 +89,7 @@ alias[effect:add_random_valid_trait_from_unit] = {
 	character = scope[character]
 	character = scope[unit_leader]
 }
+### Sets if the advisor can be fired once hired. The slot is mandatory if the character has several advisor roles.
 ## scope = { country character unit_leader }
 alias[effect:set_can_be_fired_in_advisor_role] = {
 	## cardinality = 0..1
@@ -107,14 +109,17 @@ alias[effect:set_can_be_fired_in_advisor_role] = {
 	value = bool
 }
 
+### Executes children effects on every division of the country in scope (or "random_select_amount" of random divisions if specified) that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = unit
 alias[effect:every_country_division] = single_alias_right[every_effect_clause]
 
+### Executes children effects on every division in the state in scope (or "random_select_amount" of random divisions if specified) that fulfills the "limit" trigger.
 ## scope = state
 ## push_scope = unit
 alias[effect:every_state_division] = single_alias_right[every_effect_clause]
 
+### Executes children effects on random division in the state in scope that fulfills the "limit" trigger.
 ## scope = state
 ## push_scope = unit
 alias[effect:random_state_division] = single_alias_right[random_effect_clause]
@@ -125,13 +130,15 @@ alias[effect:change_division_template] = {
 	division_template = value[division_template_name]
 }
 
-### Set unit org to a specific value
+### Set unit organization to its current value * this value, which is between 0 and 1
 ## scope = unit
 alias[effect:set_unit_organization] = float
 
+### Removes a country as a civil war target (removed from both sides).
 ## scope = country
 alias[effect:remove_civil_war_target] = scope[country]
 
+### Removes a country as a civil war target (removed from both sides).
 ## scope = country
 alias[effect:remove_civil_war_target] = enum[country_tags]
 

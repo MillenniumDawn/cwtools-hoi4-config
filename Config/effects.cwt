@@ -174,8 +174,11 @@ alias[effect:clr_global_flag] = value[global_flag]
 alias[effect:remove_building] = {
 	type = <building>
 	level = int_variable_field
-
-	##cardinality = 0..1
+	## cardinality = 0..1
+	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
+	## cardinality = 0..1
 	province = enum[provinces]
 }
 ### Removes specified building in specified state or province.
@@ -183,12 +186,57 @@ alias[effect:remove_building] = {
 alias[effect:remove_building] = {
 	tags = value[building_tag]
 	tags = {
-		##cardinality = 1..inf
+		## cardinality = 1..inf
 		value[building_tag]
 	}
 	level = int_variable_field
-
-	##cardinality = 0..1
+	## cardinality = 0..1
+	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
+	## cardinality = 0..1
+	province = enum[provinces]
+}
+### Removes specified building in specified state or province.
+## scope = country
+alias[effect:remove_building] = {
+	type = <building>
+	level = int_variable_field
+	state = <state>
+	state = scope[state]
+	## cardinality = 0..1
+	province = enum[provinces]
+}
+### Removes specified building in specified state or province.
+## scope = country
+alias[effect:remove_building] = {
+	type = <building>
+	level = int_variable_field
+	province = enum[provinces]
+}
+### Removes specified building in specified state or province.
+## scope = country
+alias[effect:remove_building] = {
+	tags = value[building_tag]
+	tags = {
+		## cardinality = 1..inf
+		value[building_tag]
+	}
+	level = int_variable_field
+	state = <state>
+	state = scope[state]
+	## cardinality = 0..1
+	province = enum[provinces]
+}
+### Removes specified building in specified state or province.
+## scope = country
+alias[effect:remove_building] = {
+	tags = value[building_tag]
+	tags = {
+		## cardinality = 1..inf
+		value[building_tag]
+	}
+	level = int_variable_field
 	province = enum[provinces]
 }
 
@@ -223,7 +271,7 @@ alias[effect:every_neighbor_country] = single_alias_right[every_effect_clause]
 alias[effect:random_neighbor_country] = single_alias_right[random_effect_clause]
 
 
-### Executes children effects on random enemy country that fulfills the "limit" trigger.
+### Executes children effects on every enemy country of the country in scope (or "random_select_amount" of random countries if specified) that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = country
 alias[effect:every_enemy_country] = single_alias_right[every_effect_clause]
@@ -284,7 +332,7 @@ alias[effect:country_event] = {
 alias[effect:country_event] = <event.country_event>
 
 ### Fires a state event.
-## scope = state
+## scope = { state country }
 alias[effect:state_event] = {
 	### The event to fire.
 	id = <event.state_event>
@@ -326,12 +374,21 @@ alias[effect:state_event] = {
 	## cardinality = 0..1
 	tooltip = localisation
 
+	### Which country the event applies to: the `controller` or `owner` of the state, the country it is `occupied` from, `FROM`, `PREV`, `ROOT` or a tag.
+	## cardinality = 0..1
+	trigger_for = controller
+	## cardinality = 0..1
+	trigger_for = owner
+	## cardinality = 0..1
+	trigger_for = occupied
+	## cardinality = 0..1
 	trigger_for = scope[country]
+	## cardinality = 0..1
 	trigger_for = enum[country_tags]
 }
 
 ### Fires a state event.
-## scope = state
+## scope = { state country }
 alias[effect:state_event] = <event.state_event>
 
 ### A possible random effect that can occur.
@@ -489,7 +546,7 @@ alias[effect:create_country_leader] = {
 alias[effect:log] = localisation
 
 ### Creates a unit effect, just like in OOB, from effect with specified parameters: owner, prioritize_location.
-## scope = state
+## scope = any
 #"name = \"Infantry Division\" division_template = \"Infantry Division\" start_experience_factor = 0.5 start_equipment_factor = 0.5"
 alias[effect:create_unit] = {
 	division = scalar
@@ -835,114 +892,106 @@ alias[effect:annex_country] = {
 	transfer_troops = bool
 }
 
-### Starts railway construction for amount of levels in specified state or province.
+### Builds a railway, or adds a level to it, along a path or between two provinces or states.
 ## scope = any
 alias[effect:build_railway] = {
-	path = {
-		## cardinality = 1..inf
-		enum[provinces]
-	}
-	## cardinality = 0..1
-	build_only_on_allied = bool
-	### You can specify a weight function that will be used in pathing. The scope will be the controller of the province it is trying to path to.
-  	### A negative value will make it not to path to that controller.
-  	### Non-negative values will be used as a path cost for that province.
-	## cardinality = 0..1
-	controller_priority ={
-		## cardinality = 0..1
-		base = variable_field
-		## cardinality = 0..inf
-		modifier = {
-			## cardinality = ~1..inf
-			tag = enum[country_tags]
-			## cardinality = ~1..1
-			add = float
-		}
-	}
-	## cardinality = 0..1
-	level = int[1..5]
-	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
-	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
-	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
-	### Default no. If yes, each option will try to fallback to next one.
-	## cardinality = 0..1
-	fallback = bool
-}
-
-### Starts railway construction for amount of levels in specified state or province.
-## scope = any
-alias[effect:build_railway] = {
-	## cardinality = 0..1
-	build_only_on_allied = bool
-	### You can specify a weight function that will be used in pathing. The scope will be the controller of the province it is trying to path to.
-  	### A negative value will make it not to path to that controller.
-  	### Non-negative values will be used as a path cost for that province.
-	## cardinality = 0..1
-	controller_priority ={
-		## cardinality = 0..1
-		base = variable_field
-		## cardinality = 0..inf
-		modifier = {
-			## cardinality = ~1..inf
-			tag = enum[country_tags]
-			## cardinality = ~1..1
-			add = float
-		}
-	}
-	## cardinality = 0..1
-	level = int[1..5]
-	start_province = enum[provinces]
-	target_province = enum[provinces]
-	## cardinality = 0..1
-	path = {
-		## cardinality = 1..inf
-		enum[provinces]
-	}
-	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
-	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
-	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
-	### Default no. If yes, each option will try to fallback to next one.
-	## cardinality = 0..1
-	fallback = bool
-}
-
-### Starts railway construction for amount of levels in specified state or province.
-## scope = any
-alias[effect:build_railway] = {
-	## cardinality = 0..1
-	build_only_on_allied = bool
-	### You can specify a weight function that will be used in pathing. The scope will be the controller of the province it is trying to path to.
-  	### A negative value will make it not to path to that controller.
-  	### Non-negative values will be used as a path cost for that province.
-	## cardinality = 0..1
-	controller_priority ={
-		## cardinality = 0..1
-		base = variable_field
-		## cardinality = 0..inf
-		modifier = {
-			## cardinality = ~1..inf
-			tag = enum[country_tags]
-			## cardinality = ~1..1
-			add = float
-		}
-	}
-	## cardinality = 0..1
-	level = int[1..5]
+	### Picks the best province of each state: capital, then supply nodes, then naval bases.
 	start_state = <state>
 	start_state = scope[state]
 	target_state = <state>
 	target_state = scope[state]
+	### Provinces to draw the railway through.
 	## cardinality = 0..1
 	path = {
 		## cardinality = 1..inf
 		enum[provinces]
 	}
-	### Option 3: Specify start & end state IDs. It will pick provinces with the best node (capital > nodes > naval ) start_state = 50 target_state = 100
-	### Option 2: Specify start & end province IDs. It will pick the shortest path. If provinces are not valid and if fallback = yes it will use states of those provs and use in option 3.start_province = 42 target_province = 84
-	### Option 1: List of provinces to draw railways. If fallback = yes uses start and end provinces of the path as fallback in option 2. path = { 10 20 30 40 }.
-	### Default no. If yes, each option will try to fallback to next one.
+	### Takes the shortest path between the two provinces.
+	## cardinality = 0..1
+	start_province = enum[provinces]
+	## cardinality = 0..1
+	target_province = enum[provinces]
+	### Whether each way to pick the path falls back to the next one, by default no: `path`, then the provinces, then the states.
 	## cardinality = 0..1
 	fallback = bool
+	### In a country scope, whether to build in the land of allies of that country only, by default no.
+	## cardinality = 0..1
+	build_only_on_allied = bool
+	### Cost of a province on the path, in the scope of the country that controls it. A negative value keeps the path out of that country.
+	## cardinality = 0..1
+	## push_scope = country
+	controller_priority = single_alias_right[railway_controller_priority]
+	## cardinality = 0..1
+	level = int[1..5]
+}
+### Builds a railway, or adds a level to it, along a path or between two provinces or states.
+## scope = any
+alias[effect:build_railway] = {
+	### Takes the shortest path between the two provinces.
+	start_province = enum[provinces]
+	target_province = enum[provinces]
+	### Provinces to draw the railway through.
+	## cardinality = 0..1
+	path = {
+		## cardinality = 1..inf
+		enum[provinces]
+	}
+	### Picks the best province of each state: capital, then supply nodes, then naval bases.
+	## cardinality = 0..1
+	start_state = <state>
+	## cardinality = 0..1
+	start_state = scope[state]
+	## cardinality = 0..1
+	target_state = <state>
+	## cardinality = 0..1
+	target_state = scope[state]
+	### Whether each way to pick the path falls back to the next one, by default no: `path`, then the provinces, then the states.
+	## cardinality = 0..1
+	fallback = bool
+	### In a country scope, whether to build in the land of allies of that country only, by default no.
+	## cardinality = 0..1
+	build_only_on_allied = bool
+	### Cost of a province on the path, in the scope of the country that controls it. A negative value keeps the path out of that country.
+	## cardinality = 0..1
+	## push_scope = country
+	controller_priority = single_alias_right[railway_controller_priority]
+	## cardinality = 0..1
+	level = int[1..5]
+}
+### Builds a railway, or adds a level to it, along a path or between two provinces or states.
+## scope = any
+alias[effect:build_railway] = {
+	### Provinces to draw the railway through.
+	path = {
+		## cardinality = 1..inf
+		enum[provinces]
+	}
+	### Takes the shortest path between the two provinces.
+	## cardinality = 0..1
+	start_province = enum[provinces]
+	## cardinality = 0..1
+	target_province = enum[provinces]
+	### Picks the best province of each state: capital, then supply nodes, then naval bases.
+	## cardinality = 0..1
+	start_state = <state>
+	## cardinality = 0..1
+	start_state = scope[state]
+	## cardinality = 0..1
+	target_state = <state>
+	## cardinality = 0..1
+	target_state = scope[state]
+	### Whether each way to pick the path falls back to the next one, by default no: `path`, then the provinces, then the states.
+	## cardinality = 0..1
+	fallback = bool
+	### In a country scope, whether to build in the land of allies of that country only, by default no.
+	## cardinality = 0..1
+	build_only_on_allied = bool
+	### Cost of a province on the path, in the scope of the country that controls it. A negative value keeps the path out of that country.
+	## cardinality = 0..1
+	## push_scope = country
+	controller_priority = single_alias_right[railway_controller_priority]
+	## cardinality = 0..1
+	level = int[1..5]
 }
 
 ### Starts building construction for amount of levels in specified state or province.
@@ -1333,7 +1382,7 @@ alias[effect:army_experience] = value[variable]
 ## scope = country
 alias[effect:navy_experience] = variable_field
 
-### Add air experience for country.
+### Add naval experience for country.
 ## scope = country
 alias[effect:navy_experience] = value[variable]
 
@@ -1372,6 +1421,8 @@ alias[effect:break] = yes
 ### Unlocks a focus for a country.
 ## scope = country
 alias[effect:unlock_national_focus] = <focus>
+### Unlocks a focus for a country.
+## scope = country
 alias[effect:unlock_national_focus] = <shared_focus>
 
 ### Adds a limited use tech bonus.
@@ -1408,7 +1459,7 @@ alias[effect:add_doctrine_cost_reduction] = {
 	name = localisation
 }
 
-### Adds a limited use tech bonus.
+### Sets the demilitarized status for the state in scope.
 ## scope = state
 alias[effect:set_demilitarized_zone] = bool
 
@@ -1482,7 +1533,7 @@ alias[effect:set_party_rule] = {
 	desc = localisation
 }
 
-### Adds rule to country.
+### DEPRECATED: See add_relation_rule_override. Adds rule to country.
 ## scope = country
 alias[effect:set_relation_rule] = {
 	target = scope[country]
@@ -1514,12 +1565,24 @@ alias[effect:add_resource] = {
 	amount = int_variable_field
 	state = scope[state]
 	state = <state>
+	### Removes the resource again after this number of days.
+	## cardinality = 0..1
+	days = int_variable_field
+	## cardinality = 0..1
+	show_state_in_tooltip = bool
 }
 ### Adds resource production to state.
 ## scope = state
 alias[effect:add_resource] = {
 	type = <resource>
 	amount = int_variable_field
+	## cardinality = 0..1
+	state = scope[state]
+	## cardinality = 0..1
+	state = <state>
+	### Removes the resource again after this number of days.
+	## cardinality = 0..1
+	days = int_variable_field
 	## cardinality = 0..1
 	show_state_in_tooltip = bool
 }
@@ -1697,13 +1760,13 @@ alias[effect:goto_state] = <state>
 ## scope = country
 alias[effect:leave_faction] = bool
 
-### Unlocks a focus for a country.
+### Completes a focus for a country.
 ## scope = country
 alias[effect:complete_national_focus] = <focus>
-### Unlocks a focus for a country.
+### Completes a focus for a country.
 ## scope = country
 alias[effect:complete_national_focus] = <shared_focus>
-### Unlocks a focus for a country.
+### Completes a focus for a country.
 ## scope = country
 alias[effect:complete_national_focus] = {
 	focus = <focus>
@@ -1731,7 +1794,7 @@ alias[effect:set_party_name] = {
 ## scope = state
 alias[effect:add_extra_state_shared_building_slots] = int_variable_field
 
-### Add opinion modifier(s) to target(s).
+### Add opinion modifier(s) from target(s) towards the country in scope, the reverse of add_opinion_modifier.
 ## scope = country
 alias[effect:reverse_add_opinion_modifier] = {
 	target = scope[country]
@@ -1760,16 +1823,22 @@ alias[effect:show_ideas_tooltip] = <idea>
 ## scope = country
 alias[effect:show_ideas_tooltip] = value[advisor_token]
 
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = <character>
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[character_token]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[variable]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[event_target]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = value[global_event_target]
+### Show unit leader's name in the tooltip.
 ## scope = country
 alias[effect:show_unit_leaders_tooltip] = scope[character]
 
@@ -1839,16 +1908,18 @@ alias[effect:add_equipment_production] = {
 	## cardinality = 0..1
 	name = scalar
 	## cardinality = 0..1
-	amount = int
+	amount = int_variable_field
 	## cardinality = 0..1
 	requested_factories = int[1..150]
 	## cardinality = 0..1
 	progress = float[0..1]
 	## cardinality = 0..1
-	efficiency = int[0..100]
+	efficiency = float[0..100]
 	### Assign MIO to the current production line
 	## cardinality = 0..1
 	industrial_manufacturer = mio:<military_industrial_organization>
+	## cardinality = 0..1
+	industrial_manufacturer = scope[military_industrial_organization]
 }
 
 ### Adds an air ace.
@@ -1862,7 +1933,7 @@ alias[effect:add_ace] = {
 	is_female = yes
 }
 
-### Executes children effects on random owned state that fulfills the "limit" trigger.
+### Executes children effects on random owned and controlled state that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = state
 alias[effect:random_owned_controlled_state] = single_alias_right[random_prio_state_effect_clause]
@@ -1880,7 +1951,7 @@ alias[effect:every_other_country] = single_alias_right[every_effect_clause]
 
 
 ### Executes children effects on random country that fulfills the "limit" trigger. Excludes current country.
-## scope = country
+## scope = any
 ## push_scope = country
 alias[effect:random_other_country] = single_alias_right[random_effect_clause]
 
@@ -1920,21 +1991,21 @@ alias[effect:swap_ideas] = {
 	days = int
 }
 
-### Damages buildings in the current state.
+### Damages a building in the current state, or in the given state or province.
 ## scope = state
 alias[effect:damage_building] = {
 	type = <building>
 	damage = variable_field
 	## cardinality = 0..1
-	province = enum[provinces]
-	## cardinality = 0..1
-	province = value[variable]
-	## cardinality = 0..1
 	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
+	## cardinality = 0..1
+	province = enum[provinces]
 	## cardinality = 0..1
 	repair_speed_modifier = float
 }
-### Damages buildings in the current state.
+### Damages a building in the current state, or in the given state or province.
 ## scope = state
 alias[effect:damage_building] = {
 	tags = value[building_tag]
@@ -1944,11 +2015,61 @@ alias[effect:damage_building] = {
 	}
 	damage = variable_field
 	## cardinality = 0..1
+	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
+	## cardinality = 0..1
 	province = enum[provinces]
 	## cardinality = 0..1
-	province = value[variable]
-	## cardinality = 0..1
+	repair_speed_modifier = float
+}
+### Damages a building in the current state, or in the given state or province.
+## scope = country
+alias[effect:damage_building] = {
+	type = <building>
+	damage = variable_field
 	state = <state>
+	state = scope[state]
+	## cardinality = 0..1
+	province = enum[provinces]
+	## cardinality = 0..1
+	repair_speed_modifier = float
+}
+### Damages a building in the current state, or in the given state or province.
+## scope = country
+alias[effect:damage_building] = {
+	type = <building>
+	damage = variable_field
+	province = enum[provinces]
+	## cardinality = 0..1
+	repair_speed_modifier = float
+}
+### Damages a building in the current state, or in the given state or province.
+## scope = country
+alias[effect:damage_building] = {
+	tags = value[building_tag]
+	tags = {
+		## cardinality = 1..inf
+		value[building_tag]
+	}
+	damage = variable_field
+	state = <state>
+	state = scope[state]
+	## cardinality = 0..1
+	province = enum[provinces]
+	## cardinality = 0..1
+	repair_speed_modifier = float
+}
+### Damages a building in the current state, or in the given state or province.
+## scope = country
+alias[effect:damage_building] = {
+	tags = value[building_tag]
+	tags = {
+		## cardinality = 1..inf
+		value[building_tag]
+	}
+	damage = variable_field
+	province = enum[provinces]
 	## cardinality = 0..1
 	repair_speed_modifier = float
 }
@@ -2332,6 +2453,7 @@ alias[effect:unlock_decision_tooltip] = {
 }
 
 ### Boost planning of units that are belongs to the army group/navy of this unit leader.
+## scope = { character unit_leader }
 alias[effect:boost_planning] = float
 
 #wiki doesn't know and vanilla doesn't show
@@ -2347,21 +2469,9 @@ alias[effect:modify_building_resources] = {
 }
 
 ### Executes children effects on army leaders for every country in the world that fulfills the "limit" trigger. Better to use every_army_leader if you know the country.
-## scope = any
-## push_scope = any
-alias[effect:global_every_army_leader] = {
-	### Apply the effect to this number of randomly selected entities
-	## cardinality = 0..1
-	random_select_amount = int[1..inf]
-	## cardinality = 0..1
-	display_individual_scopes = bool
-	limit = {
-		alias_name[trigger] = alias_match_left[trigger]
-	}
-	## cardinality = 0..1
-	tooltip = localisation
-	alias_name[effect] = alias_match_left[effect]
-}
+## scope = country
+## push_scope = { unit_leader character }
+alias[effect:global_every_army_leader] = single_alias_right[every_effect_clause]
 
 ### Adds attack skill to a unit leader.
 ## scope = { character unit_leader }
@@ -2443,7 +2553,7 @@ alias[effect:add_timed_unit_leader_trait] = {
 }
 
 ### Start a border war between two states.
-## scope = { state country }
+## scope = any
 alias[effect:start_border_war] = {
 	### Overrides the transfer of state at the end of war
 	change_state_after_war = bool
@@ -2507,7 +2617,7 @@ alias[effect:start_border_war] = {
 }
 
 ### Update border war properties.
-## scope = { state country }
+## scope = any
 alias[effect:set_border_war_data] = {
 	attacker = scope[state]
 	attacker = <state>
@@ -2522,7 +2632,7 @@ alias[effect:set_border_war_data] = {
 }
 
 ### Cancel border war between two states.
-## scope = { state country }
+## scope = any
 alias[effect:cancel_border_war] = {
 	## cardinality = 0..1
 	dont_fire_events = bool
@@ -2601,7 +2711,7 @@ alias[effect:recall_attache] = scope[country]
 alias[effect:recall_attache] = enum[country_tags]
 
 ### Activates targeted decisions or mission, ignoring its normal trigger conditions, cooldown and fire only once. Cannot activate if active in interface.
-## scope = country
+## scope = { state country }
 alias[effect:activate_targeted_decision] = {
 	target = scope[country]
 	target = enum[country_tags]
@@ -2609,7 +2719,7 @@ alias[effect:activate_targeted_decision] = {
 }
 
 ### Activates targeted decisions or mission, ignoring its normal trigger conditions, cooldown and fire only once. Cannot activate if active in interface.
-## scope = country
+## scope = { state country }
 alias[effect:activate_targeted_decision] = {
 	target = scope[state]
 	target = <state>
@@ -2617,7 +2727,7 @@ alias[effect:activate_targeted_decision] = {
 }
 
 ### Removes targeted decisions or mission.
-## scope = country
+## scope = { state country }
 alias[effect:remove_targeted_decision] = {
 	target = scope[country]
 	target = enum[country_tags]
@@ -2625,7 +2735,7 @@ alias[effect:remove_targeted_decision] = {
 }
 
 ### Removes targeted decisions or mission.
-## scope = country
+## scope = { state country }
 alias[effect:remove_targeted_decision] = {
 	target = scope[state]
 	target = <state>
@@ -2706,7 +2816,7 @@ alias[effect:unit_leader_event] = {
 alias[effect:unit_leader_event] = <event.unit_leader_event>
 
 ### Finalizes border war between two states, wins or cancels it.
-## scope = { state country }
+## scope = any
 alias[effect:finalize_border_war] = {
 	attacker = scope[state]
 	attacker = <state>
@@ -2761,7 +2871,7 @@ alias[effect:set_faction_name] = localisation
 ## scope = { character unit_leader }
 alias[effect:add_maneuver] = int
 
-### Adds maneuver skill to a unit leader.
+### Adds coordination skill to a unit leader.
 ## scope = { character unit_leader }
 alias[effect:add_coordination] = int
 
@@ -3786,9 +3896,11 @@ alias[effect:retire_ideology_leader] = <ideology>
 ## scope = country
 alias[effect:retire_ideology_leader] = variable_field
 
-## scope = country
+### Plays a song for every player. The song has to be part of a music station. Use scoped_play_song to play it for one country.
+## scope = any
 alias[effect:play_song] = scalar
 
+### Plays a song only for the player of the country in scope. The song has to be part of a music station.
 ## scope = country
 alias[effect:scoped_play_song] = scalar
 
@@ -3816,6 +3928,8 @@ single_alias[every_effect_clause] = {
 
 #if updating this, update random_country_with_original_tag
 single_alias[random_effect_clause] = {
+	## cardinality = 0..1
+	include_invisible = bool
 	## cardinality = 0..1
 	limit = {
 		alias_name[trigger] = alias_match_left[trigger]

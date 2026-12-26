@@ -1,17 +1,18 @@
-# markdown resolves from bottom to top, todo also make it prettier?
+### Checks for amount of resources in a given collection.
+### Example:
+### ```
+### has_resources_in_collection = {
+### 	collection = {  # you can also pass existing collection instead of declaring an anonymous one here
+### 		game:scope
+### 		operators =  { country_and_all_subjects }
+### 	}
+### 	resource = chromium
+### 	amount > 10
+### 	extracted = yes # (optional, default: no) checks extracted amount instead of country balance
+### 	buildings = no # (optional, default: no) checks only amount from local buildings instead of country balance
 ### }
-### &nbsp;&nbsp;&nbsp;&nbsp;Note: extracted and buildings are mutually exclusive  
-### &nbsp;&nbsp;&nbsp;&nbsp;buildings = no # (optional, default: no) checks only amount from local buildings instead of country balance  
-### &nbsp;&nbsp;&nbsp;&nbsp;extracted = yes # (optional, default: no) checks extracted amount instead of country balance  
-### &nbsp;&nbsp;&nbsp;&nbsp;amount > 10  
-### &nbsp;&nbsp;&nbsp;&nbsp;resource = chromium  
-### &nbsp;&nbsp;&nbsp;&nbsp;}  
-### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;operators =  { country_and_all_subjects }  
-### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;game:scope  
-### &nbsp;&nbsp;&nbsp;&nbsp;collection = {  # you can also pass existing collection instead of delcaring anonymous one here
-### has_resources_in_collection = {  
-### Example:  
-### Checks for amount of resources in a given collection.	
+### ```
+### Note: extracted and buildings are mutually exclusive
 ## scope = country
 alias[trigger:has_resources_in_collection] = {
 	### A reference to another collection that will be used as input
@@ -36,89 +37,89 @@ alias[trigger:has_resources_in_collection] = {
 	buildings = yes
 }
 
-### Example: has_doctrine = new_mobile_warfare
 ### Checks if the country has a specified **Grand Doctrine** or **Subdoctrine**
+### Example: has_doctrine = new_mobile_warfare
 ## scope = country
 alias[trigger:has_doctrine] = <grand_doctrine>
 
-### Example: has_doctrine = air_subdoctrine_escort_fighter
 ### Checks if the country has a specified **Grand Doctrine** or **Subdoctrine**
+### Example: has_doctrine = air_subdoctrine_escort_fighter
 ## scope = country
 alias[trigger:has_doctrine] = <subdoctrine>
 
-### Example: has_completed_subdoctrine = line_of_battle
 ### Checks if the country has completed a specified **Subdoctrine**
+### Example: has_completed_subdoctrine = line_of_battle
 ## scope = country
 alias[trigger:has_completed_subdoctrine] = <subdoctrine>
 
-### Example: has_subdoctrine_in_track = heavy_aircraft
 ### Checks if the country has any subdoctrine in a specified **Track**
+### Example: has_subdoctrine_in_track = heavy_aircraft
 ## scope = country
 alias[trigger:has_subdoctrine_in_track] = <doctrine_track>
 
-### Example: has_completed_track = heavy_aircraft
 ### Checks if the country has completed a specified **Track**
+### Example: has_completed_track = heavy_aircraft
 ## scope = country
 alias[trigger:has_completed_track] = <doctrine_track>
 
-### Example: has_mastery = { amount = 10 track = heavy_aircraft }
 ### Checks if the country has at lease X mastery in a specified **Track**
+### Example: has_mastery = { amount = 10 track = heavy_aircraft }
 ## scope = country
 alias[trigger:has_mastery] = {
 	amount = float
 	track = <doctrine_track>
 }
 
-### Example: has_tactic = tactic_grand_banzai_charge 
 ### Checks if the country has access to a Tactic
+### Example: has_tactic = tactic_grand_banzai_charge
 ## scope = country
 alias[trigger:has_tactic] = <combat_tactic>
 
-### Example: can_assign_supportive_scientist_to_faction = specialization_naval
-###
 ### Checks if the faction from the country in scope has a free slot for a supportive scientist for the country with the specialization type
+###
+### Example: can_assign_supportive_scientist_to_faction = specialization_naval
 ## scope = country
 alias[trigger:can_assign_supportive_scientist_to_faction] = <specialization>
 
-### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
-### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
 ### Checks if the scope state is on the same continent as the given state. 
+### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
+### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
 ## scope = { country state }
 alias[trigger:is_on_same_continent_as] = scope[country]
 
-### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
-### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
 ### Checks if the scope state is on the same continent as the given state. 
+### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
+### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
 ## scope = { country state }
 alias[trigger:is_on_same_continent_as] = enum[country_tags]
 
-### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
-### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
 ### Checks if the scope state is on the same continent as the given state. 
+### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
+### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
 ## scope = { country state }
 alias[trigger:is_on_same_continent_as] = <state>
 
-### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
-### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
 ### Checks if the scope state is on the same continent as the given state. 
+### - Can use country scope. Example *GER = { is_on_same_continent_as = ITA }*
+### - Another option is to use the capital state of the tag. *FROM = { is_on_same_continent_as = 111 }*
 ## scope = { country state }
 alias[trigger:is_on_same_continent_as] = scope[state]
 
-### ```
-### }
-###		num_of_available_civilian_factories > 5
-###		}
-###			name = collection_has_more_than_10_factories
-###			operators = { limit = { num_of_civilian_factories > 10 } }
-###			input = game:all_countries
-### 	collection = {
-### any_collection_element = {
-### ```
-### Example (anonymous collection):
+### Checks if the triggers are true for any element in the collection. Supports both anonymous and regular collections
 ### 
 ### Example: *any_collection_element = { collection:my_awesome_collection is_subject_of = ROOT }*
 ### 
-### Checks if the triggers are true for any element in the collection. Supports both anonymous and regular collections
+### Example (anonymous collection):
+### ```
+### any_collection_element = {
+### 	collection = {
+###			input = game:all_countries
+###			operators = { limit = { num_of_civilian_factories > 10 } }
+###			name = collection_has_more_than_10_factories
+###		}
+###		num_of_available_civilian_factories > 5
+### }
+### ```
 ## scope = { any }
 ## push_scope = any
 alias[trigger:any_collection_element] = {
@@ -128,24 +129,27 @@ alias[trigger:any_collection_element] = {
 	collection = enum[built_in_collections]
 	### Anonymous collection
 	collection = single_alias_right[anonymous_collection]
+	### How many elements have to match, by default 1.
+	## cardinality = 0..1
+	count = int_variable_field
 	alias_name[trigger] = alias_match_left[trigger]
 }
 
-### ```
-### }
-###		num_of_available_civilian_factories > 5
-###		}
-###			name = collection_has_more_than_10_factories
-###			operators = { limit = { num_of_civilian_factories > 10 } }
-###			input = game:all_countries
-### 	collection = {
-### all_collection_elements = {
-### ```
-### Example (anonymous collection):
+### Checks if the triggers are true for all of the elements in the collection. Supports both anonymous and regular collections
 ### 
 ### Example: *all_collection_elements = { collection:my_awesome_collection is_subject_of = ROOT }*
 ### 
-### Checks if the triggers are true for all of the elements in the collection. Supports both anonymous and regular collections
+### Example (anonymous collection):
+### ```
+### all_collection_elements = {
+### 	collection = {
+###			input = game:all_countries
+###			operators = { limit = { num_of_civilian_factories > 10 } }
+###			name = collection_has_more_than_10_factories
+###		}
+###		num_of_available_civilian_factories > 5
+### }
+### ```
 ## scope = { any }
 ## push_scope = any
 alias[trigger:all_collection_elements] = {
@@ -158,11 +162,11 @@ alias[trigger:all_collection_elements] = {
 	alias_name[trigger] = alias_match_left[trigger]
 }
 
-### - *collection_contains = { collection = game:all_countries country = FRA }*
-### - *collection_contains = { collection = game:all_countries countries = { ENG GER } }*
-### Possible types to check for are **Countries**:
-###
 ### Checks if the provided collection contains all the provided elements. Supports both anonymous and regular collections
+###
+### Possible types to check for are **Countries**:
+### - *collection_contains = { collection = game:all_countries countries = { ENG GER } }*
+### - *collection_contains = { collection = game:all_countries country = FRA }*
 ## scope = { any }
 alias[trigger:collection_contains] = {
 	### A reference to another collection that will be used as input
@@ -177,11 +181,11 @@ alias[trigger:collection_contains] = {
 	country = enum[country_tags]
 }
 
-### - *collection_contains = { collection = game:all_countries country = FRA }*
-### - *collection_contains = { collection = game:all_countries countries = { ENG GER } }*
-### Possible types to check for are **Countries**:
-###
 ### Checks if the provided collection contains all the provided elements. Supports both anonymous and regular collections
+###
+### Possible types to check for are **Countries**:
+### - *collection_contains = { collection = game:all_countries countries = { ENG GER } }*
+### - *collection_contains = { collection = game:all_countries country = FRA }*
 ## scope = { any }
 alias[trigger:collection_contains] = {
 	### A reference to another collection that will be used as input
@@ -199,27 +203,27 @@ alias[trigger:collection_contains] = {
 	}
 }
 
-### ```
-### }
-### 	size > 500000 # Total deployed manpower
-### 	manpower = yes
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-###		size > 10 
-### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-### 	size > 10
-### 	unit = infantry   # See script_enum_equipment_category
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### ```
-### - Examples:
-### - unit and building and manpower are mutually exclusive
-### - Does not support the '=' sign in comparison!
 ### Checks the size of a given collection. Collection elements should be tags. Requires country scope. Supports both anonymous and regular collections
+### - Does not support the '=' sign in comparison!
+### - unit and building and manpower are mutually exclusive
+### - Examples:
+### ```
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	unit = infantry   # See script_enum_equipment_category
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	manpower = yes
+### 	size > 500000 # Total deployed manpower
+### }
+### ```
 ## scope = { country }
 alias[trigger:count_in_collection] = {
 	### A reference to another collection that will be used as input
@@ -237,27 +241,27 @@ alias[trigger:count_in_collection] = {
 	equipment_ratio = float[0..1]
 }
 
-### ```
-### }
-### 	size > 500000 # Total deployed manpower
-### 	manpower = yes
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-###		size > 10 
-### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-### 	size > 10
-### 	unit = infantry   # See script_enum_equipment_category
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### ```
-### - Examples:
-### - unit and building and manpower are mutually exclusive
-### - Does not support the '=' sign in comparison!
 ### Checks the size of a given collection. Collection elements should be tags. Requires country scope. Supports both anonymous and regular collections
+### - Does not support the '=' sign in comparison!
+### - unit and building and manpower are mutually exclusive
+### - Examples:
+### ```
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	unit = infantry   # See script_enum_equipment_category
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	manpower = yes
+### 	size > 500000 # Total deployed manpower
+### }
+### ```
 ## scope = { country }
 alias[trigger:count_in_collection] = {
 	### A reference to another collection that will be used as input
@@ -281,27 +285,27 @@ alias[trigger:count_in_collection] = {
 	equipment_ratio = float[0..1]
 }
 
-### ```
-### }
-### 	size > 500000 # Total deployed manpower
-### 	manpower = yes
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-###		size > 10 
-### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-### 	size > 10
-### 	unit = infantry   # See script_enum_equipment_category
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### ```
-### - Examples:
-### - unit and building and manpower are mutually exclusive
-### - Does not support the '=' sign in comparison!
 ### Checks the size of a given collection. Collection elements should be tags. Requires country scope. Supports both anonymous and regular collections
+### - Does not support the '=' sign in comparison!
+### - unit and building and manpower are mutually exclusive
+### - Examples:
+### ```
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	unit = infantry   # See script_enum_equipment_category
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	manpower = yes
+### 	size > 500000 # Total deployed manpower
+### }
+### ```
 ## scope = { country }
 alias[trigger:count_in_collection] = {
 	### A reference to another collection that will be used as input
@@ -318,27 +322,27 @@ alias[trigger:count_in_collection] = {
 	size = variable_field
 }
 
-### ```
-### }
-### 	size > 500000 # Total deployed manpower
-### 	manpower = yes
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-###		size > 10 
-### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-### 	size > 10
-### 	unit = infantry   # See script_enum_equipment_category
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### ```
-### - Examples:
-### - unit and building and manpower are mutually exclusive
-### - Does not support the '=' sign in comparison!
 ### Checks the size of a given collection. Collection elements should be tags. Requires country scope. Supports both anonymous and regular collections
+### - Does not support the '=' sign in comparison!
+### - unit and building and manpower are mutually exclusive
+### - Examples:
+### ```
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	unit = infantry   # See script_enum_equipment_category
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	manpower = yes
+### 	size > 500000 # Total deployed manpower
+### }
+### ```
 ## scope = { country }
 alias[trigger:count_in_collection] = {
 	### A reference to another collection that will be used as input
@@ -352,27 +356,27 @@ alias[trigger:count_in_collection] = {
 	size = variable_field
 }
 
-### ```
-### }
-### 	size > 500000 # Total deployed manpower
-### 	manpower = yes
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-###		size > 10 
-### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### }
-### 	size > 10
-### 	unit = infantry   # See script_enum_equipment_category
-### 	collection = collection:my_awesome_collection
-### count_in_collection = {
-### ```
-### - Examples:
-### - unit and building and manpower are mutually exclusive
-### - Does not support the '=' sign in comparison!
 ### Checks the size of a given collection. Collection elements should be tags. Requires country scope. Supports both anonymous and regular collections
+### - Does not support the '=' sign in comparison!
+### - unit and building and manpower are mutually exclusive
+### - Examples:
+### ```
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	unit = infantry   # See script_enum_equipment_category
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
+### 	size > 10
+### }
+### count_in_collection = {
+### 	collection = collection:my_awesome_collection
+### 	manpower = yes
+### 	size > 500000 # Total deployed manpower
+### }
+### ```
 ## scope = { country }
 alias[trigger:count_in_collection] = {
 	### A reference to another collection that will be used as input
@@ -386,12 +390,12 @@ alias[trigger:count_in_collection] = {
 	size = variable_field
 }
 
-### - Example: *collection_size = { input = collection:my_awesome_collection value > 1 }*
-### - Variables can be used
-### - Multiple comparisons are allowed: value > x value < y
-### - Supported operators: <, >, = (THIS IS NOT TRUE AS OF 1.17.0.7)
-### - Comparison is inclusive, so "value > X" actually means "value >= X" etc.
 ### Compares size of a collection to a value. Supports both anonymous and regular collections
+### - Comparison is inclusive, so "value > X" actually means "value >= X" etc.
+### - Supported operators: <, >, = (THIS IS NOT TRUE AS OF 1.17.0.7)
+### - Multiple comparisons are allowed: value > x value < y
+### - Variables can be used
+### - Example: *collection_size = { input = collection:my_awesome_collection value > 1 }*
 ## scope = { any }
 alias[trigger:collection_size] = {
 	### A reference to another collection that will be used as input
@@ -644,7 +648,14 @@ alias[trigger:has_faction_military_unlocked] = bool
 alias[trigger:has_enough_influence_for_leadership] = bool
 
 ### Compares the ideology support of the country's ruling party for the ideology of the faction it wants to join
-### Example\n```\ncompare_ideology_with_faction = {\n\tvalue > 0.5\n\tleader = FROM\n}\n```\n"
+###
+### Example:
+### ```
+### compare_ideology_with_faction = {
+### 	value > 0.5
+### 	leader = FROM
+### }
+### ```
 ## scope = { country }
 alias[trigger:compare_ideology_with_faction] = {
 	value = float #TODO check variables and ranges
@@ -652,91 +663,31 @@ alias[trigger:compare_ideology_with_faction] = {
 	leader = enum[country_tags]
 }
 
-## hidden_trigger
-
-# * Supported Scopes: STATE, COUNTRY, CHARACTER, COMBATANT, ACE, STRATEGIC_REGION, OPERATION, INDUSTRIAL_ORG, PURCHASE_CONTRACT, RAID_INSTANCE, SPECIAL_PROJECT, FACTION
-# * Supported Targets: THIS, ROOT, PREV, FROM, OWNER, CONTROLLER, OCCUPIED, CAPITAL
-
-
-
-# * The trigger has a side effect (e.g. temporary variables).
-# * The trigger uses random numbers (e.g. acts on a random state)
-
-# There are three possible evaluation techniques to use when computing tooltips for
-# hidden_triggers:
-
-# * `eval` - Standard evalulation of the trigger.
-# This is most likely what you need if you have a trigger that has side effects or random parts.
-# * `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
-# * `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable.
-# Using this explicitly is very likely a bug.
-
-
-#### Examples
-
-hidden_trigger = {
-    tooltip_evaluation = eval
-    set_temp_variable = { unlock_compare = 0 }            
-    all_collection_elements = {
-        collection = {
-            input = game:scope
-            operators =  { faction_members }
-        }
-        add_to_temp_variable = { unlock_compare = num_armies }
-    }
-}
-
+### Controls whether the game evaluates a hidden trigger when building a tooltip.
+### Use `eval` if the trigger sets temporary variables or uses random numbers.
+### Use `no_eval` if it does neither. Avoid `legacy`, which is less predictable.
 ### ```
-### }
-###     }
-###        add_to_temp_variable = { unlock_compare = num_armies }
-###        }
-###            operators =  { faction_members }
-###            input = game:scope
-###         collection = {
-###     all_collection_elements = {
-###     set_temp_variable = { unlock_compare = 0 }  
-###     tooltip_evaluation = eval
 ### hidden_trigger = {
+###     tooltip_evaluation = eval
+###     set_temp_variable = { unlock_compare = 0 }
+###     all_collection_elements = {
+###         collection = {
+###             input = game:scope
+###             operators = { faction_members }
+###         }
+###         add_to_temp_variable = { unlock_compare = num_armies }
+###     }
+### }
 ### ```
-### ```hidden_trigger = { tooltip_evaluation = no_eval add_political_power = 10 }```
-### Examples
-### - `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable. Using this explicitly is very likely a bug
-### - `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
-### - `eval` - Standard evalulation of the trigger. This is most likely what you need if you have a trigger that has side effects or random parts.
-### There are three possible evaluation techniques to use when computing tooltips for hidden_triggers
-### - The trigger uses random numbers (e.g. acts on a random state)
-### - The trigger has a side effect (e.g. temporary variables).
-### This might be required in the following cases:
-### The trigger can still be evaluate when generating a tooltip.
-### A hidden trigger, that will not be displayed in the tooltip.
 ## scope = { any }
 alias[trigger:tooltip_evaluation] = eval
 
+### Controls whether the game evaluates a hidden trigger when building a tooltip.
+### Use `eval` if the trigger sets temporary variables or uses random numbers.
+### Use `no_eval` if it does neither. Avoid `legacy`, which is less predictable.
 ### ```
-### }
-###     }
-###        add_to_temp_variable = { unlock_compare = num_armies }
-###        }
-###            operators =  { faction_members }
-###            input = game:scope
-###         collection = {
-###     all_collection_elements = {
-###     set_temp_variable = { unlock_compare = 0 }  
-###     tooltip_evaluation = eval
-### hidden_trigger = {
+### hidden_trigger = { tooltip_evaluation = no_eval has_political_power > 10 }
 ### ```
-### ```hidden_trigger = { tooltip_evaluation = no_eval add_political_power = 10 }```
-### Examples
-### - `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable. Using this explicitly is very likely a bug
-### - `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
-### - `eval` - Standard evalulation of the trigger. This is most likely what you need if you have a trigger that has side effects or random parts.
-### There are three possible evaluation techniques to use when computing tooltips for hidden_triggers
-### - The trigger uses random numbers (e.g. acts on a random state)
-### - The trigger has a side effect (e.g. temporary variables).
-### This might be required in the following cases:
-### The trigger can still be evaluate when generating a tooltip.
-### A hidden trigger, that will not be displayed in the tooltip.
 ## scope = { any }
 alias[trigger:tooltip_evaluation] = no_eval
 

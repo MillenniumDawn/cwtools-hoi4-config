@@ -11,12 +11,12 @@ alias[effect:add_breakthrough_points] = {
 ## scope = state
 alias[effect:raid_reduce_project_progress_ratio] = float[0.0..1.0]
 
-### Executes children effects on random scientists that fulfills the "limit" trigger.
+### Executes children effects on random scientist that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:random_scientist] = single_alias_right[random_effect_clause]
 
-### Executes children effects on every scientist (or "random_select_amount" of random character if specified) of the country in scope, that fulfills the \\\"limit\\\" trigger.
+### Executes children effects on every scientist (or "random_select_amount" of random character if specified) of the country in scope, that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:every_scientist] = single_alias_right[every_effect_clause]
@@ -76,7 +76,7 @@ alias[effect:clr_project_flag] = value[project_flag]
 ## push_scope = character
 alias[effect:every_active_scientist] = single_alias_right[every_effect_clause]
 
-### Executes children effects on random scientists that fulfills the "limit" trigger.
+### Executes children effects on random active scientist that fulfills the "limit" trigger.
 ## scope = country
 ## push_scope = character
 alias[effect:random_active_scientist] = single_alias_right[random_effect_clause]
@@ -116,23 +116,27 @@ alias[effect:add_design_template_bonus] = {
 alias[effect:add_raid_history_entry] = bool
 
 ### Adds the specified equipment bonuses to the country. As description the given loc key or the name of given special project will be used. Same usage as in Ideas/National spirits
-##
+## scope = country
 alias[effect:add_equipment_bonus] = {
 	## cardinality = 0..1
-    name = localisation
+	name = localisation
+	### Text to put before the name.
 	## cardinality = 0..1
-    project = scope[project] # Optional special project scope for using special project name. If not set, the name will be used.
-    bonus = {
-        ## cardinality = 0..inf
-        enum[equipment_bonus_type] = {
-            ## cardinality = 0..1
-            instant = bool
-            alias_name[unit_stat] = alias_match_left[unit_stat]
-            alias_name[naval_stat] = alias_match_left[naval_stat]
-            alias_name[air_stat] = alias_match_left[air_stat]
-        }
-    }
-
+	prefix = localisation
+	### Uses the name of this special project instead of `name`.
+	## cardinality = 0..1
+	project = scope[project]
+	bonus = {
+		## cardinality = 0..inf
+		enum[equipment_bonus_type] = {
+			### Whether existing equipment gets the bonus at once, by default no. Otherwise only new designs get it.
+			## cardinality = 0..1
+			instant = bool
+			alias_name[unit_stat] = alias_match_left[unit_stat]
+			alias_name[naval_stat] = alias_match_left[naval_stat]
+			alias_name[air_stat] = alias_match_left[air_stat]
+		}
+	}
 }
 
 ### Adds a contested owner to a state. The effect can be used either from a country or a state scope and accepts the other as parameter.
@@ -165,20 +169,29 @@ alias[effect:complete_special_project] = value[variable]
 ## scope = country
 alias[effect:complete_special_project] = {
     # project, scientist, state accepts variables and keywords.
-    project =  scope[project].
+    project =  scope[project]
     project =  value[variable]
+	### By default the scientist who works on the project, if any. `iteration_output` needs one.
 	## cardinality = 0..1
-    scientist = <character> # Optional if no iteration_output, default to current scientists on the project if active otherwise to none
-
+	scientist = <character>
 	## cardinality = 0..1
-    state = scope[state] # Optional if no iteration_output, default to current state of the project if active otherwise to none
+	scientist = scope[character]
+	### By default the state of the project, if it is active. `iteration_output` needs one.
 	## cardinality = 0..1
-    iteration_output = { # Can be a single reward or reward = option, if it contains a multiple option choice but no option specified the default will be used. The reward must be available to the project
-	    ## cardinality = 0..inf
-        <sp_prototype_reward>
-    } # Optional amount of iteration rewards
+	state = <state>
 	## cardinality = 0..1
-    show_modifiers = bool # Optional, default = yes
+	state = scope[state]
+	### Rewards to give, each with `= option` to choose one of its options.
+	## cardinality = 0..1
+	iteration_output = {
+		## cardinality = 0..inf
+		<sp_prototype_reward>
+		## cardinality = 0..inf
+		<sp_prototype_reward> = value[proto_reward]
+	}
+	### By default yes.
+	## cardinality = 0..1
+	show_modifiers = bool
 }
 
 ### Generate a new character with a scientist role and recruit it in the country in scope.
@@ -273,7 +286,8 @@ alias[effect:random_allied_country] = single_alias_right[random_effect_clause]
 ## push_scope = country
 alias[effect:every_allied_country] = single_alias_right[every_effect_clause]
 
-### Damage the units performing the raid in scope (the attackers inflict losses).  Damage is applied to ground units while damage to plane is defined as the amount of planes lost.\nIf 'ratio = yes', then all damage / losses are applied as a fraction of the current amount. For units, damage can be defined through one value 'damage' or separately through 'org_damage' and 'str_damage'
+### Damage the units performing the raid in scope (the attackers inflict losses).  Damage is applied to ground units while damage to plane is defined as the amount of planes lost.
+### If 'ratio = yes', then all damage / losses are applied as a fraction of the current amount. For units, damage can be defined through one value 'damage' or separately through 'org_damage' and 'str_damage'
 ## scope = raid
 alias[effect:raid_damage_units] = {
 	## cardinality = 0..1
@@ -294,7 +308,7 @@ alias[effect:raid_damage_units] = {
 alias[effect:raid_add_unit_experience] = variable_field
 
 ### Promote the officer of the division to a general
-### scope = unit
+## scope = unit
 alias[effect:promote_officer_to_general] = bool
 
 ### Removes a contested owner to a state. The effect can be used either from a country or a state scope and accepts the other as parameter.
@@ -355,7 +369,8 @@ alias[bindable_loc:scalar] = {
 	alias_name[bindable_loc] = alias_match_left[bindable_loc]
 }
 
-### Complete a prototype reward option for the project in scope \nThe effect will respect the fire only once and allowed property of prototype rewards.
+### Complete a prototype reward option for the project in scope
+### The effect will respect the fire only once and allowed property of prototype rewards.
 ## scope = project
 alias[effect:complete_prototype_reward_option] = {
     prototype_reward = <sp_prototype_reward>

@@ -1,0 +1,5 @@
+equipments = {
+	sample_ship = {
+		type = screen_ship
+	}
+}
