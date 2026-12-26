@@ -1,0 +1,15 @@
+# FROM is the taker, FROM.FROM the giver and FROM.FROM.FROM the state.
+peace_ai_desires = {
+	sample_desire = {
+		peace_action_type = take_states
+		enable = {
+			ROOT.FROM = { has_war = yes }
+			ROOT.FROM = { is_core_of = ROOT } # expect CW104
+			ROOT.FROM.FROM = { has_war = yes }
+			ROOT.FROM.FROM = { is_core_of = ROOT } # expect CW104
+			ROOT.FROM.FROM.FROM = { is_core_of = ROOT }
+			ROOT.FROM.FROM.FROM = { has_war = yes } # expect CW104
+		}
+		ai_desire = 5
+	}
+}

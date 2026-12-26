@@ -1,0 +1,26 @@
+on_actions = {
+	# FROM is the old controller and FROM.FROM the state.
+	on_state_control_changed = {
+		effect = {
+			FROM = { add_political_power = 5 }
+			FROM = { add_resistance = 5 } # expect CW105
+			FROM.FROM = { add_resistance = 5 }
+			FROM.FROM = { add_political_power = 5 } # expect CW105
+			transfer_state = FROM.FROM
+		}
+	}
+	# FROM is the new host and FROM.FROM the old one.
+	on_host_changed_from_capitulation = {
+		effect = {
+			FROM = { add_resistance = 5 } # expect CW105
+			FROM.FROM = { add_political_power = 5 }
+			FROM.FROM = { add_resistance = 5 } # expect CW105
+		}
+	}
+	on_exile_government_reinstated = {
+		effect = {
+			FROM = { add_political_power = 5 }
+			FROM = { add_resistance = 5 } # expect CW105
+		}
+	}
+}
