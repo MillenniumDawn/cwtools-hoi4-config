@@ -1,2 +1,3 @@
 ﻿l_english:
  sample_text:0 "Sample"
+ sample_state_text:0 "Controlled by [CONTROLLER.GetName]"
