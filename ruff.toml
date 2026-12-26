@@ -1,0 +1,4 @@
+# CI runs `ruff check` with this. Formatting is not checked.
+[lint]
+select = ["B", "E", "F", "W"]
+ignore = ["E501"] # line length
