@@ -81,6 +81,8 @@ sample_effect_fields = {
 			visible = { NOT = { tag = AAA } }
 		}
 	}
+	# The project can be a scope keyword as well as a variable
+	complete_special_project = { project = PREV show_modifiers = no }
 }
 
 sample_effect_mistakes = {
@@ -102,6 +104,7 @@ sample_effect_mistakes = {
 		}
 	}
 	add_politcal_power = 10 # expect CW263
+	complete_special_project = { projct = PREV } # expect CW242 CW263
 	add_opinion_modifier = { target = AAA modifier = missing_opinion } # expect CW500
 	add_equipment_to_stockpile = { type = infantry_equipment amount = 1 prodcer = AAA } # expect CW263
 	add_equipment_to_stockpile = { type = infantry_equipmen amount = 1 } # expect CW500
