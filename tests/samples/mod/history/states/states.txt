@@ -1,0 +1,22 @@
+# Two states can't share an ID
+state = { # expect CW261
+	id = 9001
+	name = "sample_text"
+	manpower = 1000
+	state_category = rural
+	history = {
+		owner = AAA
+	}
+	provinces = { 1 }
+}
+
+state = { # expect CW261
+	id = 9001
+	name = "sample_text"
+	manpower = 1000
+	state_category = rural
+	history = {
+		owner = AAA
+	}
+	provinces = { 2 }
+}

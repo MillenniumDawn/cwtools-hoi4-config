@@ -43,6 +43,8 @@ Run these from the repository root. Pull requests run them too.
 
 When you change a rule, add a sample that fails without the change. `tests/samples/vanilla` stands in for the base game. `cwtools` accepts any name of a type that has no instances at all, so if a misspelled name goes unreported, add one instance of that type there.
 
+Give a new type `## unique = yes`, so that a second definition with the same name is reported (CW261). Leave it out when the game merges such definitions, as it does for on actions.
+
 A merge here does not reach installed extensions until the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves the pin.
 
 ## Limitations

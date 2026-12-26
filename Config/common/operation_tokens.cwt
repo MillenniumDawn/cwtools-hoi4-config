@@ -1,4 +1,5 @@
 types = {
+    ## unique = yes
     type[operation_token] = {
 		path = "game/common/operation_tokens"
 	}

@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[balance_of_power] = {
 		path = "game/common/bop"
 	}

@@ -1,7 +1,9 @@
 types = {
+	## unique = yes
 	type[decision_category] = {
 		path = "game/common/decisions/categories"
 	}
+	## unique = yes
 	type[decision] = {
 		path = "game/common/decisions"
 		path_strict = yes

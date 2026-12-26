@@ -1,8 +1,10 @@
 types = {
+	## unique = yes
 	type[ai_strategy] = {
 		path = "game/common/ai_strategy"
 		path_strict = yes
 	}
+	## unique = yes
 	type[ai_strategy_plan] = {
 		path = "game/common/ai_strategy_plans"
 	}

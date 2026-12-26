@@ -8,3 +8,6 @@ sample_policy_mistakes = {
 	icon = GFX_sampel # expect CW500
 	cost = 50
 }
+
+sample_policy_twice = { icon = GFX_sample cost = 50 } # expect CW261
+sample_policy_twice = { icon = GFX_sample cost = 50 } # expect CW261

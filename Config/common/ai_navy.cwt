@@ -1,10 +1,13 @@
 types = {
+	## unique = yes
 	type[ai_navy_goal] = {
 		path = "game/common/ai_navy/goals"
 	}
+	## unique = yes
 	type[ai_navy_fleet] = {
 		path = "game/common/ai_navy/fleet"
 	}
+	## unique = yes
 	type[ai_navy_taskforce] = {
 		path = "game/common/ai_navy/taskforce"
 	}

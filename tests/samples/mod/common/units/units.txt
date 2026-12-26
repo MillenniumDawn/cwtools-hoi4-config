@@ -48,4 +48,7 @@ sub_units = {
 			light_tank_flame_chasis = 10 # expect CW263
 		}
 	}
+
+	sample_unit_twice = { sprite = infantry active = yes map_icon_category = infantry priority = 1 ai_priority = 1 group = support type = { infantry } need = { infantry_equipment = 10 } } # expect CW261
+	sample_unit_twice = { sprite = infantry active = yes map_icon_category = infantry priority = 1 ai_priority = 1 group = support type = { infantry } need = { infantry_equipment = 10 } } # expect CW261
 }

@@ -38,4 +38,7 @@ technologies = {
 		start_year = 2000.5 # expect CW240
 		on_research_complete = { has_war = yes } # expect CW263
 	}
+
+	sample_technology_twice = { research_cost = 1.5 } # expect CW261
+	sample_technology_twice = { research_cost = 1.5 } # expect CW261
 }

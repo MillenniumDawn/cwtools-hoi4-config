@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[ability] = {
 		path = "game/common/abilities"
 		skip_root_key = ability

@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[wargoal] = {
 		path = "game/common/wargoals"
 		skip_root_key = wargoal_types

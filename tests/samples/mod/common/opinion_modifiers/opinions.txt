@@ -13,4 +13,7 @@ opinion_modifiers = {
 	sample_opinion_without_value = { # expect CW242
 		decay = 1
 	}
+
+	sample_opinion_twice = { value = 25 } # expect CW261
+	sample_opinion_twice = { value = 25 } # expect CW261
 }

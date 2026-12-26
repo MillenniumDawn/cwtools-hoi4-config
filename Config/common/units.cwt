@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[unit] = {
 		skip_root_key = sub_units
 		path = "game/common/units"
@@ -26,9 +27,11 @@ types = {
 			map_icon_category = other
 		}
 	}
+	## unique = yes
 	type[division_name] = {
 		path = "game/common/units/names_divisions"
 	}
+	## unique = yes
 	type[ship_name] = {
 		path = "game/common/units/names_ships"
 	}

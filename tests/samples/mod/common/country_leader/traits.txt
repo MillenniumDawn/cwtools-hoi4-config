@@ -12,4 +12,7 @@ leader_traits = {
 		command_cap_increase = a_lot # expect CW240
 		command_power = a_lot # expect CW240
 	}
+
+	sample_leader_trait_twice = { random = no command_power = 20 } # expect CW261
+	sample_leader_trait_twice = { random = no command_power = 20 } # expect CW261
 }

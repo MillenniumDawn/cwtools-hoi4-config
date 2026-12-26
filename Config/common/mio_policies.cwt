@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[mio_policy] = {
 		path = "game/common/military_industrial_organization/policies"
 	}

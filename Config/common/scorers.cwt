@@ -1,4 +1,5 @@
 types = {
+    ## unique = yes
     type[country_scorer] = {
 		path = "game/common/scorers/country"
 	}

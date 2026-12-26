@@ -1,11 +1,14 @@
 types = {
+	## unique = yes
 	type[special_project] = {
 		path = "game/common/special_projects/projects"
 	}
+	## unique = yes
 	type[sp_prototype_reward] = {
 		path = "game/common/special_projects/prototype_rewards"
 	}
 
+	## unique = yes
 	type[specialization] = {
 		path = "game/common/special_projects/specialization"
 	}

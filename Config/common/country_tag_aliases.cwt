@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[country_tag_alias] = {
 		path = "game/common/country_tag_aliases"
 		subtype[variable] = {

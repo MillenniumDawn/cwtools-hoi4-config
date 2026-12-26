@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[mtth] = {
 		path = "game/common/mtth"
 	}

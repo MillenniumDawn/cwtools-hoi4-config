@@ -11,6 +11,7 @@ types = {
         path_extension = .txt
     }
     ## type_key_filter = music
+    ## unique = yes
     type[musicasset] = {
 		path = "music"
         name_field = "name"

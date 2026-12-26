@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[unit_medal] = {
 		skip_root_key = unit_medals
 		path = "game/common/unit_medals"

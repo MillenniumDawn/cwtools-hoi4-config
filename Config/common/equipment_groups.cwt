@@ -1,4 +1,5 @@
 types = {
+	## unique = yes
 	type[equipment_group] = {
 		path = "game/common/equipment_groups"
 	}

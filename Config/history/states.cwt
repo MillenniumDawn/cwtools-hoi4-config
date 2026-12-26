@@ -1,9 +1,11 @@
 types = {
 	## type_key_filter = state
+	## unique = yes
 	type[state] = {
 		path = "game/history/states"
 		name_field = id
 	}
+	## unique = yes
 	type[state_category] = {
 		path = "game/common/state_category"
 		skip_root_key = state_categories
