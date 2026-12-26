@@ -110,7 +110,6 @@ alias[trigger:check_variable] = {
 ## scope = any
 alias[trigger:check_variable] = {
 	value[variable] = variable_field
-	## cardinality = 1..4
 	value[variable] = scope_field
 	#### This exists to cull unsupported values. Values above provide some autofill
 	value[variable] = scalar
