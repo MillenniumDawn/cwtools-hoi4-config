@@ -532,7 +532,7 @@ alias[subsystem_color:color] = {
 	b = { float[0.0..255.0] }
 	## cardinality = 0..1
 	alpha = {
-		## cardinality = 0..1
+		## cardinality = 0..2
 		float[0.0..255.0]
 		## cardinality = 0..2
 		scalar
