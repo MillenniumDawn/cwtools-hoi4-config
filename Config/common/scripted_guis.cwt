@@ -1,7 +1,7 @@
 types = {
 	type[scripted_gui] = {
 		path = "game/common/scripted_guis"
-		skip_root_key = any
+		skip_root_key = scripted_gui
 		subtype[any_context] = {
 			dynamic_lists = {
 				scalar = {

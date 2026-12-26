@@ -1,4 +1,5 @@
 types = {
+	## type_key_filter = state
 	type[state] = {
 		path = "game/history/states"
 		name_field = id

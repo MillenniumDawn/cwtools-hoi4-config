@@ -48,3 +48,8 @@ characters = {
 		}
 	}
 }
+
+# The game does not read a block with another name, so nothing in it is checked
+persons = {
+	sample_character_in_unknown_block = { unknown = yes }
+}

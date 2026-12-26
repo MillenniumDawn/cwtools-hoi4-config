@@ -1,0 +1,6 @@
+sample_names_in_unknown_blocks = {
+	add_to_tech_sharing_group = sample_group
+	add_to_tech_sharing_group = sample_group_in_unknown_block # expect CW500
+	set_autonomy = { target = AAA autonomy_state = sample_text }
+	set_autonomy = { target = AAA autonomy_state = sample_autonomy_in_unknown_block } # expect CW500
+}

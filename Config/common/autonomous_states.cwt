@@ -1,4 +1,5 @@
 types = {
+	## type_key_filter = autonomy_state
 	type[autonomy] = {
 		path = "game/common/autonomous_states"
 		name_field = "id"

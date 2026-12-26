@@ -9,6 +9,7 @@ types = {
 		path = "game/common/scripted_effects"
 	}
 	## unique = yes
+	## type_key_filter = defined_text
 	type[scripted_loc] = {
 		name_field = "name"
 		path = "game/common/scripted_localisation"

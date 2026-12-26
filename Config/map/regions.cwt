@@ -1,8 +1,10 @@
 types = {
+	## type_key_filter = supply_area
 	type[supply_area] = {
 		path = "game/map/supplyareas"
 		name_field = "id"
 	}
+	## type_key_filter = strategic_region
 	type[strategic_region] = {
 		path = "game/map/strategicregions"
 		name_field = "id"
