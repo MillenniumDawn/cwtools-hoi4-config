@@ -31,10 +31,6 @@ alias[trigger:has_military_industrial_organization] = <military_industrial_organ
 ## scope = country
 alias[trigger:has_military_industrial_organization] = value[variable]
 
-### Checks if MIO is available AND visible
-## scope = military_industrial_organization
-alias[trigger:is_mio_available] = bool
-
 ### Checks if the visible trigger in the Military Industrial Organisation in scope returns true
 ## scope = military_industrial_organization
 alias[trigger:is_mio_visible] = bool
@@ -75,6 +71,12 @@ alias[trigger:is_mio_trait_available] = value[mio_trait_token]
 ## scope = military_industrial_organization
 alias[trigger:is_mio_trait_available] = {
 	trait = value[mio_trait_token]
+	### Whether the parent traits have to be completed, by default yes.
+	## cardinality = 0..1
+	check_mio_parent_completed = bool
+	### Whether mutually exclusive traits count, by default yes.
+	## cardinality = 0..1
+	check_mio_mutually_exclusive = bool
 }
 
 ### Make comparaison on the number of unlocked traits of the military industrial organization in the scope. Can use < or > to compare the value with either a fixed value or from a variable
@@ -101,6 +103,9 @@ alias[trigger:has_mio_flag] = {
 	flag = value[mio_flag]
 	## cardinality = 0..1
 	value = int
+	### The date when the flag was last changed.
+	## cardinality = 0..1
+	date = date_field
 	## cardinality = 0..1
 	days = int
 }
@@ -140,7 +145,7 @@ alias[trigger:any_military_industrial_organization] = single_alias_right[any_all
 ## push_scope = purchase_contract
 alias[trigger:any_purchase_contract] = single_alias_right[any_all_trigger_clause]
 
-### Checks if all purchase contracts of the Country in scope matches the triggers.\ntooltip=key can be defined to override title
+### Checks if all purchase contracts of the Country in scope matches the triggers. tooltip=key can be defined to override title
 ## scope = country
 ## push_scope = purchase_contract
 alias[trigger:all_purchase_contracts] = single_alias_right[any_all_trigger_clause]

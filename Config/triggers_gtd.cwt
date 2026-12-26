@@ -108,8 +108,8 @@ alias[trigger:scope_exists] = bool
 alias[trigger:equipment_cost] = {
 }
 
-### WARNING - requires sp: prefix to link to the project!
 ### Checks if the country in scope has completed the special project in input.
+### WARNING - requires sp: prefix to link to the project!
 ## scope = country
 alias[trigger:is_special_project_completed] = scope[special_project]
 ### Checks if the country in scope has completed the special project in input.
@@ -150,6 +150,7 @@ alias[trigger:has_shine_effect_on_focus] = <focus>
 ## scope = country
 alias[trigger:has_shine_effect_on_focus] = <shared_focus>
 
+### An AND trigger with a custom tooltip. "not_tooltip" is used inside a NOT. If it is missing, the key of "tooltip" with _NOT appended is used.
 alias[trigger:custom_override_tooltip] = {
 	## cardinality = 0..1
     tooltip = localisation

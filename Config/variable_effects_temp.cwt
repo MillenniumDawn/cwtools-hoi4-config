@@ -1,7 +1,7 @@
 single_alias[set_var_equals_value_clause] = {
 	## cardinality = 1..2
 	value_set[variable] = variable_field
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	## cardinality = 1..2
 	value_set[variable] = scalar
 	## cardinality = 0..1
@@ -19,7 +19,7 @@ single_alias[set_var_and_value_clause] = {
 	var = value_set[variable]
 	value = variable_field
 	value = single_alias_right[mathexprnest]
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	value = scalar
 	## cardinality = 0..1
 	tooltip = localisation
@@ -28,7 +28,7 @@ single_alias[var_and_value_clause] = {
 	var = value[variable]
 	value = variable_field
 	value = single_alias_right[mathexprnest]
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	value = scalar
 	## cardinality = 0..1
 	tooltip = localisation
@@ -46,7 +46,7 @@ single_alias[var_equals_value_clause_mathexpr] = {
 	tooltip = localisation
 }
 
-#### TEMP VARIABLE
+# TEMP VARIABLE
 
 ### Sets a temp variable to a value or another variable.
 ## scope = any
@@ -75,7 +75,7 @@ alias[effect:set_temp_variable] = {
 	value_set[variable] = token:<module>
 	## cardinality = 1..2
 	value_set[variable] = token:<building>
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	## cardinality = 1..2
 	value_set[variable] = scalar
 
@@ -100,7 +100,7 @@ alias[effect:set_temp_variable] = {
 	value = token:<module>
 	value = token:<building>
 	value = single_alias_right[mathexprnest]
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	value = scalar
 	
 	## cardinality = 0..1
@@ -180,7 +180,7 @@ alias[effect:divide_temp_variable] = { # var_and_value_clause
 	var = value[variable]
 	value = variable_field
 	value = single_alias_right[mathexprnest]
-	#### This exists to cull unsupported values. Values above provide some autofill
+	# This exists to cull unsupported values. Values above provide some autofill
 	value = scalar
 	## cardinality = 0..1
 	tooltip = localisation

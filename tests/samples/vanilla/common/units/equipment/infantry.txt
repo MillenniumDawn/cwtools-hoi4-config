@@ -3,4 +3,7 @@ equipments = {
 		is_archetype = yes
 		type = infantry
 	}
+	infantry_equipment_0 = {
+		archetype = infantry_equipment
+	}
 }

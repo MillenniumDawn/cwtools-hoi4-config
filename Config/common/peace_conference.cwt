@@ -21,7 +21,7 @@ types = {
         }
         subtype[enable] = {
             enable = {
-                ## cardinality 0..inf
+                ## cardinality = 0..inf
                 alias_name[trigger] = alias_match_left[trigger]
             }
         }
@@ -61,7 +61,7 @@ peace_ai_desires = {
     # FROM = country FROMFROM = country FROMFROMFROM = country
     ## replace_scope = { ROOT = country THIS = country FROM = any }
     enable = {
-        ## cardinality 0..inf
+        ## cardinality = 0..inf
         alias_name[trigger] = alias_match_left[trigger]
     }
     ai_desire = int
@@ -112,7 +112,7 @@ peace_action_modifiers = {
         # FROM = country FROMFROM = country FROMFROMFROM = country
         ## replace_scope = { ROOT = country THIS = country FROM = any }
         enable = {
-            ## cardinality 0..inf
+            ## cardinality = 0..inf
             alias_name[trigger] = alias_match_left[trigger]
         }
     }

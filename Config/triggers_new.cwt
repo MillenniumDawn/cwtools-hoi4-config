@@ -77,7 +77,7 @@ alias[trigger:has_resistance] = bool
 ## scope = { STATE }
 alias[trigger:has_active_resistance] = bool
 
-###Compares occupied country that creates resistance to a tag.
+### Checks if state has the resistance or compliance modifier.
 ## scope = { STATE }
 alias[trigger:has_occupation_modifier] = <resistance_compliance_modifier>
 
@@ -130,7 +130,7 @@ alias[trigger:has_operation_token] = {
 }
 
 ###Checks occupation law of state.
-## scope = { STATE }
+## scope = { state country }
 alias[trigger:occupation_law] = <occupation_law>
 
 ###Checks if a country is ally with another country. Will check if two countries are same/in same faction/has subject master relation.
@@ -221,7 +221,7 @@ alias[trigger:garrison_manpower_need] = variable_field
 alias[trigger:agency_upgrade_number] = variable_field
 
 ###Checks whether the operative is performing the given mission.
-## scope = { operative }
+## scope = { character operative }
 alias[trigger:operative_leader_mission] = enum[operative_missions]
 
 ###Compare the intel of the scoped country with the specified one.
@@ -250,7 +250,7 @@ alias[trigger:all_operative_leader] = single_alias_right[any_all_trigger_clause]
 alias[trigger:any_operative_leader] = single_alias_right[any_all_trigger_clause]
 
 ###Checks whether the operative has the matching captured status.
-## scope = { operative }
+## scope = { character operative }
 alias[trigger:is_operative_captured] = bool
 
 ###Compare the absolute, percentage based, intel level the scoped country has over the specified one.
@@ -389,7 +389,7 @@ alias[trigger:is_preparing_operation] = {
 }
 
 ###Checks whether the operative is performing the given operation.
-## scope = { operative }
+## scope = { character operative }
 alias[trigger:operative_leader_operation] = <operation>
 
 ###Checks if the country could potentially declare a war on the target (according to game rules, relationship, etc... ).
@@ -401,11 +401,11 @@ alias[trigger:can_declare_war_on] = scope[country]
 alias[trigger:can_declare_war_on] = enum[country_tags]
 
 ###Checks whether the operative has the specified nationality. NOTE: this is invalid on non-operatives.
-## scope = { operative }
+## scope = { character operative }
 alias[trigger:has_nationality] = scope[country]
 
 ###Checks whether the operative has the specified nationality. NOTE: this is invalid on non-operatives.
-## scope = { operative }
+## scope = { character operative }
 alias[trigger:has_nationality] = enum[country_tags]
 
 ###Checks network national coverage you have over a country.
@@ -415,10 +415,6 @@ alias[trigger:network_national_coverage] = {
 	target = scope[country]
 	value = variable_field
 }
-
-###Checks whether a state is impassable.
-## scope = { state }
-alias[trigger:impassable] = bool
 
 ###Number of researched technologies.
 ## scope = { COUNTRY }
@@ -448,17 +444,17 @@ alias[trigger:has_allowed_idea_with_traits] = {
 }
 
 ###Is leading volunteers in the target.
-## scope = { UNIT_LEADER character }
+## scope = { character combat unit_leader }
 alias[trigger:is_leading_volunteer_group] = scope[country]
 
 ###Is leading volunteers in the target.
-## scope = { UNIT_LEADER character }
+## scope = { character combat unit_leader }
 alias[trigger:is_leading_volunteer_group] = enum[country_tags]
 
 ###Is leading volunteers in a country with the original tag.
-## scope = { UNIT_LEADER character }
+## scope = { character combat unit_leader }
 alias[trigger:is_leading_volunteer_group_with_original_country] = scope[country]
 
 ###Is leading volunteers in a country with the original tag.
-## scope = { UNIT_LEADER character }
+## scope = { character combat unit_leader }
 alias[trigger:is_leading_volunteer_group_with_original_country] = enum[country_tags]

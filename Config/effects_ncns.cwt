@@ -1,12 +1,13 @@
-# markdown resolves from bottom to top, todo also make it prettier?
-### }
-### &nbsp;&nbsp;&nbsp;&nbsp;cost = 15  
-### &nbsp;&nbsp;&nbsp;&nbsp;focus = focus_to_be_reduced  
-### reduce_focus_completion_cost = {  
-### Example:  
+### Reduce the cost needed to complete a specific focus. The cost accepts script constants.
+### The focus can be a uniform list or a single token.
 ###
-### The focus can be a uniform list or a single token.  
-### Reduce the cost needed to complete a specific focus. The cost accepts script constants.  
+### Example:
+### ```
+### reduce_focus_completion_cost = {
+### 	focus = focus_to_be_reduced
+### 	cost = 15
+### }
+### ```
 ## scope = country
 alias[effect:reduce_focus_completion_cost] = {
 	focus = <focus>
@@ -20,15 +21,15 @@ alias[effect:reduce_focus_completion_cost] = {
 	cost = int
 }
 
-### Example: set_grand_doctrine = new_mobile_warfare
-###
 ### Set **Grand Doctrine** for a country in scope.
+###
+### Example: set_grand_doctrine = new_mobile_warfare
 ## scope = country
 alias[effect:set_grand_doctrine] = <grand_doctrine>
 
-### Example: set_sub_doctrine = mobile_infantry
-###
 ### Activate the **Subdoctrine** for a country in scope.
+###
+### Example: set_sub_doctrine = mobile_infantry
 ## scope = country
 alias[effect:set_sub_doctrine] = <subdoctrine>
 ### Activate (unlock and assign) the specified subdoctrine.
@@ -48,11 +49,11 @@ alias[effect:set_sub_doctrine] = {
 	## cardinality = 0..1
 	track = int
 }
-### You can mix and match track/subdoctrine/doctrine/folder triggers
-### 
+### Add the progress made within a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
+###
 ### Example: add_mastery = { amount = 50 track = infantry }
 ###
-### Add the progress made within a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
+### You can mix and match track/subdoctrine/doctrine/folder triggers
 ## scope = country
 alias[effect:add_mastery] = {
 	### How much progress to add to the specified **Track** or **Subdoctrine**
@@ -69,13 +70,16 @@ alias[effect:add_mastery] = {
 	### Add mastery to all tracks of a specified folder (land/naval/air by default)
 	## cardinality = 0..1
 	folder = <doctrine_folder>
+	### Add mastery only to the track at this position in its folder, counted from 0
+	## cardinality = 0..1
+	index = int[0..inf]
 }
 
-### You can mix and match track/subdoctrine/doctrine/folder triggers
-### 
+### Add daily progress made within a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
+###
 ### Example: add_daily_mastery = { amount = 1 days = 60 track = infantry }
 ###
-### Add daily progress made within a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
+### You can mix and match track/subdoctrine/doctrine/folder triggers
 ## scope = country
 alias[effect:add_daily_mastery] = {
 	## cardinality = ~1..1
@@ -96,13 +100,16 @@ alias[effect:add_daily_mastery] = {
 	### Add mastery to all tracks of a specified folder (land/naval/air by default)
 	## cardinality = 0..1
 	folder = <doctrine_folder>
+	### Add mastery only to the track at this position in its folder, counted from 0
+	## cardinality = 0..1
+	index = int[0..inf]
 }
 
-### You can mix and match track/subdoctrine/doctrine/folder triggers
-### 
+### Add % modifier for mastery income of a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
+###
 ### Example: add_mastery_bonus = { bonus = 0.1 days = 60 track = infantry }
 ###
-### Add % modifier for mastery income of a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
+### You can mix and match track/subdoctrine/doctrine/folder triggers
 ## scope = country
 alias[effect:add_mastery_bonus] = {
 	## cardinality = ~1..1
@@ -123,26 +130,29 @@ alias[effect:add_mastery_bonus] = {
 	### Add mastery to all tracks of a specified folder (land/naval/air by default)
 	## cardinality = 0..1
 	folder = <doctrine_folder>
+	### Add mastery only to the track at this position in its folder, counted from 0
+	## cardinality = 0..1
+	index = int[0..inf]
 }
 
-### Example: unlock_tactic = tactic_grand_banzai_charge
-###
 ### Enables specified tactic.
+###
+### Example: unlock_tactic = tactic_grand_banzai_charge
 ## scope = country
 alias[effect:unlock_tactic] = <combat_tactic>
 
-### Example: strategic_province_location = { natural_harbor = 13071 }
-###
 ### Applying the strategic location to a province
+###
+### Example: strategic_province_location = { natural_harbor = 13071 }
 ## scope = state
 alias[effect:strategic_province_location] = {
 	## cardinality = ~1..inf
 	<strategic_location.province> = enum[provinces]
 }
 
-### Example: strategic_state_location = { favorable_approach = 12140 }
-###
 ### Applying the strategic location to a state (state-wide buildings)
+###
+### Example: strategic_state_location = { favorable_approach = 12140 }
 ## scope = state
 alias[effect:strategic_state_location] = {
 	## cardinality = ~1..inf
@@ -157,9 +167,9 @@ alias[effect:select_tech_tree_icon_origin] = scope[country]
 ## scope = country
 alias[effect:select_tech_tree_icon_origin] = enum[country_tags]
 
-### Example: add_faction_power_projection = 100
-###
 ### Add x faction power projection
+###
+### Example: add_faction_power_projection = 100
 ## scope = country
 alias[effect:add_faction_power_projection] = int_variable_field
 
@@ -238,15 +248,15 @@ alias[effect:set_faction_rule] = <faction_rule>
 ## scope = country
 alias[effect:set_faction_manifest] = <faction_goal.manifest>
 
-### Does not support manifests
-###
 ### Adds a goal to the current's country faction.
+###
+### Does not support manifests
 ## scope = country
 alias[effect:add_faction_goal] = <faction_goal.normal>
 
-### **WARNING - DO NOT TRY TO REMOVE FACTION MANIFEST! IT WILL CRASH THE GAME**
-###
 ### Remove a goal from the current's country faction.
+###
+### **WARNING - DO NOT TRY TO REMOVE FACTION MANIFEST! IT WILL CRASH THE GAME**
 ## scope = country
 alias[effect:remove_faction_goal] = <faction_goal.normal>
 
@@ -255,10 +265,10 @@ alias[effect:remove_faction_goal] = <faction_goal.normal>
 alias[effect:add_faction_initiative] = int #TODO check possible values and variable support
 
 # Push scope 'any' is required to make effect work in 'on_startup'
-### - Example *every_collection_element = { limit = { xxx } add_political_power = 1 }
-### - Some collections, like 'country:faction_members', require country scope
-### - Supports 'limit' trigger
 ### Applies arbitrary effects to all elements of a collection. Supports both anonymous and regular collections
+### - Supports 'limit' trigger
+### - Some collections, like 'country:faction_members', require country scope
+### - Example *every_collection_element = { limit = { xxx } add_political_power = 1 }
 ## scope = any
 ## push_scope = any
 alias[effect:every_collection_element] = {
@@ -276,10 +286,10 @@ alias[effect:every_collection_element] = {
 	alias_name[effect] = alias_match_left[effect]
 }
  
-### Sets wheter the current countries faction can make changes to the faction research section
+### Sets whether the current country's faction can make changes to the faction research section
 ## scope = { any }
 alias[effect:set_faction_research_unlocked] = bool
 
-### Sets wheter the current countries faction can make changes to the faction research section
+### Sets whether the current country's faction can make changes to the faction military section
 ## scope = { any }
 alias[effect:set_faction_military_unlocked] = bool
