@@ -8,6 +8,8 @@ types = {
     }
 }
 
+# The scripted GUI or game screen that shows a window decides the scopes of its texts.
+## replace_scope = { this = any root = any from = any }
 containerWindowType = {
     name = scalar
     ## cardinality = 0..1
