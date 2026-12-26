@@ -16,6 +16,19 @@ technologies = {
 		ai_will_do = { factor = 1 }
 	}
 
+	sample_tank_technology = {
+		show_equipment_icon = yes
+		enable_equipments = {
+			light_tank_chassis_1
+			light_tank_flame_chassis_1
+			light_tank_flame_chasis_1 # expect CW500
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = 0 }
+		}
+	}
+
 	sample_technology_mistakes = {
 		path = {
 			leads_to_tech = missing_technology # expect CW500

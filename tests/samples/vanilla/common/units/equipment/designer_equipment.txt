@@ -1,0 +1,25 @@
+equipments = {
+	light_tank_chassis = {
+		is_archetype = yes
+		type = armor
+	}
+	light_tank_chassis_1 = { archetype = light_tank_chassis }
+
+	small_plane_airframe = {
+		is_archetype = yes
+		type = fighter
+	}
+	small_plane_airframe_1 = { archetype = small_plane_airframe }
+}
+
+# From these the game also creates light_tank_flame_chassis_1 and small_plane_cas_airframe_1.
+duplicate_archetypes = {
+	light_tank_flame_chassis = {
+		archetype = light_tank_chassis
+		type = { armor flame }
+	}
+	small_plane_cas_airframe = {
+		archetype = small_plane_airframe
+		type = cas
+	}
+}

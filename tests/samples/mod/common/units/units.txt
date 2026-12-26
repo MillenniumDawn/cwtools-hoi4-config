@@ -39,6 +39,9 @@ sub_units = {
 		type = { infantry }
 		same_suport_type = sample_recon_group # expect CW263
 		required_dlc = { } # expect CW242
-		need = { infantry_equipment = 10 }
+		need = {
+			light_tank_flame_chassis = 10
+			light_tank_flame_chasis = 10 # expect CW263
+		}
 	}
 }

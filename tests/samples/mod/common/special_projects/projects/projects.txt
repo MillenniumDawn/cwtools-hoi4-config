@@ -1,0 +1,10 @@
+sample_project = {
+	specialization = specialization_land
+	project_output = {
+		enable_equipments = {
+			infantry_equipment
+			light_tank_flame_chassis_1
+			missing_equipment # expect CW500
+		}
+	}
+}
