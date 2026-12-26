@@ -1,0 +1,17 @@
+# The title bar styles, which the rules never checked
+style = {
+	name = sample_focus_style
+	default = yes
+	unavailable = GFX_sample
+	completed = GFX_sample
+	available = GFX_sample
+	current = GFX_sample
+}
+
+style = { # expect CW242
+	name = sample_focus_style_mistakes
+	unavailable = GFX_missing # expect CW500
+	completed = GFX_sample
+	availible = GFX_sample # expect CW263
+	current = GFX_sample
+}

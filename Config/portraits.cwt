@@ -6,7 +6,7 @@ types = {
 		subtype[default] = {
 		}
 		## type_key_filter = continent
-		subtype[contintent] = {
+		subtype[continent] = {
 			name = scalar
 		}
 		## only_if_not = { default continent }
@@ -17,7 +17,7 @@ types = {
 }
 
 portrait = {
-	subtype[contintent] = {
+	subtype[continent] = {
         ## cardinality = 0..1
 		name = enum[continents]
 	}
