@@ -98,3 +98,24 @@ sample_trigger_mistakes = {
 		has_war = yes
 	}
 }
+
+# Math operators, including xor and not
+sample_trigger_math = {
+	check_expr = {
+		value = sample_variable
+		add = 2
+		xor = 0
+		not = yes
+	}
+	check_expr = { value = 1 xor = { value = sample_variable subtract = 1 } }
+	check_expr = {
+		value = 1
+		if = { limit = { value = 1 } add = 1 }
+		else = { add = 2 }
+	}
+}
+
+sample_trigger_math_mistakes = {
+	check_expr = { value = 1 xorr = 0 } # expect CW263
+	check_expr = { value = 1 not = maybe } # expect CW240
+}

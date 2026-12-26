@@ -1,0 +1,33 @@
+# Numbers outside the range the game documents.
+
+sample_ranges_of_a_country = {
+	add_stability = -0.05
+	add_stability = 5 # expect CW240
+	add_popularity = { ideology = democratic popularity = 0.05 }
+	add_popularity = { ideology = democratic popularity = 5 } # expect CW240
+	set_popularities = { democratic = 100 }
+	set_popularities = { democratic = 101 } # expect CW240
+	set_fuel_ratio = 50 # expect CW240
+	add_legitimacy = -10
+	add_legitimacy = 101 # expect CW240
+	set_legitimacy = 101 # expect CW240
+	become_exiled_in = { target = AAA legitimacy = 101 } # expect CW240
+	add_autonomy_ratio = { value = 5 } # expect CW240
+	add_collaboration = { target = AAA value = 30 } # expect CW240
+	set_collaboration = { target = AAA value = 30 } # expect CW240
+	send_equipment_fraction = { target = AAA value = 30 } # expect CW240
+	start_peace_conference = { tag = AAA score_factor = 20 } # expect CW240
+}
+
+sample_ranges_of_a_state = {
+	add_resistance = -30
+	add_resistance = 101 # expect CW240
+	set_resistance = 101 # expect CW240
+	add_compliance = 101 # expect CW240
+	set_compliance = 101 # expect CW240
+}
+
+sample_ranges_of_a_unit = {
+	set_unit_organization = 0.5
+	set_unit_organization = 50 # expect CW240
+}

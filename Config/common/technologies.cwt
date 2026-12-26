@@ -16,6 +16,7 @@ types = {
 			folder = { }
 		}
 	}
+	## type_key_filter = technology_sharing_group
 	type[tech_sharing_group] = {
 		path = "game/common/technology_sharing"
 		name_field = "id"

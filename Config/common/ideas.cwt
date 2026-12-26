@@ -1,4 +1,5 @@
 types = {
+	## type_key_filter = ideas
 	type[ideas] = {
 		path = "game/common/ideas"
 	}

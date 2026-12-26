@@ -11,4 +11,16 @@ spriteTypes = {
 		name = "GFX_idea_sample_army"
 		texturefile = "gfx/interface/ideas/sample_army.dds"
 	}
+	spriteType = {
+		name = "GFX_decision_sample_talks"
+		texturefile = "gfx/interface/decisions/sample_talks.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_category_sample_economy"
+		texturefile = "gfx/interface/decisions/sample_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_sample_rifle_medium"
+		texturefile = "gfx/interface/technologies/sample_rifle.dds"
+	}
 }

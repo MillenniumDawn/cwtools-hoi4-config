@@ -1,0 +1,13 @@
+sample_upgrade = {
+	name = sample_text
+	desc = sample_text
+	icon = GFX_sample
+	upgrade_cost = 10
+	bonus = 0.05
+}
+
+sample_upgrade_mistakes = {
+	icon = GFX_sampel # expect CW500
+	upgrade_cost = 10
+	bonus = high # expect CW240
+}

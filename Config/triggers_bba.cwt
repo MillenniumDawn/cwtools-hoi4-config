@@ -58,11 +58,12 @@ alias[trigger:is_power_balance_side_active] = {
 ## scope = unit
 alias[trigger:division_has_majority_template] = <unit>
 
-### Check if any division in country division has fullfils the triggers
+### Check if any division of the country in scope meets the trigger.
 ## scope = country
 ## push_scope = unit
 alias[trigger:any_country_division] = single_alias_right[any_all_trigger_clause]
 
+### Check if any division in the state in scope meets the trigger.
 ## scope = state
 ## push_scope = unit
 alias[trigger:any_state_division] = single_alias_right[any_all_trigger_clause]
@@ -71,7 +72,7 @@ alias[trigger:any_state_division] = single_alias_right[any_all_trigger_clause]
 ## scope = unit
 alias[trigger:division_has_battalion_in_template] = <unit>
 
-### Checks if states have divisions
+### Checks number of divisions in states, optionally filtered by majority division types. Using a custom tooltip is recommended, since the default tooltip leaves out some information.
 ## scope = country
 alias[trigger:num_divisions_in_states] = {
     count = int
@@ -91,7 +92,7 @@ alias[trigger:num_divisions_in_states] = {
     }
 }
 
-### Checks if states have divisions
+### Checks number of battalions in states, optionally filtered by battalion types. Using a custom tooltip is recommended, since the default tooltip leaves out some information.
 ## scope = country
 alias[trigger:num_battalions_in_states] = {
     count = int
@@ -131,10 +132,12 @@ alias[trigger:has_war_with_wargoal_against] = scope[country]
 ## scope = country
 alias[trigger:has_war_with_wargoal_against] = enum[country_tags]
 
+### Checks if the current character has at least one advisor role for which they are hired
 ## scope = { character unit_leader }
 alias[trigger:is_hired_as_advisor] = bool
 
-## scope = country
+### Checks if a custom achievement of a loaded mod has been completed, in the current game or in a previous one.
+## scope = any
 alias[trigger:has_completed_custom_achievement] = {
     mod = enum[mod_achievement_id]
     achievement = <achievement>
@@ -161,7 +164,7 @@ alias[trigger:pc_is_state_claimed] = bool
 alias[trigger:pc_is_state_claimed_by] = scope[country]
 ### Checks if the current scope was claimed by the specified country during the peace conference.
 ## scope = state
-alias[trigger:pc_is_state_outside_influence_for_winner] = enum[country_tags]
+alias[trigger:pc_is_state_claimed_by] = enum[country_tags]
 
 ### Checks if the current state is outside of the influence of the specified winner country.
 ## scope = state

@@ -1,0 +1,20 @@
+sample_manpower_group = {
+	name = sample_text
+	desc = sample_text
+	icon = GFX_sample
+	upgrade_type = faction_member_upgrade_manpower
+	default_upgrade = sample_manpower_sharing
+	upgrades = {
+		sample_manpower_sharing
+	}
+}
+
+sample_manpower_group_mistakes = {
+	name = sample_text
+	icon = GFX_sampel # expect CW500
+	upgrade_type = faction_member_upgrade_manpower
+	default_upgrade = sample_manpower_shareing # expect CW500
+	upgrades = {
+		sample_manpower_shareing # expect CW500
+	}
+}

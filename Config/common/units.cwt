@@ -224,9 +224,6 @@ unit = {
 		}
 	}
 
-	subtype[catch] = {
-		test = int
-	}
 	### Weighting for mixed divisions.
 	priority = int
 

@@ -1,8 +1,3 @@
-###Executes children effects on MIOs that fulfils the "limit" trigger. tooltip=key can be added to override tooltip title
-## scope = country
-## push_scope = military_industrial_organization
-alias[effect:every_military_industrial_organization] = single_alias_right[every_effect_clause]
-
 ### Display a tooltip saying the trait is made available (aka unlocked)
 ## scope = military_industrial_organization
 alias[effect:unlock_mio_trait_tooltip] = value[mio_trait_token]
@@ -108,11 +103,11 @@ alias[effect:show_mio_tooltip] = <military_industrial_organization>
 alias[effect:show_mio_tooltip] = value[variable]
 
 ### Display a tooltip saying the MIO policy is made available (aka unlocked)
-## scope = country
+## scope = any
 alias[effect:unlock_mio_policy_tooltip] = <mio_policy>
 
 ### Display a tooltip saying the MIO policy is made available (aka unlocked)
-## scope = country
+## scope = any
 alias[effect:unlock_mio_policy_tooltip] = {
     policy = <mio_policy>
 	## error_if_only_match = This is the default value and can be omitted

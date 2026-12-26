@@ -22,7 +22,6 @@ unit_medal = {
 	frame = int
 	icon = <spriteType>
 
-	cost = @cost
 	cost = int
 
 	## cardinality = 0..1

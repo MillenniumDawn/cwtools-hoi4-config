@@ -9,7 +9,8 @@ bookmark = {
 	name = localisation
 	desc = localisation
 	date = datetime_field
-	picture = scalar
+	## severity = warning
+	picture = <spriteType>
 	default_country = enum[country_tags]
 
 	## cardinality = 0..1
@@ -95,8 +96,8 @@ bookmark = {
 	}
 
 	effect = {
-		randomize_weather = 12345
-		randomize_weather = 22345
+		### Every bookmark needs this. The number is the seed for the weather.
+		randomize_weather = int
 	}
 
 }

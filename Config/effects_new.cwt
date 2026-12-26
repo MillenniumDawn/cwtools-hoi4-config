@@ -26,11 +26,11 @@ alias[effect:delete_unit] = {
 }
 
 ###Free an operative. Can be used from a scope and a target that is either a country or a unit leader.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:free_operative] = enum[country_tags]
 
 ###Free an operative. Can be used from a scope and a target that is either a country or a unit leader.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:free_operative] = scope[country]
 
 ###Free an operative. Can be used from a scope and a target that is either a country or a unit leader.
@@ -42,12 +42,12 @@ alias[effect:free_operative] = value[unit_leader_ids]
 alias[effect:free_operative] = scope[unit_leader]
 
 ###Free an operative. Can be used from a scope and a target that is either a country or a unit leader.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:free_operative] = {
 	captured_by = enum[country_tags]
 }
 ###Free an operative. Can be used from a scope and a target that is either a country or a unit leader.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:free_operative] = {
 	captured_by = scope[country]
 }
@@ -119,7 +119,7 @@ alias[effect:capture_operative] = {
 }
 
 ###Capture an operative. Can be used from a scope and a target that is either a country or a unit leader.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:capture_operative] = {
 	captured_by = scope[country]
 	captured_by = enum[country_tags]
@@ -144,7 +144,7 @@ alias[effect:every_operative] = single_alias_right[every_effect_clause]
 alias[effect:send_equipment_fraction] = {
 	target = enum[country_tags]
 	target = scope[country]
-	value = variable_field
+	value = variable_field[0..1]
 }
 
 ###Transfer units (air, army, navy) to another country. Also transfer the stockpiled equipment (you can set it to zero if it is undesired) as well as unit leaders.
@@ -202,11 +202,11 @@ alias[effect:add_days_mission_timeout] = {
 
 ###Add resistance to a state.
 ## scope = { STATE }
-alias[effect:add_resistance] = variable_field
+alias[effect:add_resistance] = variable_field[-100..100]
 
 ###Add compliance to a state.
 ## scope = { STATE }
-alias[effect:add_compliance] = variable_field
+alias[effect:add_compliance] = variable_field[-100..100]
 
 ###Starts resistance activity for a core country. Use along with force_enable_resistance if you are enabling resistance in a state that is not possible (ie core).
 ## scope = { STATE }
@@ -226,11 +226,11 @@ alias[effect:cancel_resistance] = bool
 
 ###Set resistance of a state.
 ## scope = { STATE }
-alias[effect:set_resistance] = variable_field
+alias[effect:set_resistance] = variable_field[0..100]
 
 ###Set compliance of a state.
 ## scope = { STATE }
-alias[effect:set_compliance] = variable_field
+alias[effect:set_compliance] = variable_field[0..100]
 
 ###Adds a specific token against against another country.
 ## scope = { COUNTRY }
@@ -431,9 +431,7 @@ alias[effect:random_country_with_original_tag] = {
 	alias_name[effect] = alias_match_left[effect]
 }
 
-### random_country_division - Executes children effects on a random division that fulfill the "limit" trigger. tooltip=key can be added to override tooltip title
-### Supported scopes: country
-### Executes children effects on a random division that full the "limit" trigger. tooltip=key can be added to override to override tooltip title
+### Executes children effects on random division of the country in scope that fulfills the "limit" trigger.
 ## scope = { COUNTRY }
 ## push_scope = unit
 alias[effect:random_country_division] = single_alias_right[random_effect_clause]
@@ -653,6 +651,9 @@ alias[effect:create_ship] = {
 	creator = scope[country]
 	## cardinality = 0..1
 	name = scalar
+	### How many to create.
+	## cardinality = 0..1
+	amount = int
 }
 
 ###Set current country as spy master of its faction.
@@ -675,14 +676,14 @@ alias[effect:country_lock_all_division_template] = {
 }
 
 ###Harm an operative. The specified value is subject to modifiers.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:harm_operative_leader] = variable_field
 
 ###Force an operative into hiding, preventing them from performing mission. The specified values is subject to modifiers.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:force_operative_leader_into_hiding] = bool
 ###Force an operative into hiding, preventing them from performing mission. The specified values is subject to modifiers.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:force_operative_leader_into_hiding] = int[0..100]
 
 ###Add the specified amount of intel over a specified country.
@@ -701,7 +702,7 @@ alias[effect:add_intel] = {
   }
 
 ###Fires a operative leader event for owner country.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:operative_leader_event] = {
 	### The event to fire.
 	id = <event.operative_leader_event>
@@ -790,7 +791,7 @@ alias[effect:kill_operative] = {
 }
 
 ###Kills an operative. This will temporarily lock the slot they occupy.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:kill_operative] = {
 	killed_by = scope[country]
 	killed_by = enum[country_tags]
@@ -832,7 +833,7 @@ alias[effect:add_civil_war_target] = enum[country_tags]
 alias[effect:add_collaboration] = {
 	target = scope[country]
 	target = enum[country_tags]
-	value = variable_field
+	value = variable_field[-1..1]
 }
 
 ###Sets the collaboration in a target country with our currently scoped country.
@@ -840,7 +841,7 @@ alias[effect:add_collaboration] = {
 alias[effect:set_collaboration] = {
 	target = scope[country]
 	target = enum[country_tags]
-	value = variable_field
+	value = variable_field[0..1]
 }
 
 ###Special effect for executing the Coordinated Strike Operation. Amount determines how often the simulation is run.
@@ -850,11 +851,11 @@ alias[effect:execute_operation_coordinated_strike] = {
 }
 
 ###Add the specified nationality to the scoped-in operative.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:add_nationality] = scope[country]
 
 ###Add the specified nationality to the scoped-in operative.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:add_nationality] = enum[country_tags]
 
 ###The scoped in country recall the volunteers sent to the target country.
@@ -876,7 +877,7 @@ alias[effect:turn_operative] = {
 }
 
 ###An operative is turned by the specified country. This transfers the operative to the target country and make it appear as killed to the country of origin (increases the death counter and lock the slot). This fires the on_action on_operative_death with as killer the target country. If the target country is the owner of the operative, this has no effect and an error is logged. WARN: the on_action might execute immediately, before any effect listed after the occurrence of turn_operative.
-## scope = { operative }
+## scope = { character operative }
 alias[effect:turn_operative] = {
 	turned_by = scope[country]
 	turned_by = enum[country_tags]
@@ -885,30 +886,6 @@ alias[effect:turn_operative] = {
 ###Set initial garrison strength.
 ## scope = { STATE }
 alias[effect:set_garrison_strength] = variable_field
-
-###Releases specified country as a puppet using your owned or controlled states.
-## scope = { COUNTRY }
-alias[effect:release_on_controlled] = scope[country]
-
-###Releases specified country as a puppet using your owned or controlled states.
-## scope = { COUNTRY }
-alias[effect:release_on_controlled] = enum[country_tags]
-
-###Releases specified country as puppet using states you own or control.
-## scope = { COUNTRY }
-alias[effect:release_puppet_on_controlled] = scope[country]
-
-###Releases specified country as puppet using states you own or control.
-## scope = { COUNTRY }
-alias[effect:release_puppet_on_controlled] = enum[country_tags]
-
-###Releases specified country using your owned states.
-## scope = { COUNTRY }
-alias[effect:release] = scope[country]
-
-###Releases specified country using your owned states.
-## scope = { COUNTRY }
-alias[effect:release] = enum[country_tags]
 
 ###Changes the name of country leader. No tooltip is generated.
 ## scope = { COUNTRY }
@@ -980,7 +957,7 @@ alias[effect:remove_wargoal] = {
 alias[effect:start_peace_conference] = {
 	tag = scope[country]
 	tag = enum[country_tags]
-	score_factor = variable_field
+	score_factor = variable_field[0..1]
 	## cardinality = 0..1
 	message = localisation
 	### default is LIMITED_FACTION
@@ -1008,10 +985,6 @@ alias[effect:set_occupation_law_where_available] = default_law
 ### Sets the occupation law for an occupied country, occupied state, or the default occupation law of an occupying country. What differentiates this effect is that if the law is not available on the given level it will attempt to set it on a level below. I.e. if the law can't be set as the default law it will try to set it on each country, and if that fails it will try to set it on each state. Any existing law overrides below a level at which a law is successfully set will be cleared.
 ## scope = { country state }
 alias[effect:set_occupation_law_where_available] = <occupation_law>
-
-### Sets specific occupation law where available
-## scope = { state }
-alias[effect:set_occupation_law] = <occupation_law>
 
 ###Add divisional commander xp to unit
 ## scope = { any }

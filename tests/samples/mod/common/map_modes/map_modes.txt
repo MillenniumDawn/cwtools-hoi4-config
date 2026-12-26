@@ -22,6 +22,7 @@ scripted_map_modes = {
 		}
 		bottom = {
 			type = none
+			thickness = yes # expect CW263
 		}
 		far_text = county # expect CW240
 		update_daily = sometimes # expect CW240

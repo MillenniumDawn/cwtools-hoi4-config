@@ -182,7 +182,7 @@ alias[gui:dropDownBoxType] = {
         ## cardinality = 0..inf
         shortcut = scalar
         ## cardinality = 0..1
-        hint_tag = localization
+        hint_tag = localisation
         alias_name[gui_sound] = alias_match_left[gui_sound]
         ## cardinality = 0..1
         format = enum[guiTextFormats]
@@ -267,7 +267,7 @@ alias[gui:buttonType] = {
     ## cardinality = 0..1
     keybind = scalar
     ## cardinality = 0..1
-    hint_tag = localization
+    hint_tag = localisation
     alias_name[gui_sound] = alias_match_left[gui_sound]
     ## cardinality = 0..1
     format = enum[guiTextFormats]
@@ -394,7 +394,6 @@ alias[gui:iconType] = {
     name = value_set[iconType_name]
     name = value_set[gui_element_name]
     ##cardinality = ~1..1
-    alias_name[any_image_type] = alias_match_left[any_image_type]
     alias_name[gui_image] = alias_match_left[gui_image]
     alias_name[gui_standard] = alias_match_left[gui_standard]
     alias_name[gui_localization] = alias_match_left[gui_localization]
@@ -412,7 +411,6 @@ alias[gui:browserType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     ##cardinality = ~1..1
-    alias_name[any_image_type] = alias_match_left[any_image_type]
     alias_name[gui_image] = alias_match_left[gui_image]
     alias_name[gui_standard] = alias_match_left[gui_standard]
     alias_name[gui_localization] = alias_match_left[gui_localization]
@@ -754,11 +752,6 @@ alias[gui_image:spriteType] = "GFX_power_balance_right"
 alias[gui_image:quadTextureSprite] = <spriteType>
 # Bugged vanilla gfx definition, do not remove
 alias[gui_image:quadTextureSprite] = "GFX_bop_glow_effect"
-### Image Sprite
-single_alias[gui_image:any_image_type] = {
-    alias_name[gui_image:spriteType] = alias_match_left[gui_image:spriteType]
-    alias_name[gui_image:quadTextureSprite] = alias_match_left[gui_image:quadTextureSprite]
-}
 ### Allows clickthrough
 alias[gui_image:alwaystransparent] = bool
 ### Frame of image

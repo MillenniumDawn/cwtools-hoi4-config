@@ -1,0 +1,13 @@
+equipments = {
+	sample_rifle = {
+		is_archetype = yes
+		type = infantry
+		picture = sample_rifle
+	}
+
+	sample_rifle_mistakes = {
+		is_archetype = yes
+		type = infantry
+		picture = sample_rifle_medium # expect CW500
+	}
+}

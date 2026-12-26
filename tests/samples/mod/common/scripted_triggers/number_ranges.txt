@@ -1,0 +1,39 @@
+# Numbers outside the range the game documents: a comparison with them never changes.
+
+sample_ranges_of_a_country = {
+	democratic > 0.5
+	democratic > party_popularity@democratic
+	democratic > 50 # expect CW240
+	has_stability < 0.6
+	has_stability < 60 # expect CW240
+	has_war_support > 60 # expect CW240
+	has_casualties_war_support > 10 # expect CW240
+	has_convoys_war_support > 10 # expect CW240
+	has_bombing_war_support > 10 # expect CW240
+	surrender_progress > 0.2
+	surrender_progress > 20 # expect CW240
+	fuel_ratio > 0.5
+	fuel_ratio > 50 # expect CW240
+	compare_autonomy_progress_ratio > 50 # expect CW240
+	has_legitimacy < 60
+	has_legitimacy < 101 # expect CW240
+	network_strength = { target = AAA value > 50 }
+	network_strength = { target = AAA value > 101 } # expect CW240
+	decryption_progress = { target = AAA value > 50 } # expect CW240
+	has_collaboration = { target = AAA value > 50 } # expect CW240
+	intel_level_over = { target = AAA army_intel > 0.5 airforce_intel > 0.5 }
+	intel_level_over = { target = AAA army_intel > 50 } # expect CW240
+}
+
+sample_ranges_of_a_state = {
+	resistance > 50
+	resistance > 101 # expect CW240
+	resistance_target > 101 # expect CW240
+	compliance > 101 # expect CW240
+}
+
+sample_ranges_of_a_combat = {
+	has_cavalry_ratio > 0.5
+	has_cavalry_ratio > 50 # expect CW240
+	has_artillery_ratio > 10 # expect CW240
+}

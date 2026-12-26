@@ -1,8 +1,26 @@
 values = {
 	value[array] = {
 		# Global arrays
+		### Array of all countries (including non existing)
+		countries
+
+		### Array of objects in ideology_groups database.
+		ideology_groups
+
 		### Array of major powers.
 		majors
+
+		### Array of objects in operations database.
+		operations
+
+		### Array of all province controllers. The controller of province 1234 is province_controllers^1234.
+		province_controllers
+
+		### Array of all states.
+		states
+
+		### Array of objects in technology database.
+		technology
 
 		### Array of players.
 		players
@@ -17,6 +35,9 @@ values = {
 		### Array of allies (faction members).
 		allies
 
+		### Array of all army leaders of a country.
+		army_leaders
+
 		### Array of controlled states.
 		controlled_states
 
@@ -26,14 +47,38 @@ values = {
 		### Array of enemies at war with.
 		enemies
 
+		### Array of enemies of allies.
+		enemies_of_allies
+
 		### Array of governments in exile this country hosts.
 		exiles
 
 		### Array of faction members.
 		faction_members
 
+		### Array of all navy leaders of a country.
+		navy_leaders
+
 		### Array of country's neighbors.
 		neighbors
+
+		### Array of country's neighbors to owned states.
+		neighbors_owned
+
+		### Array of occupied countries.
+		occupied_countries
+
+		### Array of all operatives of a country.
+		operatives
+
+		### Array of owned and core states.
+		owned_controlled_states
+
+		### Array of potential and actual enemies.
+		potential_and_current_enemies
+
+		### Array of researched techs.
+		researched_techs
 
 		### Array of subjects.
 		subjects
@@ -51,6 +96,10 @@ values = {
 
 		country_and_all_subjects
 		owned_states
+
+		# State dynamic variables
+		### Array of countries with cores on the scope state.
+		core_countries
 	}
 	value[arrays_compatible_with_operators] = {
 		faction_members
@@ -61,4 +110,3 @@ values = {
 }
 
 single_alias[array] = value[array]
-single_alias[array] = scope[country].value[array]

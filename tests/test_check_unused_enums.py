@@ -4,10 +4,14 @@ from collections import Counter
 
 path_to_config = "Config/"
 
+# cwtools looks these up by name, so no rule does.
+FALSE_POSITIVES = ["event_namespace"]
+
 
 def check_unused_enums():
     '''
     Find all enums that are not used
+    Enums can be added to ignore by including them into FALSE_POSITIVES list
     '''
     counter = Counter()
     effect_pattern = r'enum\[(.*?)\]'
@@ -24,7 +28,7 @@ def check_unused_enums():
     raise_error = False
     for i in counter:
         value = counter[i]
-        if value == 1:
+        if value == 1 and i not in FALSE_POSITIVES:
             print(f'- [] - {i}')
             raise_error = True
 

@@ -29,6 +29,9 @@ modifier_categories = {
 	defensive = {
 		supported_scopes = { defensive unit_leader country }
 	}
+	faction = {
+		supported_scopes = { faction country }
+	}
 	government_in_exile = {
 		supported_scopes = { government_in_exile unit_leader country }
 	}

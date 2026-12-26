@@ -1,4 +1,4 @@
-#### TODO - DOCUMENTATION! and validation of rules
+# TODO - DOCUMENTATION! and validation of rules
 
 types = {
 	type[faction_goal] = {
@@ -14,6 +14,9 @@ types = {
 	type[faction_member_upgrade] = {
 		path = "game/common/factions/member_upgrades"
 		path_strict = yes
+	}
+	type[faction_member_upgrade_group] = {
+		path = "game/common/factions/member_upgrades/member_groups"
 	}
 	type[faction_rule] = {
 		path = "game/common/factions/rules"
@@ -31,6 +34,12 @@ types = {
 	type[faction_upgrade] = {
 		path = "game/common/factions/upgrades"
 		path_strict = yes
+	}
+	type[faction_upgrade_group] = {
+		path = "game/common/factions/upgrades/groups"
+	}
+	type[faction_icon_pool] = {
+		path = "game/common/factions/icons"
 	}
 }
 
@@ -75,9 +84,9 @@ faction_goal = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}
 
-		### - SCOPE = faction leader: COUNTRY
-		### - NOTE if empty - the goal is never completed!
 		### Trigger - checks if goal completion condition is fulfilled
+		### - NOTE if empty - the goal is never completed!
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		completed = {
 			## cardinality = ~1..inf
@@ -109,16 +118,16 @@ faction_goal = {
 			alias_name[modifier_rule] = alias_match_left[modifier_rule]
 		}
 
-		### - SCOPE = faction leader: COUNTRY
 		### Effect - runs once when the goal is completed
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		complete_effect = {
 			## cardinality = ~1..inf
 			alias_name[effect] = alias_match_left[effect]
 		}
 		
-		### - SCOPE = faction leader: COUNTRY
 		### Trigger - checks if goal should be removed from faction
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		## cardinality = 0..1
 		cancel = {
@@ -126,8 +135,8 @@ faction_goal = {
 			alias_name[trigger] = alias_match_left[trigger]
 		}
 
-		### - SCOPE = faction leader: COUNTRY
 		### Effect - runs once if the goal is canceled
+		### - SCOPE = faction leader: COUNTRY
 		## replace_scope = { ROOT = country }
 		## cardinality = 0..1
 		cancel_effect = {
@@ -330,7 +339,8 @@ faction_member_upgrade = {
 
 	### The icon that will be displayed while active. will override the group's icon
 	## cardinality = 0..1
-	icon = scalar
+	## severity = warning
+	icon = <spriteType>
 
 	### the amount of faction initiative that it cost to replace this upgrade with another
 	## cardinality = 0..1
@@ -338,6 +348,34 @@ faction_member_upgrade = {
 
 	### A numerical value to dictate the boost the country gets based on the type of upgrade
 	bonus = float
+}
+
+faction_member_upgrade_group = {
+	### The name that is shown. An active upgrade with a name of its own replaces it.
+	## cardinality = 0..1
+	name = localisation
+
+	### The description that is shown. An active upgrade with a description of its own replaces it.
+	## cardinality = 0..1
+	desc = localisation
+
+	### The icon that is shown. An active upgrade with an icon of its own replaces it.
+	## cardinality = 0..1
+	## severity = warning
+	icon = <spriteType>
+
+	### The upgrade that is active from the start.
+	## cardinality = 0..1
+	default_upgrade = <faction_member_upgrade>
+
+	### What the upgrades change.
+	upgrade_type = faction_member_upgrade_manpower
+
+	### The upgrades of this group. The game sorts them by their bonus.
+	upgrades = {
+		## cardinality = 1..inf
+		<faction_member_upgrade>
+	}
 }
 
 faction_rule = {
@@ -480,7 +518,8 @@ faction_template = {
 	name = localisation # Faction name
 
 	## cardinality = 0..1
-	icon = scalar
+	## severity = warning
+	icon = <spriteType>
 
 	## cardinality = 0..1
 	color = {
@@ -548,7 +587,8 @@ faction_upgrade = {
 
 	### The icon that will be displayed while active. will override the group's icon
 	## cardinality = 0..1
-	icon = scalar
+	## severity = warning
+	icon = <spriteType>
 
 	### the amount of faction initiative that it cost to replace this upgrade with another
 	## cardinality = 0..1
@@ -566,6 +606,47 @@ faction_upgrade = {
 	}
 }
 
+faction_upgrade_group = {
+	### The name that is shown. An active upgrade with a name of its own replaces it.
+	## cardinality = 0..1
+	name = localisation
+
+	### The description that is shown. An active upgrade with a description of its own replaces it.
+	## cardinality = 0..1
+	desc = localisation
+
+	### The icon that is shown. An active upgrade with an icon of its own replaces it.
+	## cardinality = 0..1
+	## severity = warning
+	icon = <spriteType>
+
+	### The upgrade that is active from the start.
+	## cardinality = 0..1
+	default_upgrade = <faction_upgrade>
+
+	### What the upgrades change.
+	upgrade_type = enum[faction_upgrade_types]
+
+	### Show the bonus as a percentage. The default is yes.
+	## cardinality = 0..1
+	display_as_percentage = bool
+
+	### The upgrades of this group. The game sorts them by their bonus.
+	upgrades = {
+		## cardinality = 1..inf
+		<faction_upgrade>
+	}
+}
+
+### The icons a player can choose from for a faction.
+faction_icon_pool = {
+	icons = {
+		## cardinality = 1..inf
+		## severity = warning
+		<spriteType>
+	}
+}
+
 faction_rule_group = {
 	## cardinality = 0..1
 	default_rule = <faction_rule>
@@ -576,6 +657,12 @@ faction_rule_group = {
 }
 
 enums = {
+	### The upgrades the game has code for.
+	enum[faction_upgrade_types] = {
+		upgrade_research
+		upgrade_intelligence
+		upgrade_doctrine
+	}
 	enum[faction_goal_category] = {
 		short_term
 		medium_term

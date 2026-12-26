@@ -73,6 +73,7 @@ alias[trigger:has_country_flag] = {
 }
 
 ### Check amount of reserves.
+## scope = combat
 alias[trigger:reserves] = int
 
 ### Country tag trigger.
@@ -91,10 +92,14 @@ alias[trigger:any_country] = single_alias_right[any_all_trigger_clause]
 ### Compares a variable to a number or variable.
 ## scope = any
 alias[trigger:check_variable] = {
-	## cardinality = 1..4
-	scalar = scalar
-	### Defaults to greater_than_or_equals.
+	var = value[variable]
+	#### Without this line, 4.2.2 and older report a scoped built-in such as `global.num_days`
+	var = scalar
+	value = variable_field
+	#### This exists to cull unsupported values. Values above provide some autofill
+	value = scalar
 	## cardinality = 0..1
+	### Defaults to greater_than_or_equals.
 	compare = enum[var_compares]
 	## cardinality = 0..1
 	tooltip = localisation
@@ -103,12 +108,13 @@ alias[trigger:check_variable] = {
 ### Compares a variable to a number or variable.
 ## scope = any
 alias[trigger:check_variable] = {
-	var = scalar
-	## error_if_only_match = You can compare variables directly, without "var" and "value"
-	## severity = info
-	value = scalar
-	## cardinality = 0..1
+	## cardinality = 1..4
+	value[variable] = variable_field
+	#### This exists to cull unsupported values. Values above provide some autofill
+	## cardinality = 1..4
+	value[variable] = scalar
 	### Defaults to greater_than_or_equals.
+	## cardinality = 0..1
 	compare = enum[var_compares]
 	## cardinality = 0..1
 	tooltip = localisation
@@ -263,7 +269,7 @@ alias[trigger:is_owned_by] = scope[country]
 ## scope = state
 alias[trigger:is_owned_by] = enum[country_tags]
 
-### Compare leader skill levels.
+### Compare leader skill level with the enemy leader's, e.g. skill_advantage > 1.
 ## scope = { unit_leader combat }
 alias[trigger:skill_advantage] = int
 
@@ -295,11 +301,11 @@ alias[trigger:has_government] = enum[sub_ideology]
 ## scope = country
 alias[trigger:has_government] = value[variable]
 
-### Does country government (ruling party) belong to ideology group.
+### Checks the ideology of the active country leader.
 ## scope = country
 alias[trigger:has_country_leader_ideology] = <ideology>
 
-### Does country government (ruling party) belong to ideology group.
+### Checks the ideology of the active country leader.
 ## scope = country
 alias[trigger:has_country_leader_ideology] = enum[sub_ideology]
 
@@ -541,7 +547,7 @@ alias[trigger:all_allied_country] = single_alias_right[any_all_trigger_clause]
 
 ### Check if a country is close to surrendering.
 ## scope = country
-alias[trigger:surrender_progress] = variable_field
+alias[trigger:surrender_progress] = variable_field[0..1]
 
 ### Checks if daily political power increase is more or less that specified value. Example: political_power_daily > 1.5.
 ## scope = country
@@ -586,7 +592,7 @@ alias[trigger:is_defender] = bool
 ## scope = combat
 alias[trigger:has_combat_modifier] = enum[combat_modifiers]
 
-### Check if defender side in combat.
+### Check if side is winning the combat.
 ## scope = combat
 alias[trigger:is_winning] = bool
 
@@ -635,6 +641,9 @@ alias[trigger:has_available_idea_with_traits] = {
 		<country_leader_trait>
 	}
 	limit = int
+	### Whether to count characters only.
+	## cardinality = 0..1
+	characters = bool
 	## cardinality = 0..1
 	### # if specified, these ideas will be ignored.
 	ignore = {
@@ -839,7 +848,7 @@ alias[trigger:is_major] = bool
 ## scope = state
 alias[trigger:is_on_continent] = enum[continents]
 
-### Is state located on same continent and the capital of right hand side.
+### Is state located on the same continent as the capital of the country.
 ## scope = state
 alias[trigger:is_on_continent] = scope[country]
 
@@ -984,11 +993,11 @@ alias[trigger:has_army_manpower] = {
 	size = int_variable_field
 }
 
-### Check if state is owned by.
+### Check if state is owned and controlled by the country.
 ## scope = state
 alias[trigger:is_owned_and_controlled_by] = scope[country]
 
-### Check if state is owned by.
+### Check if state is owned and controlled by the country.
 ## scope = state
 alias[trigger:is_owned_and_controlled_by] = enum[country_tags]
 
@@ -1065,7 +1074,7 @@ alias[trigger:num_claimed_peace_conference_neighbour_states] = {
 	count = int
 }
 
-### Always returns specified value.
+### Checks if the state is made up of one-province islands only: none of its provinces has a land neighbor, unless they are connected by a strait.
 ## scope = state
 alias[trigger:is_island_state] = bool
 
@@ -1104,7 +1113,7 @@ alias[trigger:any_home_area_neighbor_country] = single_alias_right[any_all_trigg
 alias[trigger:any_other_country] = single_alias_right[any_all_trigger_clause]
 
 ### Check if all other countries meets the trigger. Excludes current country.
-## scope = country
+## scope = any
 ## push_scope = country
 alias[trigger:all_other_country] = single_alias_right[any_all_trigger_clause]
 
@@ -1150,7 +1159,7 @@ alias[trigger:has_autonomy_state] = <autonomy>
 
 ### Check if autonomy progress ratio is higher than value, example.
 ## scope = country
-alias[trigger:compare_autonomy_progress_ratio] = float
+alias[trigger:compare_autonomy_progress_ratio] = float[0..1]
 
 ### Check if autonomy state is higher than other one, example.
 ## scope = country
@@ -1178,7 +1187,7 @@ alias[trigger:has_state_category] = <state_category>
 
 ### Check that ratio of cavalry brigades in the composition of a side of combating troops are over a certain level.
 ## scope = combat
-alias[trigger:has_cavalry_ratio] = float
+alias[trigger:has_cavalry_ratio] = float[0..1]
 
 ### Check the number of states occupied by nation.
 ## scope = country
@@ -1224,7 +1233,7 @@ alias[trigger:has_tech_bonus] = {
 ## scope = country
 alias[trigger:has_template_majority_unit] = <unit>
 
-### Check if side has maximal planning bonus.
+### Check if side has at least this planning bonus.
 ## scope = combat
 alias[trigger:min_planning] = float
 
@@ -1270,11 +1279,11 @@ alias[trigger:has_air_experience] = variable_field
 ## scope = country
 alias[trigger:has_navy_experience] = variable_field
 
-### Check controller for state(s).
+### Check if country has full control of the state, not only of some of its provinces.
 ## scope = country
 alias[trigger:has_full_control_of_state] = scope[state]
 
-### Check controller for state(s).
+### Check if country has full control of the state, not only of some of its provinces.
 ## scope = country
 alias[trigger:has_full_control_of_state] = <state>
 
@@ -1312,7 +1321,9 @@ alias[trigger:has_any_license] = bool
 ### Country has specific active license.
 ## scope = country
 alias[trigger:has_license] = {
+	## cardinality = 0..1
 	from = scope[country]
+	## cardinality = 0..1
 	from = enum[country_tags]
 	archetype = <equipment.archetype_equip>
 	archetype = <duplicate_archetypes>
@@ -1321,10 +1332,14 @@ alias[trigger:has_license] = {
 ### Country has specific active license.
 ## scope = country
 alias[trigger:has_license] = {
+	## cardinality = 0..1
 	from = scope[country]
+	## cardinality = 0..1
 	from = enum[country_tags]
 	equipment = {
 		type = <equipment.regular_equip>
+		### Any version by default.
+		## cardinality = 0..1
 		version = int
 	}
 }
@@ -1345,6 +1360,8 @@ alias[trigger:is_licensing_to]  = {
 	target = enum[country_tags]
 	equipment = {
 		type = <equipment.regular_equip>
+		### Any version by default.
+		## cardinality = 0..1
 		version = int
 	}
 }
@@ -1441,6 +1458,11 @@ alias[trigger:manpower_per_military_factory] = float
 alias[trigger:amount_taken_ideas] = {
 	amount = int
 	## cardinality = 0..1
+	categories = {
+		## cardinality = 0..inf
+		<idea_category>
+	}
+	## cardinality = 0..1
 	slots = {
 		## cardinality = 0..inf
 		value[idea_slot]
@@ -1471,11 +1493,11 @@ alias[trigger:alliance_naval_strength_ratio] = float
 
 ### Check value of stability 0-1. Example has_stability < 0.6.
 ## scope = country
-alias[trigger:has_stability] = variable_field_32
+alias[trigger:has_stability] = variable_field_32[0..1]
 
 ### Check value of war_support 0-1. Example has_war_support < 0.6.
 ## scope = country
-alias[trigger:has_war_support] = variable_field_32
+alias[trigger:has_war_support] = variable_field_32[0..1]
 
 ### Check if all unit leaders meets the trigger.
 ## scope = country
@@ -1487,32 +1509,32 @@ alias[trigger:all_unit_leader] = single_alias_right[any_all_trigger_clause]
 ## push_scope = { unit_leader character }
 alias[trigger:any_unit_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if all unit leaders meets the trigger.
+### Check if all army leaders meet the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:all_army_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if any unit leader meets the trigger.
+### Check if any army leader meets the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:any_army_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if all unit leaders meets the trigger.
+### Check if all navy leaders meet the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:all_navy_leader] = single_alias_right[any_all_trigger_clause]
 
-### Check if any unit leader meets the trigger.
+### Check if any navy leader meets the trigger.
 ## scope = country
 ## push_scope = any
 alias[trigger:any_navy_leader] = single_alias_right[any_all_trigger_clause]
 
 ### Is_assigned = yes/no - Checks if the current unit leader is assigned to command an army/navy.
-## scope = { unit_leader combat }
+## scope = { character combat unit_leader }
 alias[trigger:is_assigned] = bool
 
 ### Check number of units commanded by the unit leader.
-## scope = { unit_leader combat }
+## scope = { character combat unit_leader }
 alias[trigger:num_units] = int
 
 ### Is_field_marshal = yes/no - Checks if the current unit leader is a field marshall.
@@ -1556,7 +1578,7 @@ alias[trigger:is_fully_controlled_by] = scope[country]
 alias[trigger:is_fully_controlled_by] = enum[country_tags]
 
 ### Does unit leader have the abilityCheck if a unit leader has the ability.
-## scope = { unit_leader combat }
+## scope = { character combat unit_leader }
 alias[trigger:has_ability] = <ability>
 
 ### Checks if a variable exists in a scope.
@@ -1568,11 +1590,11 @@ alias[trigger:has_variable] = value[variable]
 alias[trigger:has_variable] = variable_field
 
 ### Check unit leader has specified ID. Don't localize this. Tooltip only for debug.
-## scope = { unit_leader combat }
+## scope = { character combat unit_leader }
 alias[trigger:has_id] = int
 
 ### Check if leader can select a trait.
-## scope = { unit_leader combat }
+## scope = { character combat unit_leader }
 alias[trigger:can_select_trait] = <unit_leader_trait>
 
 ### Check amount of civilian factories available for a new project to use.
@@ -1600,7 +1622,7 @@ alias[trigger:has_border_war] = bool
 alias[trigger:is_border_war] = bool
 
 ### Checks if a there is a border war between two states.
-## scope = { state country }
+## scope = any
 alias[trigger:has_border_war_between] = {
 	attacker = scope[state]
 	attacker = <state>
@@ -1692,6 +1714,7 @@ alias[trigger:army_manpower_in_state] = {
 }
 
 ### Checks if scope leader is from an exiled government. is_exiled_leader = yes.
+## scope = { character unit_leader }
 alias[trigger:is_exiled_leader] = yes
 
 ### Checks if scope country is a government in exile in target tag. is_exiled_in = ENG.
@@ -1711,9 +1734,11 @@ alias[trigger:is_hosting_exile] = scope[country]
 alias[trigger:is_hosting_exile] = enum[country_tags]
 
 ### Checks if scope leader is from specified exiled government. is_exiled_leader_from = FRA.
+## scope = { character unit_leader }
 alias[trigger:is_exiled_leader_from] = scope[country]
 
 ### Checks if scope leader is from specified exiled government. is_exiled_leader_from = FRA.
+## scope = { character unit_leader }
 alias[trigger:is_exiled_leader_from] = enum[country_tags]
 
 ### Checks if scope country is hosting an exile.
@@ -1724,7 +1749,7 @@ alias[trigger:is_exile_host] = bool
 ## scope = country
 alias[trigger:is_government_in_exile] = bool
 
-### Checks for amount of divisions in specified state owned by current country.
+### Checks for amount of divisions of the current country in state, along its border with border_state.
 ## scope = country
 alias[trigger:divisions_in_border_state] = {
 	## cardinality = 0..1
@@ -1748,7 +1773,7 @@ alias[trigger:stockpile_ratio] = {
 ## scope = state
 alias[trigger:state_strategic_value] = variable_field_32
 
-### Checks for state strategic value.
+### Checks for state strategic value, including terrain.
 ## scope = state
 alias[trigger:state_and_terrain_strategic_value] = variable_field_32
 
@@ -1784,12 +1809,6 @@ alias[trigger:is_in_array] = {
 	value[array] = scalar
 }
 
-### Checks if an element is in array.
-## scope = any
-alias[trigger:is_in_array] = {
-	variable_field_32 = scalar
-}
-
 ### Adds an element to a temporary array.
 ## scope = any
 alias[trigger:add_to_temp_array] = {
@@ -1823,12 +1842,14 @@ alias[trigger:add_to_temp_array] = {
 ### Removes an element from a temporary array using value or index.
 ## scope = any
 alias[trigger:remove_from_temp_array] = {
-	array = value_set[array]
-	array = value_set[variable]
+	array = value[array]
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = variable_field_32
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = scope_field
+	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = enum[country_tags]
 }
@@ -1836,8 +1857,7 @@ alias[trigger:remove_from_temp_array] = {
 ### Removes an element from a temporary array using value or index.
 ## scope = any
 alias[trigger:remove_from_temp_array] = {
-	array = value_set[array]
-	array = value_set[variable]
+	array = value[array]
 	### Optional, use value or this. If neither it removes last element.
     index = int_variable_field_32
 }
@@ -1845,20 +1865,14 @@ alias[trigger:remove_from_temp_array] = {
 ### Removes an element from a temporary array using value or index.
 ## scope = any
 alias[trigger:remove_from_temp_array] = {
-	value_set[array] = variable_field_32
-	value_set[variable] = variable_field_32
-	value_set[array] = scope_field
-	value_set[variable] = scope_field
-	value_set[array] = enum[country_tags]
-	value_set[variable] = enum[country_tags]
+	value[array] = variable_field_32
+	value[array] = scope_field
+	value[array] = enum[country_tags]
 }
 
 ### Clears the contents of a temporary array.
 ## scope = any
 alias[trigger:clear_temp_array] = single_alias_right[array]
-### Clears the contents of a temporary array.
-## scope = any
-alias[trigger:clear_temp_array] = variable_field_32
 
 ### Resizes a temp array.
 ## scope = any
@@ -1942,7 +1956,7 @@ alias[trigger:has_country_leader_with_trait] = <country_leader_trait>
 
 ### Check scope country legitimacy 0-100. Example: has_legitimacy < 60.
 ## scope = country
-alias[trigger:has_legitimacy] = int
+alias[trigger:has_legitimacy] = int[0..100]
 
 ### Checks if a rule set for a country. Example: has_rule = can_puppet.
 ## scope = country
@@ -2061,7 +2075,7 @@ alias[trigger:naval_strength_comparison] = {
 
 ### Compares the fuel ratio to a variable.
 ## scope = country
-alias[trigger:fuel_ratio] = float
+alias[trigger:fuel_ratio] = variable_field[0..1]
 
 ### Checks the days since last strategic bombing.
 ## scope = { state }
@@ -2109,7 +2123,7 @@ alias[trigger:<building>] = int_variable_field
 
 ### Checks ideology popularity.
 ## scope = country
-alias[trigger:<ideology>] = variable_field
+alias[trigger:<ideology>] = variable_field[0..1]
 
 ### Checks ideology popularity.
 ## scope = country
@@ -2151,27 +2165,27 @@ alias[trigger:impassable] = bool
 
 ### Check value of casualties_war_support. This becomes more negative as the malus grows (it won't be positive). Example casualties_war_support < 0.
 ## scope = country
-alias[trigger:has_casualties_war_support] = float
+alias[trigger:has_casualties_war_support] = float[0..1]
 
 ### Check value of casualties_war_support. This becomes more negative as the malus grows (it won't be positive). Example casualties_war_support < 0.
 ## scope = country
-alias[trigger:has_casualties_war_support] = variable_field_32
+alias[trigger:has_casualties_war_support] = variable_field_32[0..1]
 
 ### Check value of convoys_war_support. This becomes more negative as the malus grows (it won't be positive). Example convoys_war_support < 0.
 ## scope = country
-alias[trigger:has_convoys_war_support] = float
+alias[trigger:has_convoys_war_support] = float[0..1]
 
 ### Check value of convoys_war_support. This becomes more negative as the malus grows (it won't be positive). Example convoys_war_support < 0.
 ## scope = country
-alias[trigger:has_convoys_war_support] = variable_field_32
+alias[trigger:has_convoys_war_support] = variable_field_32[0..1]
 
 ### Check value of bombing_war_support. This becomes more negative as the malus grows (it won't be positive). Example bombing_war_support < 0.
 ## scope = country
-alias[trigger:has_bombing_war_support] = float
+alias[trigger:has_bombing_war_support] = float[0..1]
 
 ### Check value of bombing_war_support. This becomes more negative as the malus grows (it won't be positive). Example bombing_war_support < 0.
 ## scope = country
-alias[trigger:has_bombing_war_support] = variable_field_32
+alias[trigger:has_bombing_war_support] = variable_field_32[0..1]
 
 ### Checks for amount of resources in country
 ## scope = country

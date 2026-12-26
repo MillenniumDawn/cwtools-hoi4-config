@@ -1,0 +1,20 @@
+bookmarks = {
+	bookmark = {
+		name = sample_text
+		desc = sample_text
+		date = 2000.1.1.12
+		picture = GFX_sample
+		default_country = "AAA"
+		default = yes
+		effect = { randomize_weather = 2000 }
+	}
+
+	bookmark = {
+		name = sample_text
+		desc = sample_text
+		date = 2000.1.1.12
+		picture = GFX_sampel # expect CW500
+		default_country = "AAA"
+		effect = { randomize_weather = 2000 }
+	}
+}
