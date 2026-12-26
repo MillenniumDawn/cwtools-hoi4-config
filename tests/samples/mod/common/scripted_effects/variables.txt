@@ -28,6 +28,8 @@ sample_effect_variables = {
 			divide_temp_variable = { sample_temp_count = 2 }
 			# Only the game sets it, in a raid to free a captured leader
 			has_variable = target_leader
+			# And this one when the ruling party changes
+			has_variable = old_ideology_token
 		}
 		clear_variable = sample_count
 	}

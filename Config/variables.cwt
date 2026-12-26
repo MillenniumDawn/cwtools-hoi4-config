@@ -1145,8 +1145,11 @@ values = {
 		target_state
 		target_province
 		target_leader
-		
+
 		# end of wuw
+
+		### The ideology that ruled before, as a token. Only in `on_ruling_party_change` and `on_ruling_party_change_immediate`.
+		old_ideology_token
 
 		# NCNS Variables
 

@@ -29,6 +29,13 @@ sample_ranges_of_a_country = {
 	intel_level_over = { target = AAA army_intel > 50 } # expect CW240
 }
 
+# The base game compares what a war costs with negative numbers
+sample_ranges_below_zero = {
+	has_casualties_war_support < -0.2
+	has_convoys_war_support < -0.2
+	has_bombing_war_support < -0.2
+}
+
 sample_ranges_of_a_state = {
 	resistance > 50
 	resistance > 101 # expect CW240
