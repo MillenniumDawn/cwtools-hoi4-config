@@ -1,0 +1,5 @@
+sample_manifest = {
+	name = sample_text
+	description = sample_text
+	is_manifest = yes
+}

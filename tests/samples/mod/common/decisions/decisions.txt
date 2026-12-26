@@ -30,4 +30,17 @@ sample_category = {
 		complete_effect = { has_war = yes } # expect CW263
 		ai_will_do = { facter = 1 } # expect CW263
 	}
+
+	sample_decision_icons = {
+		name = sample_text
+		cost = 50
+		# `GFX_decision_` is optional
+		icon = sample_talks
+		icon = decision_sample_talks
+		icon = GFX_decision_sample_talks
+		icon = { key = sample_talks trigger = { has_war = no } }
+		icon = sample_talk # expect CW500
+		icon = GFX_decision_sample_talk # expect CW500
+		icon = { key = sample_talk trigger = { has_war = yes } } # expect CW500
+	}
 }

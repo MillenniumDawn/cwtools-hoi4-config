@@ -1,0 +1,10 @@
+sample_policy = {
+	icon = GFX_sample
+	cost = 50
+	allowed = { always = yes }
+}
+
+sample_policy_mistakes = {
+	icon = GFX_sampel # expect CW500
+	cost = 50
+}

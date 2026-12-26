@@ -1,0 +1,6 @@
+faction_icon_pool = {
+	icons = {
+		GFX_sample
+		GFX_sampel # expect CW500
+	}
+}
