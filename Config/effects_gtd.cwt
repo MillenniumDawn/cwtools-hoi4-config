@@ -360,8 +360,14 @@ single_alias[bindable_loc] = {
     alias_name[bindable_loc] = alias_match_left[bindable_loc]
 }
 
+### Replaces the parameter of this name, written `$NAME$`, in the text. A text without quotes is a localisation key.
+alias[bindable_loc:scalar] = localisation_inline
 ### Replaces the parameter of this name, written `$NAME$`, in the text.
-alias[bindable_loc:scalar] = scalar
+alias[bindable_loc:scalar] = <spriteType>
+### Replaces the parameter of this name, written `$NAME$`, in the text.
+alias[bindable_loc:scalar] = float
+### Replaces the parameter of this name, written `$NAME$`, in the text.
+alias[bindable_loc:scalar] = percentage_field
 
 ### Replaces the parameter of this name, written `$NAME$`, in the text with another text.
 alias[bindable_loc:scalar] = {

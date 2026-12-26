@@ -1,6 +1,8 @@
 air_wings = {
 	1 = {
 		small_plane_cas_airframe_1 = { owner = AAA amount = 10 }
+		small_plane_cas_airframe_1 = { owner = AAA amount = 10 version_name = "Sample" }
+		small_plane_cas_airframe_1 = { owner = AAA amount = 10 version_name = "New" create_if_missing = yes }
 		small_plane_cas_airfrmae_1 = { # expect CW262
 			owner = AAA
 			amount = 10

@@ -904,7 +904,7 @@ alias[effect:generate_character] = {
 		enum[character_portrait_types] = {
 			### Portrait(s), large (leader) and/or small (advisor)
 			## cardinality = ~1..2
-			enum[character_portrait_sizes] = scalar
+			alias_name[portraitset] = alias_match_left[portraitset]
 		}
 	}
 }
