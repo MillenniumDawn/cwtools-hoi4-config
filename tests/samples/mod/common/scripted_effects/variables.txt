@@ -21,7 +21,8 @@ sample_effect_variables = {
 	if = {
 		limit = {
 			check_variable = { sample_count > 5 }
-			check_variable = { ROOT.sample_count < sample_total sample_temp_count = 1 }
+			check_variable = { ROOT.sample_count < sample_total }
+			check_variable = { sample_temp_count = 1 }
 			check_variable = { var = sample_count value = 5 compare = greater_than }
 			check_variable = { global.num_days > 100 tooltip = sample_text }
 			divide_temp_variable = { sample_temp_count = 2 }
