@@ -42,9 +42,9 @@ unit = {
 	#enum[unit_sprites]
 	subtype[line_unit] = {
 		## cardinality = 0..1
-		group = scalar
+		group = value_set[battalion_group]
 		## cardinality = 0..1
-		group = { scalar }
+		group = { value_set[battalion_group] }
 
 		need = {
 			## cardinality = ~1..inf
@@ -92,7 +92,8 @@ unit = {
 		## cardinality = 0..1
 		allowed_battalion_groups = {
 			## cardinality = ~1..inf
-			scalar # uses `group =` of unit
+			### The `group` of a line unit
+			value[battalion_group]
 		}
 		need = {
 			## cardinality = ~1..inf

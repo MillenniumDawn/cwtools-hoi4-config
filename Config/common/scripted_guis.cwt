@@ -103,10 +103,10 @@ scripted_gui = {
 			change_scope = bool
 			### GUI container name of the entry.
 			## cardinality = 0..1
-			entry_container = scalar
+			entry_container = value[containerWindowTypeChild]
 			### GUI container name, but scoped to country, use one of entry_container or this one
 			## cardinality = 0..1
-			country_scope_entry_container = scalar
+			country_scope_entry_container = value[containerWindowTypeChild]
 			## cardinality = 0..1
 			### current index and value is also stored as temp variables and can be used in effects/triggers if wanted. You can rename them to another temp variables
 			index = value_set[variable]
