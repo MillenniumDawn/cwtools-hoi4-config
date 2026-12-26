@@ -20,7 +20,7 @@ alias[trigger:is_female] = bool
 
 ###Compares the current resistance level of a state to a value.
 ## scope = { STATE }
-alias[trigger:resistance] = variable_field
+alias[trigger:resistance] = variable_field[0..100]
 
 ###Checks if a country has a captured an operative (supports scoped variables).
 ## scope = { COUNTRY }
@@ -47,7 +47,7 @@ alias[trigger:days_since_capitulated] = variable_field
 
 ###Compares the current compliance level of a state to a value.
 ## scope = { STATE }
-alias[trigger:compliance] = variable_field
+alias[trigger:compliance] = variable_field[0..100]
 
 ###Compares the current compliance speed of a state to a value.
 ## scope = { STATE }
@@ -67,7 +67,7 @@ alias[trigger:occupied_country_tag] = scope[country]
 
 ###Compares the target resistance level of a state to a value.
 ## scope = { STATE }
-alias[trigger:resistance_target] = variable_field
+alias[trigger:resistance_target] = variable_field[0..100]
 
 ###Returns true if state has a resistance.
 ## scope = { STATE }
@@ -110,7 +110,7 @@ alias[trigger:network_strength] = {
 	state = <state>
 	## cardinality = 0..1
 	state = scope[state]
-	value = variable_field
+	value = variable_field[0..100]
 }
 
 ###Checks network strength you have in a country.
@@ -118,7 +118,7 @@ alias[trigger:network_strength] = {
 alias[trigger:network_strength] = {
 	state = <state>
 	state = scope[state]
-	value = variable_field
+	value = variable_field[0..100]
 }
 
 ###Checks if a country has a specific token against another country.
@@ -164,7 +164,7 @@ alias[trigger:get_sorted_scored_countries_temp] = {
 alias[trigger:decryption_progress] = {
 	target = enum[country_tags]
 	target = scope[country]
-	value = variable_field
+	value = variable_field[0..1]
 }
 
 ###Check if any any occupied meets the trigger. tooltip=key can be defined to override title.
@@ -259,11 +259,13 @@ alias[trigger:intel_level_over] = {
 	target = enum[country_tags]
 	target = scope[country]
 	## cardinality = 0..1
-	civilian_intel = variable_field
+	civilian_intel = variable_field[0..1]
 	## cardinality = 0..1
-	army_intel = variable_field
+	army_intel = variable_field[0..1]
 	## cardinality = 0..1
-    navy_intel = variable_field
+    navy_intel = variable_field[0..1]
+	## cardinality = 0..1
+	airforce_intel = variable_field[0..1]
 }
 
 ###Check if any of the states controlled by the scope country meets the trigger. tooltip=key can be defined to override title.
@@ -345,7 +347,7 @@ alias[trigger:num_finished_operations] = {
 alias[trigger:has_collaboration] = {
 	target = scope[country]
 	target = enum[country_tags]
-	value = variable_field
+	value = variable_field[0..1]
 }
 
 ###Checks if running a specific operation. Operation can be omitted to check for any operation.

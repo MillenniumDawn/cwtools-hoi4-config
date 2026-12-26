@@ -144,7 +144,7 @@ alias[effect:every_operative] = single_alias_right[every_effect_clause]
 alias[effect:send_equipment_fraction] = {
 	target = enum[country_tags]
 	target = scope[country]
-	value = variable_field
+	value = variable_field[0..1]
 }
 
 ###Transfer units (air, army, navy) to another country. Also transfer the stockpiled equipment (you can set it to zero if it is undesired) as well as unit leaders.
@@ -202,11 +202,11 @@ alias[effect:add_days_mission_timeout] = {
 
 ###Add resistance to a state.
 ## scope = { STATE }
-alias[effect:add_resistance] = variable_field
+alias[effect:add_resistance] = variable_field[-100..100]
 
 ###Add compliance to a state.
 ## scope = { STATE }
-alias[effect:add_compliance] = variable_field
+alias[effect:add_compliance] = variable_field[-100..100]
 
 ###Starts resistance activity for a core country. Use along with force_enable_resistance if you are enabling resistance in a state that is not possible (ie core).
 ## scope = { STATE }
@@ -226,11 +226,11 @@ alias[effect:cancel_resistance] = bool
 
 ###Set resistance of a state.
 ## scope = { STATE }
-alias[effect:set_resistance] = variable_field
+alias[effect:set_resistance] = variable_field[0..100]
 
 ###Set compliance of a state.
 ## scope = { STATE }
-alias[effect:set_compliance] = variable_field
+alias[effect:set_compliance] = variable_field[0..100]
 
 ###Adds a specific token against against another country.
 ## scope = { COUNTRY }
@@ -832,7 +832,7 @@ alias[effect:add_civil_war_target] = enum[country_tags]
 alias[effect:add_collaboration] = {
 	target = scope[country]
 	target = enum[country_tags]
-	value = variable_field
+	value = variable_field[-1..1]
 }
 
 ###Sets the collaboration in a target country with our currently scoped country.
@@ -840,7 +840,7 @@ alias[effect:add_collaboration] = {
 alias[effect:set_collaboration] = {
 	target = scope[country]
 	target = enum[country_tags]
-	value = variable_field
+	value = variable_field[0..1]
 }
 
 ###Special effect for executing the Coordinated Strike Operation. Amount determines how often the simulation is run.
@@ -980,7 +980,7 @@ alias[effect:remove_wargoal] = {
 alias[effect:start_peace_conference] = {
 	tag = scope[country]
 	tag = enum[country_tags]
-	score_factor = variable_field
+	score_factor = variable_field[0..1]
 	## cardinality = 0..1
 	message = localisation
 	### default is LIMITED_FACTION

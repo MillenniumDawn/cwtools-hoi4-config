@@ -127,7 +127,7 @@ alias[effect:change_division_template] = {
 
 ### Set unit org to a specific value
 ## scope = unit
-alias[effect:set_unit_organization] = float
+alias[effect:set_unit_organization] = float[0..1]
 
 ## scope = country
 alias[effect:remove_civil_war_target] = scope[country]
