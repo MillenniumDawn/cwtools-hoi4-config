@@ -28,6 +28,9 @@ sample_effect_arrays = {
 		limit = {
 			is_in_array = { global.sample_array = THIS }
 			is_in_array = { array = ROOT.sample_array value = THIS }
+			is_in_array = { sample_array = AAA }
+			is_in_array = { sample_array = sample_counted_element }
+			is_in_array = { array = sample_array value = 3 }
 			any_of_scopes = { array = sample_array has_war = yes }
 		}
 		add_political_power = 1
