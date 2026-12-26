@@ -902,14 +902,10 @@ alias[effect:generate_character] = {
 		### Portrait(s), army and/or civilian
 		## cardinality = ~1..3
 		enum[character_portrait_types] = {
-			# No `<spriteType>`: the game adds the graphical culture of the country to the name.
-			# `GFX_idea_generic_army_art` can stand for `GFX_idea_generic_army_art_asian_2d`.
-			### Portrait of a leader
-			## cardinality = 0..1
-			large = scalar
-			### Portrait of an advisor
-			## cardinality = 0..1
-			small = scalar
+			### Portrait(s), large (leader) and/or small (advisor)
+			## cardinality = ~1..2
+			# Any name: the game adds the culture of the country, as in GFX_idea_x_western_european_2d
+			enum[character_portrait_sizes] = scalar
 		}
 	}
 }

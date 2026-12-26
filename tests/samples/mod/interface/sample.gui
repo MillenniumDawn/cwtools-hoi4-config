@@ -38,9 +38,9 @@ guiTypes = {
 		}
 
 		iconType = {
-			name = "sample_icon_next_to_fonts"
+			name = "sample_circle"
 			position = { x = 0 y = 0 }
-			spriteType = "GFX_sample_next_to_fonts"
+			spriteType = "GFX_sample_circle"
 		}
 
 		iconType = {
