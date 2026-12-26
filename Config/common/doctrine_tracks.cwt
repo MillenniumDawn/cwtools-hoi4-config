@@ -7,7 +7,7 @@ types = {
 }
 
 
-### Doctrine tracks are made available to the player after they have selected a **Grand Doctrine**. 
+### Doctrine tracks are made available to the player after they have selected a **Grand Doctrine**.
 ###
 ### Each track represents the player with further customization of their doctrines, in the form of:
 ### - A **Subdoctrine** at the root

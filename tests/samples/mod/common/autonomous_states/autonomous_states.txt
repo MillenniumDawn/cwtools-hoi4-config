@@ -1,0 +1,15 @@
+autonomy_state = {
+	id = sample_text
+	is_puppet = yes
+	min_freedom_level = 0.3
+	manpower_influence = high # expect CW240
+	rule = { can_not_declare_war = yes }
+	modifier = { stability_factor = 0.05 }
+	ai_subject_wants_higher = { factor = 1.0 }
+	ai_overlord_wants_lower = { factor = 1.0 }
+}
+
+# The game does not read a block with another name
+autonomy = {
+	id = sample_autonomy_in_unknown_block
+}

@@ -32,6 +32,22 @@ types = {
 		name_field = "name"
 		name_prefix = GFX_idea_
 	}
+	## The sprites a decision's icon names: `icon = x` is `GFX_decision_x`.
+	type[decision_icon] = {
+		path = "game/interface"
+		skip_root_key = spriteTypes
+		path_extension = .gfx
+		name_field = "name"
+		name_prefix = GFX_decision_
+	}
+	## The sprites a decision category's icon names: `icon = x` is `GFX_decision_category_x`.
+	type[decision_category_icon] = {
+		path = "game/interface"
+		skip_root_key = spriteTypes
+		path_extension = .gfx
+		name_field = "name"
+		name_prefix = GFX_decision_category_
+	}
 	type[bitmapfonts] = {
 		path = "game/interface"
 		skip_root_key = bitmapfonts

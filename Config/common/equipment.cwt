@@ -107,6 +107,10 @@ types = {
 	type[module] = {
 		skip_root_key = equipment_modules
 		path = "game/common/units/equipment/modules"
+		### The designer draws the module with either of these two icons.
+		## severity = warning
+		## required_any_instance = { spriteType = GFX_EMI_$ spriteType = GFX_SMI_$ }
+		subtype[module_icon] = { }
 	}
 	type[critical_part] = {
 		skip_root_key = critical_parts
@@ -192,8 +196,10 @@ equipment = {
 		type = scalar
 	}
 
-	### GFX reference used to define equipment picture in land-lease.
+	### GFX reference used to define equipment picture in land-lease. `x` is the sprite `GFX_x_medium`.
 	## cardinality = 0..1
+	## severity = warning
+	## required_instances = { spriteType = GFX_$_medium }
 	picture = scalar
 	## cardinality = 0..1
 	carrier_capable = yes

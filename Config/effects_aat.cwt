@@ -103,11 +103,11 @@ alias[effect:show_mio_tooltip] = <military_industrial_organization>
 alias[effect:show_mio_tooltip] = value[variable]
 
 ### Display a tooltip saying the MIO policy is made available (aka unlocked)
-## scope = country
+## scope = any
 alias[effect:unlock_mio_policy_tooltip] = <mio_policy>
 
 ### Display a tooltip saying the MIO policy is made available (aka unlocked)
-## scope = country
+## scope = any
 alias[effect:unlock_mio_policy_tooltip] = {
     policy = <mio_policy>
 	## error_if_only_match = This is the default value and can be omitted

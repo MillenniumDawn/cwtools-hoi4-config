@@ -1,6 +1,7 @@
+---
 name: Check rules
 
-on:
+"on":
   pull_request:
   push:
     branches: [master]
@@ -13,17 +14,19 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # A release from https://github.com/MillenniumDawn/cwtools-vscode/releases and the
-  # cwtools-linux-x64.tar.gz line of its SHA256SUMS. Change both together.
-  CWTOOLS_VERSION: v4.2.1
-  CWTOOLS_SHA256: 50dc52ffd8e9666eed4ed35b366e352ecbf2b7089cca462218bfabb7d0bfc5ab
+  # https://github.com/MillenniumDawn/cwtools-vscode/releases
+  # Update the version and the cwtools-linux-x64.tar.gz checksum together.
+  CWTOOLS_VERSION: v4.2.2
+  CWTOOLS_SHA256: >-
+    502a4ed8185392c200ae76bbd307f3daebe415f2329e1b4993bd67fded6e8c2f
 
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # The merge commit and both its parents, so HEAD^1 is the base branch.
           fetch-depth: 2
@@ -37,7 +40,8 @@ jobs:
 
       - name: Lint the workflow
         # The published image. The action form builds it again on every run.
-        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        uses: >-
+          docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
 
       - name: Download cwtools
         run: |
@@ -50,7 +54,7 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Load the rules
-        # A warning is a directive the CLI could not read, so the rule checks less than it says.
+        # A warning means the CLI could not read a rule directive.
         run: cwtools rules Config --report-type github --fail-on warning
 
       - name: Check the sample mod
@@ -69,7 +73,8 @@ jobs:
       # change what a scan without the base game reports.
       - name: Check out Millennium Dawn
         if: github.event_name == 'pull_request'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: MillenniumDawn/Millennium-Dawn
           path: mod
@@ -88,8 +93,7 @@ jobs:
           persist-credentials: false
           show-progress: false
 
-      # Information for the reviewer. New findings can be what the change is for, so
-      # they never fail the job.
+      # New findings may be intentional. Show them without failing the job.
       - name: Compare the findings on Millennium Dawn
         if: github.event_name == 'pull_request'
         run: |

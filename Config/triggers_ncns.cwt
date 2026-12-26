@@ -71,7 +71,7 @@ alias[trigger:has_mastery] = {
 }
 
 ### Checks if the country has access to a Tactic
-### Example: has_tactic = tactic_grand_banzai_charge 
+### Example: has_tactic = tactic_grand_banzai_charge
 ## scope = country
 alias[trigger:has_tactic] = <combat_tactic>
 
@@ -129,6 +129,9 @@ alias[trigger:any_collection_element] = {
 	collection = enum[built_in_collections]
 	### Anonymous collection
 	collection = single_alias_right[anonymous_collection]
+	### How many elements have to match, by default 1.
+	## cardinality = 0..1
+	count = int_variable_field
 	alias_name[trigger] = alias_match_left[trigger]
 }
 
@@ -213,7 +216,7 @@ alias[trigger:collection_contains] = {
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
 ### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-###		size > 10 
+### 	size > 10
 ### }
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
@@ -251,7 +254,7 @@ alias[trigger:count_in_collection] = {
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
 ### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-###		size > 10 
+### 	size > 10
 ### }
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
@@ -295,7 +298,7 @@ alias[trigger:count_in_collection] = {
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
 ### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-###		size > 10 
+### 	size > 10
 ### }
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
@@ -332,7 +335,7 @@ alias[trigger:count_in_collection] = {
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
 ### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-###		size > 10 
+### 	size > 10
 ### }
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
@@ -366,7 +369,7 @@ alias[trigger:count_in_collection] = {
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
 ### 	buildings = { industrial_complex } # If multiple buildings are passed, their sum will be checked
-###		size > 10 
+### 	size > 10
 ### }
 ### count_in_collection = {
 ### 	collection = collection:my_awesome_collection
@@ -660,60 +663,30 @@ alias[trigger:compare_ideology_with_faction] = {
 	leader = enum[country_tags]
 }
 
-### A hidden trigger, that will not be displayed in the tooltip.
-### The trigger can still be evaluate when generating a tooltip.
-### This might be required in the following cases:
-### - The trigger has a side effect (e.g. temporary variables).
-### - The trigger uses random numbers (e.g. acts on a random state)
-###
-### There are three possible evaluation techniques to use when computing tooltips for hidden_triggers
-### - `eval` - Standard evalulation of the trigger. This is most likely what you need if you have a trigger that has side effects or random parts.
-### - `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
-### - `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable. Using this explicitly is very likely a bug
-###
-### Examples
-### ```hidden_trigger = { tooltip_evaluation = no_eval add_political_power = 10 }```
+### Controls whether the game evaluates a hidden trigger when building a tooltip.
+### Use `eval` if the trigger sets temporary variables or uses random numbers.
+### Use `no_eval` if it does neither. Avoid `legacy`, which is less predictable.
 ### ```
 ### hidden_trigger = {
 ###     tooltip_evaluation = eval
-###     set_temp_variable = { unlock_compare = 0 }  
+###     set_temp_variable = { unlock_compare = 0 }
 ###     all_collection_elements = {
 ###         collection = {
-###            input = game:scope
-###            operators =  { faction_members }
-###        }
-###        add_to_temp_variable = { unlock_compare = num_armies }
+###             input = game:scope
+###             operators = { faction_members }
+###         }
+###         add_to_temp_variable = { unlock_compare = num_armies }
 ###     }
 ### }
 ### ```
 ## scope = { any }
 alias[trigger:tooltip_evaluation] = eval
 
-### A hidden trigger, that will not be displayed in the tooltip.
-### The trigger can still be evaluate when generating a tooltip.
-### This might be required in the following cases:
-### - The trigger has a side effect (e.g. temporary variables).
-### - The trigger uses random numbers (e.g. acts on a random state)
-###
-### There are three possible evaluation techniques to use when computing tooltips for hidden_triggers
-### - `eval` - Standard evalulation of the trigger. This is most likely what you need if you have a trigger that has side effects or random parts.
-### - `no_eval` - If you have no random parts or side effects, then this will give you a slightly faster computation of the tooltip.
-### - `legacy` - Previous behaviour that is similar to `eval` but a lot less predictable. Using this explicitly is very likely a bug
-###
-### Examples
-### ```hidden_trigger = { tooltip_evaluation = no_eval add_political_power = 10 }```
+### Controls whether the game evaluates a hidden trigger when building a tooltip.
+### Use `eval` if the trigger sets temporary variables or uses random numbers.
+### Use `no_eval` if it does neither. Avoid `legacy`, which is less predictable.
 ### ```
-### hidden_trigger = {
-###     tooltip_evaluation = eval
-###     set_temp_variable = { unlock_compare = 0 }  
-###     all_collection_elements = {
-###         collection = {
-###            input = game:scope
-###            operators =  { faction_members }
-###        }
-###        add_to_temp_variable = { unlock_compare = num_armies }
-###     }
-### }
+### hidden_trigger = { tooltip_evaluation = no_eval has_political_power > 10 }
 ### ```
 ## scope = { any }
 alias[trigger:tooltip_evaluation] = no_eval

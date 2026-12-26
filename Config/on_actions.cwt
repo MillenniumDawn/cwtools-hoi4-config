@@ -1,4 +1,5 @@
 types = {
+	## type_key_filter = on_actions
 	type[on_action] = {
 	path = "game/common/on_actions"
 	}

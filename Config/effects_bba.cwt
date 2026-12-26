@@ -132,7 +132,7 @@ alias[effect:change_division_template] = {
 
 ### Set unit organization to its current value * this value, which is between 0 and 1
 ## scope = unit
-alias[effect:set_unit_organization] = float
+alias[effect:set_unit_organization] = float[0..1]
 
 ### Removes a country as a civil war target (removed from both sides).
 ## scope = country

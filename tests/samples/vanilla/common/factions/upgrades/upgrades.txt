@@ -1,0 +1,4 @@
+sample_research_sharing = {
+	upgrade_cost = 10
+	bonus = 0.05
+}

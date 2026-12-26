@@ -339,6 +339,11 @@ alias[effect:add_advisor_role] = {
 		name = localisation
 		## cardinality = 0..1
 		desc = localisation
+		## replace_scope = { this = character root = country }
+		## cardinality = 0..1
+		allowed = {
+			alias_name[trigger] = alias_match_left[trigger]
+		}
 		### Sets advsior effects.
 		## cardinality = ~1..1
 		traits = {
@@ -503,7 +508,7 @@ alias[effect:set_character_flag] = {
 	flag = value_set[character_flag]
 	value = int
 	## cardinality = 0..1
-	days = int
+	days = int_variable_field
 }
 
 ### Modify character flag. Only modifies if flag already exists.
@@ -682,7 +687,7 @@ alias[effect:add_ideas] = value[advisor_token]
 alias[effect:remove_ideas] = value[advisor_token]
 
 ### damages units for given conditions. no tooltip generated
-## scope = { country state unit_leader }
+## scope = any
 alias[effect:damage_units] = {
 	### specify a location
 	## cardinality = 0..1
@@ -722,8 +727,14 @@ alias[effect:damage_units] = {
 }
 
 ### This is to force the update of a custom map mode.
-## scope = { country }
+## scope = any
 alias[effect:force_update_map_mode] = {
+	### Checked against the player.
+	## cardinality = 0..1
+	## push_scope = country
+	limit = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
 	## cardinality = ~1..2
 	mapmode = <scripted_map_modes>
 }
@@ -912,18 +923,13 @@ alias[effect:destroy_entity] = value[entity_id]
 ### A positive change in rotation results in counter-clockwise rotation, a full 360 degrees rotation is approximately 6.28 radians. 
 ## scope = any
 alias[effect:set_entity_movement] = {
-    id = value[entity_id]
-    start = {
-        x = float
-        y = float
-		## cardinality = 0..1
-        z = float
-    }
-    target = {
-        province = enum[provinces]
-    }
-    ratio = float
-    rotation = float
+	id = value[entity_id]
+	start = single_alias_right[entity_position]
+	target = single_alias_right[entity_position]
+	### Where the entity is between the two, from 0 to 1.
+	ratio = float
+	### Added to the direction of the movement.
+	rotation = float
 }
 
 ### Sets the position of an existing entity.
@@ -931,12 +937,20 @@ alias[effect:set_entity_movement] = {
 ## scope = any
 alias[effect:set_entity_position] = {
 	id = value[entity_id]
+	### Shifts the position of the province or state, if there is one.
+	## cardinality = 0..1
 	x = float
+	## cardinality = 0..1
 	y = float
+	### Shifts the height.
 	## cardinality = 0..1
 	z = float
-	province = enum
+	## cardinality = 0..1
+	province = enum[provinces]
+	## cardinality = 0..1
 	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
 }
 
 ### Sets the currently-facing angle of an existing entity.
@@ -1011,3 +1025,20 @@ alias[effect:party_leader] = {
 ### Teleport the target country's railway guns to the province to which railway guns are deployed
 ## scope = country
 alias[effect:teleport_railway_guns_to_deploy_province] = scope[country]
+
+single_alias[entity_position] = {
+	### Shifts the position of the province or state, if there is one.
+	## cardinality = 0..1
+	x = float
+	## cardinality = 0..1
+	y = float
+	### Shifts the height.
+	## cardinality = 0..1
+	z = float
+	## cardinality = 0..1
+	province = enum[provinces]
+	## cardinality = 0..1
+	state = <state>
+	## cardinality = 0..1
+	state = scope[state]
+}

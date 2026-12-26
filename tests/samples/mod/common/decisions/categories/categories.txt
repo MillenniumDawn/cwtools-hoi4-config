@@ -5,6 +5,15 @@ sample_category = {
 	visible_when_empty = yes
 }
 
+sample_category_icons = {
+	# `GFX_decision_category_` is optional
+	icon = sample_economy
+	icon = GFX_decision_category_sample_economy
+	icon = GFX_decision_sample_talks
+	icon = sample_talks # expect CW500
+	icon = GFX_decision_category_sample_economi # expect CW500
+}
+
 sample_category_mistakes = {
 	priority = high # expect CW240
 	alowed = { tag = AAA } # expect CW262

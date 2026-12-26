@@ -49,8 +49,6 @@ unit = {
 		need = {
 			## cardinality = ~1..inf
 			<equipment> = int
-			## cardinality = 0..inf
-			value[nsb_armor_variants] = int
 		}
 
 		ai_priority = int
@@ -190,8 +188,6 @@ unit = {
 		need = {
 			## cardinality = ~1..inf
 			<equipment> = int
-			## cardinality = 0..1
-			value[bba_air_variants] = int
 		}
 		type = enum[air_units]
 		type = {
@@ -216,8 +212,6 @@ unit = {
 		need = {
 			## cardinality = ~1..inf
 			<equipment> = int
-			## cardinality = 0..inf
-			value[nsb_armor_variants] = int
 		}
 
 		### map icon
@@ -230,9 +224,6 @@ unit = {
 		}
 	}
 
-	subtype[catch] = {
-		test = int
-	}
 	### Weighting for mixed divisions.
 	priority = int
 

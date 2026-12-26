@@ -16,7 +16,8 @@ mio_policy = {
 	### If gfx key GFX_my_MIO_token exists, use it.
 	### Else use GFX_idea_unknown
 	## cardinality = 0..1
-	icon = scalar
+	## severity = warning
+	icon = <spriteType>
 
 	### optional, default is define DEFAULT_INITIAL_POLICY_ATTACH_COST
 	## cardinality = 0..1

@@ -21,8 +21,13 @@ ideas = {
 			on_add = { add_political_power = 10 }
 		}
 
+		# The sprite's full name works as well as the short one.
+		sample_idea_full_picture_name = {
+			picture = GFX_idea_sample_army
+		}
+
 		sample_idea_mistakes = {
-			picture = GFX_idea_sample_army # expect CW500
+			picture = GFX_idea_sample_navy # expect CW500
 			removal_cost = cheap # expect CW240
 			remuval_cost = -1 # expect CW263
 			allowed = { add_political_power = 10 } # expect CW263

@@ -133,7 +133,7 @@ alias[trigger:has_officer_name] = localisation
 
 ### Check that ratio of atrillery battalions in the composition of a side of combating troops are over a certain level.
 ## scope = combat
-alias[trigger:has_artillery_ratio] = float
+alias[trigger:has_artillery_ratio] = float[0..1]
 
 ### Check if the combatant has at least one of the provided unit types.
 ## scope = combat
