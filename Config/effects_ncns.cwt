@@ -52,7 +52,7 @@ alias[effect:set_sub_doctrine] = {
 ### Add the progress made within a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
 ###
 ### Example: add_mastery = { amount = 50 track = infantry }
-### 
+###
 ### You can mix and match track/subdoctrine/doctrine/folder triggers
 ## scope = country
 alias[effect:add_mastery] = {
@@ -78,7 +78,7 @@ alias[effect:add_mastery] = {
 ### Add daily progress made within a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
 ###
 ### Example: add_daily_mastery = { amount = 1 days = 60 track = infantry }
-### 
+###
 ### You can mix and match track/subdoctrine/doctrine/folder triggers
 ## scope = country
 alias[effect:add_daily_mastery] = {
@@ -108,7 +108,7 @@ alias[effect:add_daily_mastery] = {
 ### Add % modifier for mastery income of a **Track**, **Subdoctrine**, **Grand Doctrine** or **Doctrine Folder**.
 ###
 ### Example: add_mastery_bonus = { bonus = 0.1 days = 60 track = infantry }
-### 
+###
 ### You can mix and match track/subdoctrine/doctrine/folder triggers
 ## scope = country
 alias[effect:add_mastery_bonus] = {

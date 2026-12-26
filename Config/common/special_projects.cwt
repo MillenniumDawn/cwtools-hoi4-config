@@ -125,7 +125,7 @@ special_project = {
 		### Localization key used for the long description of the Project
 		###
 		### Priority:
-		### - if name provided, use TAG_desc_loc_key if it exists. 
+		### - if name provided, use TAG_desc_loc_key if it exists.
 		### - if not use desc_loc_key (where TAG is the tag of the project owner)
 		### - if localization key TAG_my_project_token_desc exists, use it (!! Note the _desc suffix)
 		### - else use loc key my_project_token_desc
