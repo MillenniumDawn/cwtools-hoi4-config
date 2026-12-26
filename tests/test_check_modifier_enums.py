@@ -12,7 +12,10 @@ from pathlib import Path
 MODIFIERS = Path("Config/modifiers.cwt")
 
 # Which enum a category goes to. Every other category goes to GENERAL.
-ENUM_OF_CATEGORY = {"unit_leader": "leader_modifiers_enum", "army": "unit_modifiers_enum"}
+ENUM_OF_CATEGORY = {
+    "unit_leader": "leader_modifiers_enum",
+    "army": "unit_modifiers_enum",
+}
 GENERAL = "general_modifiers_enum"
 
 

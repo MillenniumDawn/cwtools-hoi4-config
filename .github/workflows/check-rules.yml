@@ -32,6 +32,17 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      - name: Lint the scripts
+        run: |
+          pipx install ruff==0.17.7
+          ruff check .
+          ruff format --check .
+
+      - name: Lint the workflow
+        # The published image. The action form builds it again on every run.
+        uses: >-
+          docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
       - name: Download cwtools
         run: |
           archive="$RUNNER_TEMP/cwtools.tar.gz"
