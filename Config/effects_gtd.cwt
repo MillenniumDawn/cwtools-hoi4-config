@@ -116,23 +116,27 @@ alias[effect:add_design_template_bonus] = {
 alias[effect:add_raid_history_entry] = bool
 
 ### Adds the specified equipment bonuses to the country. As description the given loc key or the name of given special project will be used. Same usage as in Ideas/National spirits
-##
+## scope = country
 alias[effect:add_equipment_bonus] = {
 	## cardinality = 0..1
-    name = localisation
+	name = localisation
+	### Text to put before the name.
 	## cardinality = 0..1
-    project = scope[project] # Optional special project scope for using special project name. If not set, the name will be used.
-    bonus = {
-        ## cardinality = 0..inf
-        enum[equipment_bonus_type] = {
-            ## cardinality = 0..1
-            instant = bool
-            alias_name[unit_stat] = alias_match_left[unit_stat]
-            alias_name[naval_stat] = alias_match_left[naval_stat]
-            alias_name[air_stat] = alias_match_left[air_stat]
-        }
-    }
-
+	prefix = localisation
+	### Uses the name of this special project instead of `name`.
+	## cardinality = 0..1
+	project = scope[project]
+	bonus = {
+		## cardinality = 0..inf
+		enum[equipment_bonus_type] = {
+			### Whether existing equipment gets the bonus at once, by default no. Otherwise only new designs get it.
+			## cardinality = 0..1
+			instant = bool
+			alias_name[unit_stat] = alias_match_left[unit_stat]
+			alias_name[naval_stat] = alias_match_left[naval_stat]
+			alias_name[air_stat] = alias_match_left[air_stat]
+		}
+	}
 }
 
 ### Adds a contested owner to a state. The effect can be used either from a country or a state scope and accepts the other as parameter.
@@ -164,21 +168,29 @@ alias[effect:complete_special_project] = value[variable]
 ### Complete a special project for the country in scope. This effect will not take into account the current state of the project tree and will allow you to unlock a project even if the one before is not unlocked. Since the project is not completed within a facility, the facility state and scientist effects are NOT applied.
 ## scope = country
 alias[effect:complete_special_project] = {
-    # project, scientist, state accepts variables and keywords.
-    project =  scope[project].
-    project =  value[variable]
+	project = scope[project]
+	project = value[variable]
+	### By default the scientist who works on the project, if any. `iteration_output` needs one.
 	## cardinality = 0..1
-    scientist = <character> # Optional if no iteration_output, default to current scientists on the project if active otherwise to none
-
+	scientist = <character>
 	## cardinality = 0..1
-    state = scope[state] # Optional if no iteration_output, default to current state of the project if active otherwise to none
+	scientist = scope[character]
+	### By default the state of the project, if it is active. `iteration_output` needs one.
 	## cardinality = 0..1
-    iteration_output = { # Can be a single reward or reward = option, if it contains a multiple option choice but no option specified the default will be used. The reward must be available to the project
-	    ## cardinality = 0..inf
-        <sp_prototype_reward>
-    } # Optional amount of iteration rewards
+	state = <state>
 	## cardinality = 0..1
-    show_modifiers = bool # Optional, default = yes
+	state = scope[state]
+	### Rewards to give, each with `= option` to choose one of its options.
+	## cardinality = 0..1
+	iteration_output = {
+		## cardinality = 0..inf
+		<sp_prototype_reward>
+		## cardinality = 0..inf
+		<sp_prototype_reward> = value[proto_reward]
+	}
+	### By default yes.
+	## cardinality = 0..1
+	show_modifiers = bool
 }
 
 ### Generate a new character with a scientist role and recruit it in the country in scope.

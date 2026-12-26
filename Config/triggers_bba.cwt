@@ -137,7 +137,7 @@ alias[trigger:has_war_with_wargoal_against] = enum[country_tags]
 alias[trigger:is_hired_as_advisor] = bool
 
 ### Checks if a custom achievement of a loaded mod has been completed, in the current game or in a previous one.
-## scope = country
+## scope = any
 alias[trigger:has_completed_custom_achievement] = {
     mod = enum[mod_achievement_id]
     achievement = <achievement>

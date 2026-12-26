@@ -71,6 +71,12 @@ alias[trigger:is_mio_trait_available] = value[mio_trait_token]
 ## scope = military_industrial_organization
 alias[trigger:is_mio_trait_available] = {
 	trait = value[mio_trait_token]
+	### Whether the parent traits have to be completed, by default yes.
+	## cardinality = 0..1
+	check_mio_parent_completed = bool
+	### Whether mutually exclusive traits count, by default yes.
+	## cardinality = 0..1
+	check_mio_mutually_exclusive = bool
 }
 
 ### Make comparaison on the number of unlocked traits of the military industrial organization in the scope. Can use < or > to compare the value with either a fixed value or from a variable
@@ -97,6 +103,9 @@ alias[trigger:has_mio_flag] = {
 	flag = value[mio_flag]
 	## cardinality = 0..1
 	value = int
+	### The date when the flag was last changed.
+	## cardinality = 0..1
+	date = date_field
 	## cardinality = 0..1
 	days = int
 }

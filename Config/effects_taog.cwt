@@ -29,18 +29,18 @@ alias[effect:release_captured_generals_from] = {
 
 ### Make the Unit Leader in scope be captured by the specified country (needs to be a general).
 ### Optionally specify the province where the leader is held captive.
-## scope = character
+## scope = { character unit_leader }
 alias[effect:capture_by] = scope[country]
 ### Make the Unit Leader in scope be captured by the specified country (needs to be a general).
 ### Optionally specify the province where the leader is held captive.
-## scope = character
+## scope = { character unit_leader }
 alias[effect:capture_by] = enum[country_tags]
 ### Make the Unit Leader in scope be captured by the specified country (needs to be a general).
 ### Optionally specify the province where the leader is held captive.
-## scope = character
+## scope = { character unit_leader }
 alias[effect:capture_by] = {
-	target = scope[country]
-	target = enum[country_tags]
+	country = scope[country]
+	country = enum[country_tags]
 	## cardinality = 0..1
 	province = enum[provinces]
 }

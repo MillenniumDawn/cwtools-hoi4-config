@@ -1,0 +1,132 @@
+# Forms and scopes that the game's documentation shows
+add_namespace = documented
+
+country_event = {
+	id = documented.1
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		occupation_law = autonomous_occupation
+		can_build_railway = { path = { 1 2 } start_state = 1 target_state = 1 fallback = yes }
+		can_build_railway = {
+			start_province = 1
+			target_province = 2
+			controller_priority = {
+				base = 1
+				modifier = { add = 2 has_war_with = ROOT }
+			}
+		}
+		has_railway_connection = { start_province = 1 target_province = 2 start_state = 1 target_state = 1 }
+		has_available_idea_with_traits = { idea = sample_leader_trait limit = 1 characters = yes }
+		has_license = { archetype = infantry_equipment }
+		is_licensing_to = { target = BBB equipment = { type = infantry_equipment_0 } }
+		amount_taken_ideas = { amount = 2 categories = { country } }
+		any_collection_element = {
+			collection = {
+				input = game:scope
+				operators = { controlled_states }
+			}
+			is_core_of = PREV
+			count = 3
+		}
+		has_resources_rights = { state = 1 receiver = BBB resources = { oil } }
+		capital_scope = {
+			all_other_country = { has_war = no }
+			can_build_railway = { start_state = THIS target_state = 1 }
+			has_border_war_between = { attacker = 1 defender = THIS }
+			has_resources_rights = { receiver = AAA }
+		}
+		any_army_leader = {
+			is_exiled_leader_from = BBB
+			num_units > 2
+		}
+	}
+	immediate = {
+		remove_building = { type = arms_factory level = 1 state = 1 }
+		damage_building = { type = arms_factory damage = 1 province = 1 }
+		state_event = { id = documented.2 trigger_for = controller }
+		state_event = documented.2
+		add_resource = { type = oil amount = 5 state = 1 days = 60 show_state_in_tooltip = no }
+		add_equipment_production = {
+			equipment = { type = infantry_equipment_0 }
+			amount = sample_variable
+			efficiency = 0.1
+		}
+		global_every_army_leader = { include_invisible = yes boost_planning = 0.5 }
+		build_railway = {
+			path = { 1 2 }
+			start_province = 1
+			target_province = 2
+			start_state = 1
+			target_state = 1
+			fallback = yes
+			controller_priority = {
+				base = 1
+				modifier = { add = 2 has_war_with = ROOT }
+			}
+		}
+		create_ship = { type = sample_ship equipment_variant = "Sample" creator = BBB amount = 5 }
+		add_equipment_bonus = {
+			name = sample_text
+			prefix = sample_text
+			bonus = { infantry_equipment = { soft_attack = 3 instant = yes } }
+		}
+		complete_special_project = {
+			project = PREV
+			scientist = FROM
+			state = 1
+			iteration_output = { sample_reward sample_other_reward = sample_option }
+			show_modifiers = no
+		}
+		add_mastery = { amount = 100 folder = land index = 1 }
+		add_daily_mastery = { amount = 0.1 days = 90 name = sample_text index = 0 }
+		add_mastery_bonus = { bonus = 0.1 days = 90 name = sample_text index = 0 }
+		force_update_map_mode = { limit = { always = yes } mapmode = sample_map_mode }
+		set_entity_movement = {
+			id = 1
+			start = { x = 42 y = 21 state = 1 }
+			target = { province = 1 z = 3 }
+			ratio = 0.5
+			rotation = 1.2
+		}
+		set_entity_position = { id = 1 x = 42 y = 21 province = 1 state = 1 z = 3 }
+		capital_scope = {
+			add_resource = { type = oil amount = 5 state = 1 days = 60 }
+			random_other_country = { limit = { has_war = no } include_invisible = yes add_stability = 0.1 }
+			activate_targeted_decision = { target = AAA decision = sample_decision }
+			remove_targeted_decision = { target = AAA decision = sample_decision }
+			unlock_mio_policy_tooltip = sample_policy
+			play_song = "sample_song"
+		}
+		every_operative = {
+			limit = { is_operative_captured = yes }
+			harm_operative_leader = 5
+		}
+	}
+}
+
+state_event = {
+	id = documented.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { add_manpower = 100 }
+}
+
+country_event = {
+	id = documented.3
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		can_build_railway = { start_state = 1 fallback = yes } # expect CW242
+		has_license = { archetype = infantry_equipment version = 1 } # expect CW263
+		is_exiled_leader = yes # expect CW104
+	}
+	immediate = {
+		add_resource = { type = oil amount = 5 state = 1 show_state_in_tooltip = maybe } # expect CW240
+		set_entity_position = { id = 1 provnce = 1 } # expect CW263
+		add_equipment_bonus = { nam = sample_text bonus = { } } # expect CW263
+		capital_scope = {
+			add_equipment_bonus = { name = sample_text bonus = { } } # expect CW105
+		}
+	}
+}
