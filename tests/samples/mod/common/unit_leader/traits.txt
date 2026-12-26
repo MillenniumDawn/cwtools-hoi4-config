@@ -1,0 +1,23 @@
+leader_traits = {
+	sample_ship_hunter = {
+		type = navy
+		trait_type = assignable_trait
+		sub_unit_modifiers = {
+			base_ship = {
+				naval_damage_factor = 0.1
+				navy_submarine_detection_factor = 0.1
+			}
+		}
+	}
+
+	sample_ship_hunter_mistakes = {
+		type = navy
+		trait_type = assignable_trait
+		sub_unit_modifiers = {
+			base_ship = {
+				navy_submarine_detecton_factor = 0.1 # expect CW263
+			}
+			bas_ship = { naval_damage_factor = 0.1 } # expect CW262
+		}
+	}
+}

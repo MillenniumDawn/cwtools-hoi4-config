@@ -384,6 +384,7 @@ modifiers = {
   # country
 	<building>_max_level_terrain_limit = country
 	<combat_tactic>_preferred_weight_factor = country
+	<doctrine_folder>_doctrine_cost_factor = country # from common/doctrines/_documentation.md
 	<doctrine_folder>_mastery_gain_factor = country # original <doctrine>
 	<grand_doctrine>_mastery_gain_factor = country # original <doctrine>
 	<subdoctrine>_mastery_gain_factor = country # original <doctrine>
@@ -394,6 +395,8 @@ modifiers = {
 	army_spirit_category_type_cost_factor = country # original <ideacategory>_category_type_cost_factor
 	navy_spirit_category_type_cost_factor = country # original <ideacategory>_category_type_cost_factor
 	<idea_category>_cost_factor = country
+	enum[idea_slot]_cost_factor = country # original <ideagroup>
+	enum[character_slot]_cost_factor = country # original <ideagroup>
 	naval_repair_support_factor = country # original <modifierstat> todo this is static modifier, find out if any static modifier works
 	naval_general_support_factor = country # original <modifierstat> todo this is static modifier, find out if any static modifier works
 	naval_repair_support_value_factor = country  # original <modifierstatvalue> todo this is static modifier, find out if any static modifier works
@@ -401,7 +404,7 @@ modifiers = {
 	<special_project>_speed_factor = country # original <specialproject>
 	enum[project_tag]_speed_factor = country # original <specialproject>
 	<specialization>_speed_factor = country # original <specialproject>
-	<technology>_cost_factor = country
+	enum[tech_category]_cost_factor = country # original <technology>
 	<unit_leader_trait.gainable_trait>_xp_gain_factor =country
 	additional_brigade_column_size = country
 	agency_upgrade_time = country
@@ -1430,6 +1433,7 @@ enums = {
 		scientist_xp_gain_factor
 		<building>_max_level_terrain_limit
 		<combat_tactic>_preferred_weight_factor
+		<doctrine_folder>_doctrine_cost_factor
 		<doctrine_folder>_mastery_gain_factor
 		<grand_doctrine>_mastery_gain_factor
 		<subdoctrine>_mastery_gain_factor
@@ -1446,7 +1450,6 @@ enums = {
 		naval_general_support_value_factor
 		<special_project>_speed_factor
 		<specialization>_speed_factor
-		<technology>_cost_factor
 		additional_brigade_column_size
 		agency_upgrade_time
 		air_doctrine_cost_factor

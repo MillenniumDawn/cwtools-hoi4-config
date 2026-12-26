@@ -17,6 +17,14 @@ ideas = {
 				operation_steal_tech_risk = 0.1
 				target_sabotage_cost = 0.1
 				target_sabotage_risk = 0.1
+				# The cost of an idea category, an idea slot, an advisor slot, a technology category
+				# and a doctrine folder
+				sample_status_cost_factor = 0.1
+				sample_cycles_cost_factor = 0.1
+				sample_staff_cost_factor = 0.1
+				political_advisor_cost_factor = 0.1
+				infantry_weapons_cost_factor = 0.1
+				land_doctrine_cost_factor = 0.1
 			}
 			on_add = { add_political_power = 10 }
 		}
@@ -37,6 +45,8 @@ ideas = {
 				# The game rejects these two (#3)
 				operation_steal_tech_cost = 0.1 # expect CW263
 				target_sabotage_outcome = 0.1 # expect CW263
+				sample_cyles_cost_factor = 0.1 # expect CW263
+				sample_technology_cost_factor = 0.1 # expect CW263
 			}
 			on_add = { has_war = yes } # expect CW263
 		}

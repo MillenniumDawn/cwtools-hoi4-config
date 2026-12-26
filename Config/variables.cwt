@@ -1243,6 +1243,9 @@ values = {
 		### Value of a modifier stored in country/state/mio modifier, modifier token is defined in target. Example modifier@weekly_manpower.
 		modifier@enum[general_modifiers_enum]
 		modifier@enum[project_tag]_speed_factor #enum does not work inside enum so is placed here
+		modifier@enum[idea_slot]_cost_factor
+		modifier@enum[character_slot]_cost_factor
+		modifier@enum[tech_category]_cost_factor
 
 		### Value of a modifier stored in unit modifier, modifier token is defined in target. Example unit_modifier@army_attack_factor.
 		unit_modifier@enum[unit_modifiers_enum]

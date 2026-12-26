@@ -33,7 +33,6 @@ alias[modifier:state_production_speed_<building>_factor] = float
 #placed in modifiers file
 alias[modifier:repair_speed_<building>_factor] = float
 alias[modifier:<modifier_definition>] = float
-alias[modifier:value[idea_slot]_cost_factor] = float
 alias[modifier:hidden_modifier] = {
 	alias_name[modifier] = alias_match_left[modifier]
 }
@@ -204,7 +203,6 @@ alias[unit_leader_modifier:fort] = { alias_name[unit_stat] = alias_match_left[un
 alias[unit_leader_modifier:river] = { alias_name[unit_stat] = alias_match_left[unit_stat] }
 
 #NSB
-alias[modifier:enum[tech_category]_cost_factor] = float
 alias[modifier:trait_<unit_leader_trait.gainable_trait>_xp_gain_factor] = float
 alias[modifier:<unit_leader_trait.gainable_trait>_xp_gain_factor] = float
 alias[modifier:unit_<unit>_design_cost_factor] = float
