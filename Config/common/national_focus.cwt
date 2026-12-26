@@ -47,7 +47,7 @@ types = {
 		subtype[shared] = {
 		}
 
-		## only_if_not = { shared_focus }
+		## only_if_not = { shared }
 		## type_key_filter = joint_focus
 		subtype[joint_focus] = {
 		}
@@ -917,7 +917,7 @@ continous_focus_tree = {
 }
 
 
-style = {
+focus_style = {
 	## cardinality = 1..1
 	name = scalar
 

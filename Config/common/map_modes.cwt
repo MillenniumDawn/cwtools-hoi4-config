@@ -15,7 +15,7 @@ types = {
 
 			}
 		}
-		subtype[map_mode_bot_non] = {
+		subtype[map_mode_bot_none] = {
 			bottom = {
 				type = none
 			}

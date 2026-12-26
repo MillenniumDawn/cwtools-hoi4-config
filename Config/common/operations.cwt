@@ -148,7 +148,7 @@ operation = {
 
 
 	### Determines the valid countries for province selection. If set this will enable the UI to select a target province
-	## replace_scope = { THIS = country ROOT = country FROM = country FROM.FROM = state }
+	## replace_scope = { THIS = country ROOT = country FROM = country FROMFROM = state }
 	## cardinality = 0..1
 	selection_target = {
 		targets = {
