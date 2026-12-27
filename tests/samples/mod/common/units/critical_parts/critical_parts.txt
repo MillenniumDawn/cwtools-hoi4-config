@@ -2,6 +2,11 @@ critical_parts = {
 	sample_flight_deck = {
 		icon = GFX_sample
 		frame = 1
+		stat_penalties = {
+			naval_speed = -0.1
+			armor_value = -0.15
+			fuel_consumption = 0.05
+		}
 		modifier = {
 			naval_speed_factor = -0.1
 			sortie_efficiency = -0.5
@@ -11,6 +16,7 @@ critical_parts = {
 	sample_flight_deck_mistakes = {
 		icon = GFX_sample
 		frame = first # expect CW240
+		stat_penalties = { armour_value = -0.15 } # expect CW263
 		modifier = {
 			sortie_eficiency = -0.5 # expect CW263
 		}

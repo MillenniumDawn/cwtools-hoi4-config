@@ -11,6 +11,18 @@ scripted_gui = {
 		}
 	}
 
+	sample_gui_states = {
+		context_type = player_context
+		window_name = sample_window
+		dynamic_lists = {
+			sample_grid = {
+				array = sample_array
+				change_scope = yes
+				state_scope_entry_container = "[sample_scripted_loc]"
+			}
+		}
+	}
+
 	sample_gui_random = {
 		context_type = player_context
 		window_name = sample_window
