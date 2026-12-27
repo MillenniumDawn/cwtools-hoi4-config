@@ -1,4 +1,4 @@
-# A MIO needs an initial trait, unless it includes one and keeps it.
+# A MIO needs an initial trait, unless it includes one and keeps it, or no country can have it.
 
 SAM_sample_organization = {
 	initial_trait = {
@@ -37,4 +37,21 @@ SAM_sample_organization_copy_without_the_trait = { # expect CW242
 
 SAM_sample_organization_without_a_trait = { # expect CW242
 	task_capacity = 1
+}
+
+SAM_sample_organization_with_a_condition = { # expect CW242
+	allowed = { original_tag = AAA }
+}
+
+# Only there for others to include
+SAM_sample_archetype = {
+	allowed = { always = no }
+	task_capacity = 1
+}
+
+SAM_sample_organization_from_the_archetype = {
+	include = SAM_sample_archetype
+	initial_trait = {
+		equipment_bonus = { reliability = 0.05 }
+	}
 }
