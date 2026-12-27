@@ -742,6 +742,10 @@ shared_focus = {
 	}
 
 	subtype[joint_focus] = {
+		### The base game sets this in focuses that have no joint_trigger.
+		## cardinality = 0..1
+		allowed_is_joint = bool
+
 		### Check if country is considered joint for the focus.
 		## cardinality = ~1..1
 		## replace_scope = { root = country this = country }

@@ -366,6 +366,14 @@ equipment = {
 			## cardinality = 0..inf
 			enum[module_slots] = inherit
 		}
+
+		## cardinality = 0..1
+		### The game does not document it. By its name, it scales what the modules add to these stats.
+		module_add_stats_multiplier = {
+			alias_name[unit_stat] = alias_match_left[unit_stat]
+			alias_name[naval_stat] = alias_match_left[naval_stat]
+			alias_name[air_stat] = alias_match_left[air_stat]
+		}
 	}
 	subtype[naval_equip] = {
 		## cardinality = 0..1
@@ -402,6 +410,13 @@ equipment = {
 	alias_name[unit_stat] = alias_match_left[unit_stat]
 	alias_name[naval_stat] = alias_match_left[naval_stat]
 	alias_name[air_stat] = alias_match_left[air_stat]
+	## cardinality = 0..1
+	### The game does not document it. By its name, it scales these stats by the reliability.
+	scaled_by_reliability = {
+		alias_name[unit_stat] = alias_match_left[unit_stat]
+		alias_name[naval_stat] = alias_match_left[naval_stat]
+		alias_name[air_stat] = alias_match_left[air_stat]
+	}
 	## cardinality = 0..1
 	offensive_weapons = bool
 
@@ -680,6 +695,7 @@ critical_part = {
 	frame = int
 	## cardinality = 0..1
 	stat_penalties = {
+		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 	}
 	## cardinality = 0..1
