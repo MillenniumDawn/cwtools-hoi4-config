@@ -21,10 +21,42 @@ scripted_gui = {
 		effects = {
 			sample_button_click = { set_variable_to_random = sample_refresh }
 		}
+		ai_weights = {
+			sample_button_click = {
+				ai_will_do = { base = 10 }
+				ignore_lower_weights = yes
+				weight = 50
+			}
+		}
+	}
+
+	sample_gui_with_a_changed_scope = {
+		context_type = player_context
+		window_name = sample_window
+		dynamic_lists = {
+			sample_grid = {
+				array = sample_array
+				change_scope = yes
+				entry_container = sample_entry
+			}
+		}
+		ai_weights = { sample_button_click = { ai_will_do = { base = 0 } } }
+	}
+
+	sample_global_gui = {
+		context_type = global_context
+		window_name = sample_window
+		ai_weights = { sample_button_click = { ai_will_do = { base = 0 } } }
 	}
 
 	sample_gui_mistakes = {
 		context_type = player_contxt # expect CW240
 		window_name = sample_window
+		ai_weights = {
+			sample_button_click = {
+				ai_will_do = { base = 10 }
+				ignore_lower_weights = 10 # expect CW240
+			}
+		}
 	}
 }

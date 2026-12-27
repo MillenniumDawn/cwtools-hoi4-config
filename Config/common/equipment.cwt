@@ -341,8 +341,20 @@ equipment = {
 			## cardinality = 0..1
 			category = enum[module_categories]
 			## cardinality = 0..1
+			category = any
+			## cardinality = 0..1
 			module = <module>
+			## cardinality = 0..1
+			module = any
+			### An empty slot.
+			## cardinality = 0..1
+			module = empty
 			count = int
+			### Lifts a limit of the parent equipment.
+			count = any
+			### Replaces the title of the limit in tooltips.
+			## cardinality = 0..1
+			title = localisation
 		}
 
 		### List of modules assigned to module slots for the default equipment variant for this type.

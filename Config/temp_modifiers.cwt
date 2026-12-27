@@ -76,7 +76,6 @@ alias[unit_stat:lend_lease_cost] = float
 alias[unit_stat:manpower] = float
 alias[unit_stat:max_organisation] = float
 alias[unit_stat:max_strength] = float
-alias[unit_stat:max_strength_factor] = float
 alias[unit_stat:maximum_speed] = float
 alias[unit_stat:movement] = float
 alias[unit_stat:naval_invasion_prep_speed] = float

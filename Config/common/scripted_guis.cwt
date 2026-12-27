@@ -466,20 +466,33 @@ scripted_gui = {
 
 	## cardinality = 0..1
 	ai_weights = {
-		## cardinality = 0..1
-		weight = int
 		## cardinality = ~1..inf
 		scalar = {
-			subtype[player_context] = {
-				## replace_scope = { root = country this = country }
+			### The AI skips effects with a lower weight than this one.
+			## cardinality = 0..1
+			ignore_lower_weights = bool
+			### The weight of this option.
+			## cardinality = 0..1
+			weight = int
+			subtype[any_context] = {
+				## replace_scope = { root = country this = any from = any }
 				ai_will_do = {
 					## cardinality = 0..1
 					enum[base_factor] = variable_field
 					alias_name[modifier_rule] = alias_match_left[modifier_rule]
 				}
-				## cardinality = 0..1
+			}
+			subtype[global_context] = {
+				## replace_scope = { root = country this = no_scope }
+				ai_will_do = {
+					## cardinality = 0..1
+					enum[base_factor] = variable_field
+					alias_name[modifier_rule] = alias_match_left[modifier_rule]
+				}
+			}
+			subtype[player_context] = {
 				## replace_scope = { root = country this = country }
-				ignore_lower_weights = {
+				ai_will_do = {
 					## cardinality = 0..1
 					enum[base_factor] = variable_field
 					alias_name[modifier_rule] = alias_match_left[modifier_rule]
@@ -492,24 +505,10 @@ scripted_gui = {
 					enum[base_factor] = variable_field
 					alias_name[modifier_rule] = alias_match_left[modifier_rule]
 				}
-				## cardinality = 0..1
-				## replace_scope = { root = country this = country }
-				ignore_lower_weights = {
-					## cardinality = 0..1
-					enum[base_factor] = variable_field
-					alias_name[modifier_rule] = alias_match_left[modifier_rule]
-				}
 			}
 			subtype[state_context] = {
 				## replace_scope = { root = country this = state }
 				ai_will_do = {
-					## cardinality = 0..1
-					enum[base_factor] = variable_field
-					alias_name[modifier_rule] = alias_match_left[modifier_rule]
-				}
-				## cardinality = 0..1
-				## replace_scope = { root = country this = state }
-				ignore_lower_weights = {
 					## cardinality = 0..1
 					enum[base_factor] = variable_field
 					alias_name[modifier_rule] = alias_match_left[modifier_rule]
@@ -522,24 +521,10 @@ scripted_gui = {
 					enum[base_factor] = variable_field
 					alias_name[modifier_rule] = alias_match_left[modifier_rule]
 				}
-				## cardinality = 0..1
-				## replace_scope = { root = country this = country }
-				ignore_lower_weights = {
-					## cardinality = 0..1
-					enum[base_factor] = variable_field
-					alias_name[modifier_rule] = alias_match_left[modifier_rule]
-				}
 			}
 			subtype[state_mapicon_context] = {
 				## replace_scope = { root = country this = state }
 				ai_will_do = {
-					## cardinality = 0..1
-					enum[base_factor] = variable_field
-					alias_name[modifier_rule] = alias_match_left[modifier_rule]
-				}
-				## cardinality = 0..1
-				## replace_scope = { root = country this = state }
-				ignore_lower_weights = {
 					## cardinality = 0..1
 					enum[base_factor] = variable_field
 					alias_name[modifier_rule] = alias_match_left[modifier_rule]

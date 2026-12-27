@@ -1,0 +1,9 @@
+# The icon and the color are optional
+specialization_land = {
+	icon = GFX_sample
+}
+
+specialization_mistakes = {
+	icon = GFX_sampel # expect CW500
+	color = { 255 0 } # expect CW242
+}

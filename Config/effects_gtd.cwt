@@ -393,6 +393,8 @@ alias[effect:complete_prototype_reward_option] = {
 alias[effect:add_unit_bonus] = {
 	## cardinality = 0..inf
     <unit> = {
+		## cardinality = 0..1
+		max_strength_factor = float
 		## cardinality = 0..inf
 		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
@@ -405,6 +407,8 @@ alias[effect:add_unit_bonus] = {
     }
 	## cardinality = 0..inf
 	enum[unit_category] = {
+		## cardinality = 0..1
+		max_strength_factor = float
 		## cardinality = 0..inf
 		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]

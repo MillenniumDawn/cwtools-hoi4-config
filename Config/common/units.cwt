@@ -238,6 +238,8 @@ unit = {
 	### Whether needs tech to create.
 	active = bool
 
+	## cardinality = 0..1
+	max_strength_factor = float
 	alias_name[unit_stat] = alias_match_left[unit_stat]
 
 	#TODO toag hq stuff, subtype? Hq units are only for land units
