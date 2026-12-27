@@ -12,7 +12,7 @@ The rules ship with [CWTools MD Edition](https://marketplace.visualstudio.com/it
 - Open any event, decision or focus file and wait for the first scan to finish.
 - New errors and warnings appear in the "Problems" tab (CTRL+Shift+M). This means the extension works.
 
-The extension downloads the rules at the commit it pins, so you do not need a checkout of this repository to use them.
+The extension downloads the newest rules from `master` when it starts, so you do not need a checkout of this repository to use them.
 
 ## Use your own copy of the rules
 1. Clone this repository to a folder, e.g. `D:\Git\cwtools-hoi4-config` (or unpack the zip).
@@ -45,7 +45,13 @@ When you change a rule, add a sample that fails without the change. `tests/sampl
 
 Give a new type `## unique = yes`, so that a second definition with the same name is reported (CW261). Leave it out when the game merges such definitions, as it does for on actions.
 
-A merge here does not reach installed extensions until the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves the pin.
+### Merging is releasing
+Versions of the extension after 4.2.2 follow `master` and download a merged change the next time they start. Versions 4.2.1 and 4.2.2 get it when the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves the pin.
+
+Before you merge a change to the rules:
+
+- Validate a mod and the base game's own files with the old and the new rules, using the latest released `cwtools` and `--vanilla`. The checks here have no base game, so they cannot notice rules that report script the game itself uses.
+- Wait with rules that need a newer engine until it is released. Every version that follows `master` has to be able to read them.
 
 ## Limitations
 - The checks of names that the base game can also define need the base game path. Without it they stay silent.
