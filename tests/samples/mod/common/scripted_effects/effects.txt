@@ -84,6 +84,11 @@ sample_effect_fields = {
 	add_ai_strategy = { type = building_level_target id = arms_factory target = 1 value = 5 }
 	add_ai_strategy = { type = stockpile_fuel start_below = 30 stop_above = 80 }
 	add_ai_strategy = { type = put_unit_buffers ratio = -10 states = { 1 } }
+	add_ai_strategy = {
+		type = research_weight_factor
+		id = sample_technology
+		value = 50
+	}
 	add_unit_bonus = {
 		infantry = {
 			soft_attack = 0.1
