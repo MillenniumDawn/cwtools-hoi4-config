@@ -71,6 +71,11 @@ sample_effect_fields = {
 		id = branch_sample
 		value = 10
 	}
+	add_ai_strategy = {
+		type = research_weight_factor
+		id = sample_technology
+		value = 50
+	}
 	add_unit_bonus = {
 		infantry = {
 			soft_attack = 0.1
@@ -81,6 +86,19 @@ sample_effect_fields = {
 	division_template = {
 		localization_key = sample_text
 		is_army_hq = yes
+		regiments = { }
+	}
+	division_template = {
+		name = "Sample Division"
+		allow_new_equipment = yes
+		allow_foreign_equipment = yes
+		template_counter = 100
+		ingame_set_template_counter = yes
+		regiments = { }
+	}
+	division_template = {
+		name = "Sample New Equipment Mistakes"
+		allow_new_equipmnet = yes # expect CW263
 		regiments = { }
 	}
 	generate_character = {

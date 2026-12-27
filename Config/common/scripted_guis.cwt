@@ -115,6 +115,12 @@ scripted_gui = {
 			### GUI container name, but scoped to country, use one of entry_container or this one
 			## cardinality = 0..1
 			country_scope_entry_container = value[containerWindowTypeChild]
+			### GUI container name, but scoped to state, use one of entry_container or this one
+			## cardinality = 0..1
+			state_scope_entry_container = <containerWindowType>
+			### GUI container name, but scoped to state, use one of entry_container or this one
+			## cardinality = 0..1
+			state_scope_entry_container = value[containerWindowTypeChild]
 			## cardinality = 0..1
 			### current index and value is also stored as temp variables and can be used in effects/triggers if wanted. You can rename them to another temp variables
 			index = value_set[variable]

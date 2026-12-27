@@ -5,6 +5,26 @@ equipments = {
 		picture = sample_rifle
 	}
 
+	sample_tank = {
+		is_archetype = yes
+		type = infantry
+		picture = sample_rifle
+		module_slots = { }
+		default_modules = { }
+		scaled_by_reliability = { max_strength = 0.5 }
+		module_add_stats_multiplier = { soft_attack = -0.05 }
+	}
+
+	sample_tank_mistakes = {
+		is_archetype = yes
+		type = infantry
+		picture = sample_rifle
+		module_slots = { }
+		default_modules = { }
+		scaled_by_reliability = { max_strenght = 0.5 } # expect CW263
+		module_add_stats_multiplier = { soft_atack = -0.05 } # expect CW263
+	}
+
 	sample_rifle_mistakes = {
 		is_archetype = yes
 		type = infantry
