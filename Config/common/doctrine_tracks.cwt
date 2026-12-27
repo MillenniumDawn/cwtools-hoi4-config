@@ -30,6 +30,9 @@ types = {
 doctrine_track = {
 	name = localisation
 	background = <spriteType>
+	### Frame around the track.
+	## cardinality = 0..1
+	frame = <spriteType>
 	icon = <spriteType>
 	icon_frame = <spriteType>
 	## cardinality = 0..1

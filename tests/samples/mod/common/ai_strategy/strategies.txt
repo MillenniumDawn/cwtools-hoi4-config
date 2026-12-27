@@ -12,6 +12,47 @@ sample_strategy = {
 		id = infantry
 		value = 10
 	}
+	ai_strategy = {
+		type = operative_operation
+		operation = sample_operation
+		value = 900
+		operation_target = BBB
+		state = 1
+		region = 1
+		region = 2
+		priority = 100
+	}
+	ai_strategy = {
+		type = coast_defense
+		id = 1
+		value = 100
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = arms_factory
+		target = 1
+		value = 5
+	}
+	ai_strategy = {
+		type = stockpile_fuel
+		start_below = 30
+		stop_above = 80
+	}
+	ai_strategy = {
+		type = stockpile_fuel
+		stop_above = 90
+	}
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = -10
+		states = { 1 }
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = BBB
+		target = offer_air_base_access
+		value = -5000
+	}
 }
 
 sample_strategy_mistakes = {
@@ -26,6 +67,22 @@ sample_strategy_mistakes = {
 		type = alliance
 		id = BBB
 		value = high # expect CW240
+	}
+	ai_strategy = {
+		type = coast_defense
+		id = 1
+		value = 101 # expect CW240
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = arms_factry # expect CW500
+		target = 1
+		value = 5
+	}
+	# The game reports a start_below without a stop_above
+	ai_strategy = { # expect CW242
+		type = stockpile_fuel
+		start_below = 30
 	}
 }
 

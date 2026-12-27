@@ -13,6 +13,7 @@ technologies = {
 		}
 		on_research_complete = { add_political_power = 10 }
 		categories = { infantry_weapons }
+		sample_recon = { max_strength = 0.25 max_strength_factor = 0.15 }
 		ai_will_do = { factor = 1 }
 	}
 
@@ -36,6 +37,7 @@ technologies = {
 		}
 		research_cost = cheap # expect CW240
 		start_year = 2000.5 # expect CW240
+		sample_recon = { max_strength_facto = 0.15 } # expect CW263
 		on_research_complete = { has_war = yes } # expect CW263
 	}
 

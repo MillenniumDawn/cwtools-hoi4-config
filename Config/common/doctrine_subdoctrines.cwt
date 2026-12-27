@@ -43,9 +43,15 @@ subdoctrine = {
 		## cardinality = ~1..inf
 		<doctrine_track>
 	}
+	### Whether this subdoctrine can be in several tracks at the same time. Default is no.
+	## cardinality = 0..1
+	allow_in_multiple_tracks = bool
 	name = localisation
 	description = localisation
 	icon = <spriteType>
+	### Replaces the default strip of reward icons. Frames 1 to X are the rewards, X+1 to 2X the same icons grayed out.
+	## cardinality = 0..1
+	reward_gfx = <spriteType>
 	xp_cost = int
 	xp_type = enum[experience_types]
 
