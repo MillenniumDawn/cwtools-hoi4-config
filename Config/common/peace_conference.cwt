@@ -61,7 +61,7 @@ peace_ai_desires = {
     # ROOT.FROM.FROM.FROM = state 
     # ROOT.FROM = country
     # ROOT.FROM.FROM = country
-    # FROM = country FROMFROM = country FROMFROMFROM = country
+    # FROM = country FROMFROM = country FROMFROMFROM = state
     ## replace_scope = { ROOT = country THIS = country FROM = country FROMFROM = country FROMFROMFROM = state }
     enable = {
         ## cardinality = 0..inf
@@ -112,7 +112,7 @@ peace_action_modifiers = {
         # ROOT.FROM.FROM.FROM = state 
         # ROOT.FROM = country
         # ROOT.FROM.FROM = country
-        # FROM = country FROMFROM = country FROMFROMFROM = country
+        # FROM = country FROMFROM = country FROMFROMFROM = state
         ## replace_scope = { ROOT = country THIS = country FROM = country FROMFROM = country FROMFROMFROM = state }
         enable = {
             ## cardinality = 0..inf

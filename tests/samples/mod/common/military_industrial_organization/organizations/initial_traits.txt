@@ -1,4 +1,4 @@
-# A MIO needs an initial trait, unless it includes another MIO.
+# A MIO needs an initial trait, unless it includes one and keeps it.
 
 SAM_sample_organization = {
 	initial_trait = {
@@ -8,6 +8,19 @@ SAM_sample_organization = {
 
 SAM_sample_organization_copy = {
 	include = SAM_sample_organization
+}
+
+SAM_sample_organization_copy_with_its_own_trait = {
+	include = SAM_sample_organization
+	delete_included_values = { initial_trait }
+	initial_trait = {
+		equipment_bonus = { reliability = 0.05 }
+	}
+}
+
+SAM_sample_organization_copy_without_the_trait = { # expect CW242
+	include = SAM_sample_organization
+	delete_included_values = { initial_trait }
 }
 
 SAM_sample_organization_without_a_trait = { # expect CW242

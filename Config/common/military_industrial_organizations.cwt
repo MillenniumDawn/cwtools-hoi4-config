@@ -5,6 +5,11 @@ types = {
 		subtype[has_include] = {
 			include = scalar
 		}
+		subtype[deletes_initial_trait] = {
+			delete_included_values = {
+				initial_trait
+			}
+		}
 	}
 }
 
@@ -165,6 +170,13 @@ military_industrial_organization = {
 		## cardinality = 0..1
 		initial_trait = single_alias_right[mio_initial_trait]
 	}
+	subtype[deletes_initial_trait] = {
+		### delete_included_values removed the inherited trait, so this MIO needs its own.
+		### Without one, the game crashes when the AI designs equipment with it.
+		## cardinality = 1..1
+		## severity = error
+		initial_trait = single_alias_right[mio_initial_trait]
+	}
 
 	## cardinality = 0..inf
 	trait = {
@@ -316,6 +328,8 @@ military_industrial_organization = {
 		tree_header_text
 		## cardinality = 0..1
 		ai_will_do
+		## cardinality = 0..1
+		initial_trait
 	}
 	### Use this parameter to add traits when inheriting another MIO's tree
 	## cardinality = 0..inf
