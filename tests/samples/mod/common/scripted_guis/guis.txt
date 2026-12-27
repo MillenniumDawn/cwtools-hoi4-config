@@ -8,7 +8,7 @@ scripted_gui = {
 				array = sample_array
 				entry_container = sample_entry
 			}
-			missing_grid = {
+			sample_grid_mistakes = {
 				array = missing_gui_array # expect CW298
 			}
 		}
