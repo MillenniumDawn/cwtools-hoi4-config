@@ -7,6 +7,10 @@ sample_ranges_of_a_country = {
 	has_stability < 0.6
 	has_stability < 60 # expect CW240
 	has_war_support > 60 # expect CW240
+	# The base game compares these three with numbers below zero
+	has_casualties_war_support < -0.25
+	has_convoys_war_support < -0.29
+	has_bombing_war_support < -0.2
 	has_casualties_war_support > 10 # expect CW240
 	has_convoys_war_support > 10 # expect CW240
 	has_bombing_war_support > 10 # expect CW240
@@ -23,6 +27,13 @@ sample_ranges_of_a_country = {
 	has_collaboration = { target = AAA value > 50 } # expect CW240
 	intel_level_over = { target = AAA army_intel > 0.5 airforce_intel > 0.5 }
 	intel_level_over = { target = AAA army_intel > 50 } # expect CW240
+}
+
+# The base game compares what a war costs with negative numbers
+sample_ranges_below_zero = {
+	has_casualties_war_support < -0.2
+	has_convoys_war_support < -0.2
+	has_bombing_war_support < -0.2
 }
 
 sample_ranges_of_a_state = {

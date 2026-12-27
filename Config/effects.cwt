@@ -553,8 +553,9 @@ single_alias[create_unit_division] = {
 		name_order = int
 	}
 	division_template = "value[division_template_name]"
+	### The base game goes up to 2.
 	## cardinality = 0..1
-	start_experience_factor = float[0..1]
+	start_experience_factor = float[0..inf]
 	## cardinality = 0..1
 	start_equipment_factor = float[0..1]
 	## cardinality = 0..1
@@ -563,6 +564,8 @@ single_alias[create_unit_division] = {
 	force_equipment_variants = {
 		## cardinality = ~1..inf
 		<equipment.regular_equip> = {
+			### Many divisions of the base game only have a `creator`.
+			## cardinality = 0..1
 			owner = enum[country_tags]
 			## cardinality = 0..1
 			creator = enum[country_tags]

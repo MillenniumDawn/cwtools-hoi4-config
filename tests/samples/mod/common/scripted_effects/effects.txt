@@ -97,6 +97,8 @@ sample_effect_fields = {
 			legacy_id = 1
 			visible = { NOT = { tag = AAA } }
 		}
+		# The game completes it to GFX_idea_sample_advisor_western_european_2d
+		portraits = { army = { small = GFX_idea_sample_advisor } }
 	}
 	# The project can be a scope keyword as well as a variable
 	complete_special_project = { project = PREV show_modifiers = no }
