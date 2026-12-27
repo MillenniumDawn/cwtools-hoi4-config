@@ -211,128 +211,127 @@ faction_goal = {
 				}
 			}
 		}
+	}
+
+	## cardinality = 0..1
+	ratio_progress = {
 
 		## cardinality = 0..1
-		ratio_progress = {
+		scale = {
+			## cardinality = ~1..inf
+			alias_name[modifier] = alias_match_left[modifier]
+		}
 
-			## cardinality = 0..1
-			scale = {
-				## cardinality = ~1..inf
-				alias_name[modifier] = alias_match_left[modifier]
-			}
+		### Scaled upwards as you approach 0% fulfillment
+		## cardinality = 0..1
+		reversed = {
+			## cardinality = ~1..inf
+			alias_name[modifier] = alias_match_left[modifier]
+		}
 
-			### Scaled upwards as you approach 0% fulfillment
-			## cardinality = 0..1
-			reversed = {
-				## cardinality = ~1..inf
-				alias_name[modifier] = alias_match_left[modifier]
-			}
+		# Is an extended version of progress
+		# The current progress value of a continuous goal is defined as the size of "completed_amount_collection"
+		# divided by the size of "completed_amount_collection"
+		#
+		# NOTE scripted collections are defined in "common/collections"
+		#
+		# For example:
+		#    total_amount_collection = game:all_countries # all countries in the game
+		#    completed_amount_collection = democratic_countries # countries with democratic government
+		#
+		# In the example above, the progress is defined as a ratio between the number of democratic countries in the world
+		# and the total number of countries in the world, the progress will be 100% if all countries become democratic and
+		# it will be 0% if none of the countries is democratic.
+		#
+		# For both collections: SCOPE = faction leader: COUNTRY
+		#
+		## cardinality = 0..1
+		total_amount_collection = collection:<collection>
+		## cardinality = 0..1
+		total_amount_collection = enum[built_in_collections]
+		## cardinality = 0..1
+		total_amount_collection = single_alias_right[anonymous_collection]
+		## cardinality = 0..1
+		completed_amount_collection = collection:<collection>
+		## cardinality = 0..1
+		completed_amount_collection = enum[built_in_collections]
+		## cardinality = 0..1
+		completed_amount_collection = single_alias_right[anonymous_collection]
+		## cardinality = 0..1
+		completed_amount_custom_tooltip = localisation
+		## cardinality = 0..1
+		total_amount_custom_tooltip = localisation
 
-			# Is an extended version of progress
-			# The current progress value of a continuous goal is defined as the size of "completed_amount_collection"
-			# divided by the size of "completed_amount_collection"
-			#
-			# NOTE scripted collections are defined in "common/collections"
-			#
-			# For example:
-			#    total_amount_collection = game:all_countries # all countries in the game
-			#    completed_amount_collection = democratic_countries # countries with democratic government
-			#
-			# In the example above, the progress is defined as a ratio between the number of democratic countries in the world
-			# and the total number of countries in the world, the progress will be 100% if all countries become democratic and
-			# it will be 0% if none of the countries is democratic.
-			#
-			# For both collections: SCOPE = faction leader: COUNTRY
-			#
-			## cardinality = 0..1
-			total_amount_collection = collection:<collection>
-			## cardinality = 0..1
-			total_amount_collection = enum[built_in_collections]
-			## cardinality = 0..1
-			total_amount_collection = single_alias_right[anonymous_collection]
-			## cardinality = 0..1
-			completed_amount_collection = collection:<collection>
-			## cardinality = 0..1
-			completed_amount_collection = enum[built_in_collections]
-			## cardinality = 0..1
-			completed_amount_collection = single_alias_right[anonymous_collection]
-			## cardinality = 0..1
-			completed_amount_custom_tooltip = localisation
-			## cardinality = 0..1
-			total_amount_custom_tooltip = localisation
+		
+		# Alternatively, both total amount and completed amount can be fixed values or variables:
+		## cardinality = 0..1
+		total_amount = variable_field
+		## cardinality = 0..1
+		completed_amount = variable_field
 
-			
-			# Alternatively, both total amount and completed amount can be fixed values or variables:
-			## cardinality = 0..1
-			total_amount = variable_field
-			## cardinality = 0..1
-			completed_amount = variable_field
+		#TODO MAKE MUTUALLY EXCLUSIVE
+		
+		# NOTE
+		#  - 'total_amount' and 'total_amount_collection' are mutially exclusive!
+		#  - 'completed_amount' and 'completed_amount_collection' are mutially exclusive!
 
-			#TODO MAKE MUTUALLY EXCLUSIVE
-			
-			# NOTE
-			#  - 'total_amount' and 'total_amount_collection' are mutially exclusive!
-			#  - 'completed_amount' and 'completed_amount_collection' are mutially exclusive!
-
-			#Optional - defines how the ratio calculated above is mapped to the goal progress
-			#
-			# For example:
-			#
-			#    range = { max = 0.75 }
-			#
-			# Means that the goal progress is set to 100% when the ratio is equal to 0.75 or more
-			#
-			# Another example:
-			#
-			#    range = { min = 0.1 max = 0.8 }
-			#
-			# Means that:
-			#  - the goal progress is set to 0% when the ratio is less or equal to 0.1
-			#  - the goal progress is set to 100% when the ratio is more or equal to 0.8
-			#
-			# NOTES:
-			#  - both min and max are optional, by default min = 0, max = 1
-			#  - min can actually be greater than max, in which case the progress will increase as the ratio decreases and vice versa
-			#
+		#Optional - defines how the ratio calculated above is mapped to the goal progress
+		#
+		# For example:
+		#
+		#    range = { max = 0.75 }
+		#
+		# Means that the goal progress is set to 100% when the ratio is equal to 0.75 or more
+		#
+		# Another example:
+		#
+		#    range = { min = 0.1 max = 0.8 }
+		#
+		# Means that:
+		#  - the goal progress is set to 0% when the ratio is less or equal to 0.1
+		#  - the goal progress is set to 100% when the ratio is more or equal to 0.8
+		#
+		# NOTES:
+		#  - both min and max are optional, by default min = 0, max = 1
+		#  - min can actually be greater than max, in which case the progress will increase as the ratio decreases and vice versa
+		#
+		## cardinality = 0..1
+		range = {
 			## cardinality = 0..1
-			range = {
+			min = float
+			## cardinality = 0..1
+			max = float
+		}
+		
+		## cardinality = 0..1
+		progress_sections = {
+		#  this can hold as many sections as you want and works dynamically
+		#  so you would create a new section by doing:
+		#  	SectionNameLoc = {
+		#  	Min = The start of the section ex 0.1 means that once 10% has been hit this section is active
+		#  	Max = the end of the section ex. 0.5 means that once 50% has been passed we have leave this section 
+		#  	So if Section1 has Max 0.5 and Section2 Min 0.5 both will be active
+		#	
+		#	Modifier = this holds a modifier that is applied when this section is in effect
+		#	Rule = This holds a new rule that is applied when this section is in effect
+		#	on_activate = is disabled for faction goals
+		#   on_deactivate = is disabled for faction goals
+		#	}
+		# 
+			## cardinality = ~1..inf
+			scalar = {
 				## cardinality = 0..1
 				min = float
 				## cardinality = 0..1
 				max = float
-			}
 			
-			## cardinality = 0..1
-			progress_sections = {
-			#  this can hold as many sections as you want and works dynamically
-			#  so you would create a new section by doing:
-			#  	SectionNameLoc = {
-			#  	Min = The start of the section ex 0.1 means that once 10% has been hit this section is active
-			#  	Max = the end of the section ex. 0.5 means that once 50% has been passed we have leave this section 
-			#  	So if Section1 has Max 0.5 and Section2 Min 0.5 both will be active
-			#	
-			#	Modifier = this holds a modifier that is applied when this section is in effect
-			#	Rule = This holds a new rule that is applied when this section is in effect
-			#	on_activate = is disabled for faction goals
-			#   on_deactivate = is disabled for faction goals
-			#	}
-			# 
-				## cardinality = ~1..inf
-				scalar = {
-					## cardinality = 0..1
-					min = float
-					## cardinality = 0..1
-					max = float
-				
-					## cardinality = 0..1
-					## replace_scope = { ROOT = country }
-					modifier = {
-						alias_name[modifier] = alias_match_left[modifier]
-					}
+				## cardinality = 0..1
+				## replace_scope = { ROOT = country }
+				modifier = {
+					alias_name[modifier] = alias_match_left[modifier]
 				}
 			}
 		}
-
 	}
 }
 

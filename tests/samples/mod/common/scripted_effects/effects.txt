@@ -82,6 +82,19 @@ sample_effect_fields = {
 		is_army_hq = yes
 		regiments = { }
 	}
+	division_template = {
+		name = "Sample Division"
+		allow_new_equipment = yes
+		allow_foreign_equipment = yes
+		template_counter = 100
+		ingame_set_template_counter = yes
+		regiments = { }
+	}
+	division_template = {
+		name = "Sample New Equipment Mistakes"
+		allow_new_equipmnet = yes # expect CW263
+		regiments = { }
+	}
 	generate_character = {
 		token_base = sample_generated
 		name = sample_text

@@ -1,0 +1,35 @@
+sample_goal = {
+	name = sample_text
+	description = sample_text
+	category = medium_term
+	group = FOCUS_FILTER_POLITICAL
+	ratio_progress = {
+		total_amount = 10
+		completed_amount = 5
+		range = { max = 0.75 }
+	}
+	auto_complete = yes
+	complete_effect = { add_political_power = 10 }
+}
+
+sample_goal_manifest = {
+	name = sample_text
+	description = sample_text
+	is_manifest = yes
+	ratio_progress = {
+		total_amount = 10
+		completed_amount = 5
+	}
+}
+
+sample_goal_mistakes = {
+	name = sample_text
+	description = sample_text
+	category = medium_term
+	group = FOCUS_FILTER_POLITICAL
+	ratio_progress = {
+		total_amuont = 10 # expect CW263
+		completed_amount = 5
+	}
+	complete_effect = { add_political_power = 10 }
+}
