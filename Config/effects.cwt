@@ -3636,7 +3636,7 @@ alias[effect:add_ai_strategy] = {
 ### Adds strategy entry to country AI.
 ## scope = country
 alias[effect:add_ai_strategy] = {
-	type = research_tech
+	type = enum[research_strats]
 	id = <technology>
 	id = int
 	value = int
