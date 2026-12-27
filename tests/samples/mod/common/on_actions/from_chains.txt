@@ -23,4 +23,11 @@ on_actions = {
 			FROM = { add_resistance = 5 } # expect CW105
 		}
 	}
+	# FROM is the host.
+	on_government_exiled = {
+		effect = {
+			FROM = { add_political_power = 5 }
+			FROM = { add_resistance = 5 } # expect CW105
+		}
+	}
 }

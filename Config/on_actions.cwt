@@ -871,7 +871,7 @@ on_action = {
 
 	### Trigger the following commands whenever a country becomes a government in exile. ROOT is the government in exile, FROM is the country that is hosting the government in exile.
 	## cardinality = 0..inf
-	## replace_scope = { THIS = country ROOT = country }
+	## replace_scope = { THIS = country ROOT = country FROM = country }
 	on_government_exiled = single_alias_right[country_event_effect]
 
 	### Trigger the following commands whenever a country that is hosting a government in exile has capitulated.

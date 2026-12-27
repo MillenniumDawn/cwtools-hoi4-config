@@ -2,8 +2,20 @@ types = {
 	## unique = yes
 	type[military_industrial_organization] = {
 		path = "game/common/military_industrial_organization/organizations"
-		subtype[has_include] = {
+		subtype[deletes_initial_trait] = {
+			delete_included_values = {
+				initial_trait
+			}
+		}
+		## only_if_not = { deletes_initial_trait }
+		subtype[can_lack_initial_trait] = {
 			include = scalar
+		}
+		# No country gets one of these. Others include it.
+		subtype[can_lack_initial_trait] = {
+			allowed = {
+				always = no
+			}
 		}
 	}
 }
@@ -152,16 +164,17 @@ military_industrial_organization = {
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
 	}
 
-	subtype[!has_include] = {
+	subtype[!can_lack_initial_trait] = {
 		### The trait the MIO has from the start, besides the ones in its tree. Its bonuses apply directly.
 		### The game crashes when the AI designs equipment with a MIO that has none.
+		### A MIO that removes the inherited one with delete_included_values needs its own.
 		## cardinality = 1..1
 		## severity = error
 		initial_trait = single_alias_right[mio_initial_trait]
 	}
-	subtype[has_include] = {
+	subtype[can_lack_initial_trait] = {
 		### The trait the MIO has from the start, besides the ones in its tree. Its bonuses apply directly.
-		### If you leave it out, it is the one of the included MIO.
+		### If you leave it out, it is the one of the included MIO. A MIO that is never allowed needs none.
 		## cardinality = 0..1
 		initial_trait = single_alias_right[mio_initial_trait]
 	}
@@ -316,6 +329,8 @@ military_industrial_organization = {
 		tree_header_text
 		## cardinality = 0..1
 		ai_will_do
+		## cardinality = 0..1
+		initial_trait
 	}
 	### Use this parameter to add traits when inheriting another MIO's tree
 	## cardinality = 0..inf
