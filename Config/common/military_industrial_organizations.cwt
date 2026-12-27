@@ -2,13 +2,14 @@ types = {
 	## unique = yes
 	type[military_industrial_organization] = {
 		path = "game/common/military_industrial_organization/organizations"
-		subtype[has_include] = {
-			include = scalar
-		}
 		subtype[deletes_initial_trait] = {
 			delete_included_values = {
 				initial_trait
 			}
+		}
+		## only_if_not = { deletes_initial_trait }
+		subtype[inherits_initial_trait] = {
+			include = scalar
 		}
 	}
 }
@@ -157,24 +158,18 @@ military_industrial_organization = {
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
 	}
 
-	subtype[!has_include] = {
+	subtype[!inherits_initial_trait] = {
 		### The trait the MIO has from the start, besides the ones in its tree. Its bonuses apply directly.
 		### The game crashes when the AI designs equipment with a MIO that has none.
+		### A MIO that removes the inherited one with delete_included_values needs its own.
 		## cardinality = 1..1
 		## severity = error
 		initial_trait = single_alias_right[mio_initial_trait]
 	}
-	subtype[has_include] = {
+	subtype[inherits_initial_trait] = {
 		### The trait the MIO has from the start, besides the ones in its tree. Its bonuses apply directly.
 		### If you leave it out, it is the one of the included MIO.
 		## cardinality = 0..1
-		initial_trait = single_alias_right[mio_initial_trait]
-	}
-	subtype[deletes_initial_trait] = {
-		### delete_included_values removed the inherited trait, so this MIO needs its own.
-		### Without one, the game crashes when the AI designs equipment with it.
-		## cardinality = 1..1
-		## severity = error
 		initial_trait = single_alias_right[mio_initial_trait]
 	}
 
