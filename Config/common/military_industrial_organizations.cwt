@@ -569,33 +569,33 @@ military_industrial_organization = {
 			## cardinality = 0..1
 			icon
 			## cardinality = 0..1
-			allowed
+			special_trait_background
+			## cardinality = 0..1
+			parent
+			## cardinality = 0..1
+			any_parent
+			## cardinality = 0..1
+			all_parents
+			## cardinality = 0..1
+			mutually_exclusive
 			## cardinality = 0..1
 			visible
 			## cardinality = 0..1
 			available
 			## cardinality = 0..1
-			equipment_type
+			on_complete
 			## cardinality = 0..1
-			research_categories
+			limit_to_equipment_type
 			## cardinality = 0..1
-			on_design_team_assigned_to_tech
+			equipment_bonus
 			## cardinality = 0..1
-			on_design_team_assigned_to_variant
+			production_bonus
 			## cardinality = 0..1
-			on_industrial_manufacturer_assigned
+			organization_modifier
 			## cardinality = 0..1
-			on_tech_research_cancelled
+			position
 			## cardinality = 0..1
-			on_tech_research_completed
-			## cardinality = 0..1
-			on_industrial_manufacturer_unassigned
-			## cardinality = 0..1
-			research_bonus
-			## cardinality = 0..1
-			task_capacity
-			## cardinality = 0..1
-			tree_header_text
+			relative_position_id
 			## cardinality = 0..1
 			ai_will_do
 		}

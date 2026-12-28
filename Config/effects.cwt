@@ -3658,7 +3658,8 @@ alias[effect:add_ai_strategy] = {
 ## scope = country
 alias[effect:add_ai_strategy] = {
 	type = put_unit_buffers
-	ratio = float[0..inf]
+	### A share of the armies of the country. The base game takes armies out of an area with a negative one.
+	ratio = float
 	## cardinality = 0..1
 	order_id = int
 	## cardinality = 0..1
@@ -3799,6 +3800,15 @@ alias[effect:add_ai_strategy] = {
 	value = int
 	operation_target = scope[country]
 	operation_target = variable_field
+	### The AI prefers these states for a targeted operation, if they are valid targets.
+	## cardinality = 0..inf
+	state = <state>
+	### The AI prefers these strategic regions for a targeted operation, if they are valid targets.
+	## cardinality = 0..inf
+	region = <strategic_region>
+	### The AI takes the states and regions of the strategy with the highest priority.
+	## cardinality = 0..1
+	priority = int
 }
 
 ### Adds strategy entry to country AI.
@@ -3900,6 +3910,36 @@ alias[effect:add_ai_strategy] = {
 	target_country = scope[country]
 	id = <strategic_region>
 	value = int[0..100]
+}
+
+### Adds strategy entry to country AI.
+## scope = country
+alias[effect:add_ai_strategy] = {
+	type = coast_defense
+	id = <strategic_region>
+	value = int[0..100]
+}
+
+### Adds strategy entry to country AI.
+## scope = country
+alias[effect:add_ai_strategy] = {
+	type = building_level_target
+	id = <building>
+	### A state for a state building, a province for a provincial one.
+	target = int
+	### The level to build up to. The values of active strategies for the same building and target are added together.
+	value = int
+}
+
+### Adds strategy entry to country AI.
+## scope = country
+alias[effect:add_ai_strategy] = {
+	type = stockpile_fuel
+	### The AI starts to save fuel below this percentage of the fuel it wants. Has to be lower than stop_above.
+	## cardinality = 0..1
+	start_below = float[0..100]
+	### The AI saves fuel until it has this percentage of the fuel it wants.
+	stop_above = float[0..100]
 }
 
 

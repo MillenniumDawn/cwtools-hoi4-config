@@ -43,9 +43,15 @@ subdoctrine = {
 		## cardinality = ~1..inf
 		<doctrine_track>
 	}
+	### Whether this subdoctrine can be in several tracks at the same time. Default is no.
+	## cardinality = 0..1
+	allow_in_multiple_tracks = bool
 	name = localisation
 	description = localisation
 	icon = <spriteType>
+	### Replaces the default strip of reward icons. Frames 1 to X are the rewards, X+1 to 2X the same icons grayed out.
+	## cardinality = 0..1
+	reward_gfx = <spriteType>
 	xp_cost = int
 	xp_type = enum[experience_types]
 
@@ -110,6 +116,8 @@ subdoctrine = {
 	### Add unit stat bonuses - unit categories
 	## cardinality = 0..inf
 	enum[unit_category] = {
+		## cardinality = 0..1
+		max_strength_factor = float
 		## cardinality = 0..inf
 		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
@@ -120,6 +128,8 @@ subdoctrine = {
 	### Add unit stat bonuses - units
 	## cardinality = 0..inf
 	<unit> = {
+		## cardinality = 0..1
+		max_strength_factor = float
 		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 		alias_name[air_stat] = alias_match_left[air_stat]
@@ -187,6 +197,8 @@ subdoctrine = {
 			### Add unit stat bonuses - unit categories
 			## cardinality = 0..inf
 			enum[unit_category] = {
+				## cardinality = 0..1
+				max_strength_factor = float
 				## cardinality = 0..inf
 				alias_name[unit_stat] = alias_match_left[unit_stat]
 				alias_name[naval_stat] = alias_match_left[naval_stat]
@@ -199,6 +211,8 @@ subdoctrine = {
 			### Add unit stat bonuses - units
 			## cardinality = 0..inf
 			<unit> = {
+				## cardinality = 0..1
+				max_strength_factor = float
 				alias_name[unit_stat] = alias_match_left[unit_stat]
 				alias_name[naval_stat] = alias_match_left[naval_stat]
 				alias_name[air_stat] = alias_match_left[air_stat]

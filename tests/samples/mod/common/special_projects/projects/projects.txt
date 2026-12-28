@@ -1,5 +1,13 @@
 sample_project = {
 	specialization = specialization_land
+	# The scope is the country
+	breakthrough_cost = {
+		specialization_land = {
+			base = 1
+			modifier = { add = -1 has_tech = sample_technology }
+			modifier = { add = -1 is_core_of = AAA } # expect CW104
+		}
+	}
 	project_output = {
 		enable_equipments = {
 			infantry_equipment

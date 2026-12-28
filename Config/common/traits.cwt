@@ -304,6 +304,8 @@ scientist_trait = {
 	# if icon provided, use GFX_icon
 	# else use key GFX_my_scientist_trait_token
 	
+	### Whether a scientist you recruit can get the trait. ROOT, FROM and PREV are the country.
+	## replace_scope = { this = any root = country from = country prev = country }
 	## cardinality = 0..1
 	available = {
 		## cardinality = 0..inf

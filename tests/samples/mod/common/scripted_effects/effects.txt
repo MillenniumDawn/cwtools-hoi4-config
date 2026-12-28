@@ -72,6 +72,19 @@ sample_effect_fields = {
 		value = 10
 	}
 	add_ai_strategy = {
+		type = operative_operation
+		operation = sample_operation
+		value = 900
+		operation_target = BBB
+		state = 1
+		region = 1
+		priority = 100
+	}
+	add_ai_strategy = { type = coast_defense id = 1 value = 100 }
+	add_ai_strategy = { type = building_level_target id = arms_factory target = 1 value = 5 }
+	add_ai_strategy = { type = stockpile_fuel start_below = 30 stop_above = 80 }
+	add_ai_strategy = { type = put_unit_buffers ratio = -10 states = { 1 } }
+	add_ai_strategy = {
 		type = research_weight_factor
 		id = sample_technology
 		value = 50

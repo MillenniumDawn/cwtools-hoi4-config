@@ -111,6 +111,8 @@ grand_doctrine = {
 	### Add unit stat bonuses - unit categories
 	## cardinality = 0..inf
 	enum[unit_category] = {
+		## cardinality = 0..1
+		max_strength_factor = float
 		## cardinality = 0..inf
 		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
@@ -121,6 +123,8 @@ grand_doctrine = {
 	### Add unit stat bonuses - units
 	## cardinality = 0..inf
 	<unit> = {
+		## cardinality = 0..1
+		max_strength_factor = float
 		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 		alias_name[air_stat] = alias_match_left[air_stat]
@@ -184,6 +188,8 @@ grand_doctrine = {
 			### Add unit stat bonuses - unit categories
 			## cardinality = 0..inf
 			enum[unit_category] = {
+				## cardinality = 0..1
+				max_strength_factor = float
 				## cardinality = 0..inf
 				alias_name[unit_stat] = alias_match_left[unit_stat]
 				alias_name[naval_stat] = alias_match_left[naval_stat]
@@ -194,6 +200,8 @@ grand_doctrine = {
 			### Add unit stat bonuses - units
 			## cardinality = 0..inf
 			<unit> = {
+				## cardinality = 0..1
+				max_strength_factor = float
 				alias_name[unit_stat] = alias_match_left[unit_stat]
 				alias_name[naval_stat] = alias_match_left[naval_stat]
 				alias_name[air_stat] = alias_match_left[air_stat]

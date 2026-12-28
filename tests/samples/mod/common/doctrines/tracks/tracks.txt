@@ -1,0 +1,17 @@
+sample_mod_track = {
+	name = sample_text
+	background = GFX_sample
+	frame = GFX_sample
+	icon = GFX_sample
+	icon_frame = GFX_sample
+	mastery = { multiplier = 2.0 }
+}
+
+sample_mod_track_mistakes = {
+	name = sample_text
+	background = GFX_sample
+	frame = GFX_sampel # expect CW500
+	icon = GFX_sample
+	icon_frame = GFX_sample
+	mastery = { multiplier = 2.0 }
+}

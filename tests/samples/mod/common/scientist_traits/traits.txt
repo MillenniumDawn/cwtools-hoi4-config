@@ -1,9 +1,11 @@
 sample_scientist_trait = {
 	icon = GFX_sample
 	modifier = { special_project_speed_factor = 0.1 }
+	available = { ROOT = { has_tech = sample_technology } }
 }
 
 sample_scientist_trait_mistakes = {
+	available = { ROOT = { is_core_of = AAA } } # expect CW104
 	icon = GFX_missing # expect CW500
 	modifier = { special_project_sped_factor = 0.1 } # expect CW263
 	modifir = { special_project_speed_factor = 0.1 } # expect CW262

@@ -1,0 +1,81 @@
+types = {
+	sample_raid = {
+		category = sample_raid_category
+		command_power = 40
+		arrow = { type = naval }
+		unit_model = {
+			equipment = infantry
+			start_offset = 15
+			scale = 0.5
+		}
+		days_to_prepare = 30
+		show_target = { has_war = yes }
+		available = { has_war = yes }
+		target_type = { state = { is_coastal = yes } }
+		starting_point = { types = { naval_base } }
+		success_levels = {
+			failure = { }
+			limited_success = { }
+			success = { }
+			critical_success = { }
+		}
+		success_factors = {
+			success = {
+				base = 0.5
+				prep_time = {
+					start_reference = 0.6
+					start_weight = -0.3
+					weight = 0
+				}
+				# Without a reference it is 1
+				sample_factor = {
+					formula = { base = 1 }
+					weight = 0.1
+					can_actor_affect = yes
+					can_target_affect = no
+				}
+				sample_factor_with_a_start = {
+					formula = { base = 1 }
+					weight = -0.4
+					start_weight = 0.4
+					start_reference = 5
+					reference = 20
+					can_actor_affect = yes
+					can_target_affect = no
+				}
+			}
+		}
+	}
+
+	sample_raid_mistakes = {
+		category = sample_raid_category
+		command_power = 40
+		arrow = { type = naval }
+		unit_model = {
+			start_offset = far # expect CW240
+		}
+		days_to_prepare = 30
+		show_target = { has_war = yes }
+		available = { has_war = yes }
+		target_type = { state = { is_coastal = yes } }
+		starting_point = { types = { naval_base } }
+		success_levels = {
+			failure = { }
+			limited_success = { }
+			success = { }
+			critical_success = { }
+		}
+		success_factors = {
+			success = {
+				base = 0.5
+				sample_factor_mistakes = {
+					formula = { base = 1 }
+					weight = 0.1
+					start_weigth = 0.4 # expect CW263
+					can_actor_affect = yes
+					can_target_affect = no
+				}
+			}
+		}
+	}
+}

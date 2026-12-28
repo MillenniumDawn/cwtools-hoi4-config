@@ -38,6 +38,8 @@ ideas = {
 			picture = GFX_idea_sample_navy # expect CW500
 			removal_cost = cheap # expect CW240
 			remuval_cost = -1 # expect CW263
+			# The game takes this stat for a unit only
+			equipment_bonus = { infantry_equipment = { max_strength_factor = 0.1 } } # expect CW263
 			allowed = { add_political_power = 10 } # expect CW263
 			modifier = {
 				stability_facto = 0.05 # expect CW263

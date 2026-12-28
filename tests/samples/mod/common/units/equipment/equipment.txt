@@ -31,6 +31,21 @@ equipments = {
 		picture = sample_rifle_medium # expect CW500
 	}
 
+	sample_light_tank = {
+		archetype = light_tank_chassis
+		module_slots = inherit
+		module_count_limit = { module = empty count < 2 title = sample_text }
+		module_count_limit = { module = any count > 1 }
+		module_count_limit = { category = any count = any }
+	}
+
+	sample_light_tank_mistakes = {
+		archetype = light_tank_chassis
+		module_slots = inherit
+		module_count_limit = { category = any count = all } # expect CW240
+		module_count_limit = { module = any count = 1 titel = sample_text } # expect CW263
+	}
+
 	sample_rifle_twice = { is_archetype = yes type = infantry picture = sample_rifle } # expect CW261
 	sample_rifle_twice = { is_archetype = yes type = infantry picture = sample_rifle } # expect CW261
 }

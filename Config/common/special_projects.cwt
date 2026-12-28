@@ -106,7 +106,7 @@ special_project = {
 		## cardinality = 0..inf
 		<specialization> = {
 			base = int
-			## replace_scope = { ROOT = country this = project from = country}
+			## replace_scope = { ROOT = country this = country from = country}
 			## cardinality = ~1..inf
 			modifier = single_alias_right[ai_modifier_trigger_clause]
 		}
@@ -402,7 +402,11 @@ single_alias[sp_proto_reward] = {
 
 specialization = {
 	## cardinality = 0..1
+	icon = <spriteType>
+	## cardinality = 0..1
 	blueprint_image = <spriteType>
+	### Grey if you leave it out.
+	## cardinality = 0..1
 	color = {
 		## cardinality = 3..3
 		int

@@ -4,10 +4,22 @@ SAM_sample_organization = {
 	initial_trait = {
 		equipment_bonus = { reliability = 0.05 }
 	}
+	trait = {
+		token = sample_mio_trait
+		position = { x = 0 y = 0 }
+	}
 }
 
 SAM_sample_organization_copy = {
 	include = SAM_sample_organization
+	override_trait = {
+		token = sample_mio_trait
+		delete_included_values = {
+			equipment_bonus
+			relative_position_id
+			task_capacity # expect CW264
+		}
+	}
 }
 
 SAM_sample_organization_copy_with_its_own_trait = {

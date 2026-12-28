@@ -1,8 +1,10 @@
 sample_subdoctrine = {
 	track = sample_track
+	allow_in_multiple_tracks = yes
 	name = sample_text
 	description = sample_text
 	icon = GFX_sample
+	reward_gfx = GFX_sample
 	xp_cost = 100
 	xp_type = army
 	rewards = {
@@ -16,9 +18,11 @@ sample_subdoctrine = {
 
 sample_subdoctrine_mistakes = {
 	track = missing_track # expect CW500
+	allow_in_multiple_tracks = 2 # expect CW240
 	name = sample_text
 	description = sample_text
 	icon = GFX_sample
+	reward_gfx = GFX_sampel # expect CW500
 	xp_cost = cheap # expect CW240
 	xp_type = armi # expect CW240
 	rewards = {

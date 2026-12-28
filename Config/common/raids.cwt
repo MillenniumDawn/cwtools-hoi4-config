@@ -64,6 +64,9 @@ raid = {
         equipment = enum[equipment_category]
         ## cardinality = 0..1
         entity = <entity>
+        ### Moves the start of the unit by this amount, so that a convoy starts in the sea and not on the shore.
+        ## cardinality = 0..1
+        start_offset = float
         ## cardinality = 0..1
         scale = float # scale of the entity, is also multiplied by the global RAID_UNIT_ENTITY_BASE_SCALE define
     }
@@ -450,7 +453,12 @@ single_alias[raid_factors] = {
 			alias_name[modifier_rule] = alias_match_left[modifier_rule]
         }
         weight = float
+        ## cardinality = 0..1
         reference = float
+        ## cardinality = 0..1
+        start_weight = float
+        ## cardinality = 0..1
+        start_reference = float
         can_actor_affect = bool # If true, this modifier will be included in the list of measures the actor country can take to increase the success chance of the raid
         can_target_affect = bool # If true, this modifier will be included in the list of countermeasures the target country can take to decreases the success chance of the raid
     }
