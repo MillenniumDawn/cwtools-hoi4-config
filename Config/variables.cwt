@@ -156,9 +156,6 @@ values = {
 		air_intel@enum[country_scope_enum]
 		air_intel@enum[country_tags]
 
-		### KR-specific variable to manage tag ambition areas
-		ambition_area_enum[country_tags]
-
 		### Army experience of a country.
 		army_experience
 
@@ -1048,11 +1045,6 @@ values = {
 
 		### Variable to access current air chief
 		air_chief
-
-		# KR-specific variables
-		is_in_coalition_with_@token:<ideology>
-		preparing_for_war_with_scope[country]
-		preparing_for_war_with_enum[country_tags]
 
 		# ========================
 		# MIO VARIABLES
