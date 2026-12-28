@@ -14,7 +14,12 @@ CONFIG = Path("Config")
 
 # Names the documentation lists that need no rule. A name matches any entry it contains.
 IGNORED = {
-    "effects": ["career_profile_step_missiolini", "reseed_division_commander"],
+    "effects": [
+        "career_profile_step_missiolini",
+        "reseed_division_commander",
+        # Listed with an empty description, and no base-game file calls it.
+        "store_ref",
+    ],
     "triggers": [
         "career_profile",
         "building_count_trigger",

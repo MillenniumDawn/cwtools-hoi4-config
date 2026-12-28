@@ -60,6 +60,17 @@ jobs:
       - name: Check the sample mod
         run: python3 tests/test_samples.py
 
+      - name: Check out the game documentation
+        # resources/documentation is the game's documentation folder, copied into the mod.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MillenniumDawn/Millennium-Dawn
+          path: game-documentation
+          filter: blob:none
+          sparse-checkout: resources/documentation
+          persist-credentials: false
+          show-progress: false
+
       - name: Compare the rules with the script documentation
         run: |
           failed=0
