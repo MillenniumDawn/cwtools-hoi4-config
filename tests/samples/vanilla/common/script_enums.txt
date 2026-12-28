@@ -1,5 +1,7 @@
 script_enum_equipment_category = {
 	infantry
+	screen_ship
+	support_ship
 }
 script_enum_advisor_slot_type = {
 	political_advisor

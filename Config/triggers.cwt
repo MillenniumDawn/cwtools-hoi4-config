@@ -369,7 +369,7 @@ alias[trigger:ships_in_area] = {
 	## cardinality = 0..1
 	type = <unit.ship_unit>
 	## cardinality = 0..1
-	type = enum[ship_units]
+	type = enum[equipment_category]
 	area = <strategic_region>
 	size = int
 }
@@ -391,7 +391,7 @@ alias[trigger:has_army_size] = {
 alias[trigger:has_navy_size] = {
 	size = float
 	## cardinality = 0..1
-	type = enum[ship_units]
+	type = enum[equipment_category]
 	## cardinality = 0..1
 	unit = <unit.ship_unit>
 	## cardinality = 0..1
@@ -837,7 +837,7 @@ alias[trigger:ships_in_state_ports] = {
 	state = <state>
 	size = float
 	## cardinality = 0..1
-	type = enum[ship_units]
+	type = enum[equipment_category]
 }
 
 ### Check if country is a major.
