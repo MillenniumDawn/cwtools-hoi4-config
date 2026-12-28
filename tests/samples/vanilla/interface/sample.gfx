@@ -27,6 +27,10 @@ spriteTypes = {
 		name = "GFX_idea_sample_advisor_western_european_2d"
 		texturefile = "gfx/interface/ideas/sample_advisor.dds"
 	}
+	spriteType = {
+		name = "GFX_FOCUS_FILTER_POLITICAL"
+		texturefile = "gfx/interface/sample.dds"
+	}
 }
 
 # The core.gfx of the game has sprites in here as well

@@ -1,0 +1,27 @@
+# FROM is the target country. FROM.FROM is the state because selection_target is set.
+sample_operation = {
+	icon = GFX_sample
+	map_icon = GFX_sample
+	name = sample_text
+	desc = sample_text
+	days = 30
+	network_strength = 30
+	operatives = 1
+	phases = { sample_phase = { base = 1 } }
+	selection_target = { targets = { ROOT } }
+	outcome_potential = {
+		execute_operation_coordinated_strike = { amount = 1 }
+		add_political_power = 5 # expect CW105
+		FROM = { add_political_power = 5 }
+		FROM.FROM = { add_resistance = 5 }
+		FROM.FROM = { add_political_power = 5 } # expect CW105
+	}
+	outcome_execute = {
+		FROM = { add_resistance = 5 } # expect CW105
+		FROM.FROM = { add_resistance = 5 }
+	}
+	outcome_extra_execute = {
+		FROM = { add_resistance = 5 } # expect CW105
+		FROM.FROM = { add_resistance = 5 }
+	}
+}

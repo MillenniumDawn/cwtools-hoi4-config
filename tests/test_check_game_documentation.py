@@ -144,13 +144,17 @@ def modifier_entries(text):
     for title, body in sections(text, 2):
         number = re.search(r"^\* Number with (\d+) decimal places$", body, re.MULTILINE)
         boolean = re.search(r"^\* Boolean$", body, re.MULTILINE)
-        if not number and not boolean:
+        if boolean:
+            decimals = None
+        elif number:
+            decimals = int(number.group(1))
+        else:
             continue
         members = field(body, "**Modified types**")
         entries[title].append(
             {
                 "type": "bool" if boolean else "number",
-                "decimals": None if boolean else int(number.group(1)),
+                "decimals": decimals,
                 "categories": comma_list(field(body, "**Categories**")),
                 "desc": field(body, "**Description**") or "",
                 "members": comma_list(members),
