@@ -12,7 +12,7 @@ The rules ship with [CWTools MD Edition](https://marketplace.visualstudio.com/it
 - Open any event, decision or focus file and wait for the first scan to finish.
 - New errors and warnings appear in the "Problems" tab (CTRL+Shift+M). This means the extension works.
 
-The extension downloads the rules at the commit it pins, so you do not need a checkout of this repository to use them.
+Starting with 4.2.3, the extension checks `master` for new rules each time it starts. It keeps its local copy if it cannot connect. You do not need a checkout of this repository.
 
 ## Use your own copy of the rules
 1. Clone this repository to a folder, e.g. `D:\Git\cwtools-hoi4-config` (or unpack the zip).
@@ -29,7 +29,9 @@ The change applies without a reload, and edits to the `.cwt` files reload on the
 - Without a base game path the checks that need the base game do not run, such as missing sprites (CW500) and misspelled names in lists.
 
 ## Changing the rules
-Every pull request loads the rules with a released `cwtools` and lists the findings it adds and removes on Millennium Dawn in the run summary. To run the first check yourself, use `cwtools rules Config` with the CLI from the [cwtools-vscode releases](https://github.com/MillenniumDawn/cwtools-vscode/releases).
+CI builds `cwtools` from [cwtools-vscode `main`](https://github.com/MillenniumDawn/cwtools-vscode/tree/main) on each pull request and push to `master`. The pull request summary lists the findings added and removed on Millennium Dawn compared with the base branch. Both scans use the same engine. The log shows the engine and base rules commits.
+
+To run the rule check locally, build the CLI with `cargo build --locked --release -p cwtools_cli` in `cwtools-vscode/engine`. From this repository, run `cwtools rules Config --fail-on warning` with that binary.
 
 ### Tests
 Run these from the repository root. Pull requests run them too.
@@ -46,7 +48,13 @@ When you change a rule, add a sample that fails without the change. `tests/sampl
 
 Give a new type `## unique = yes`, so that a second definition with the same name is reported (CW261). Leave it out when the game merges such definitions, as it does for on actions.
 
-A merge here does not reach installed extensions until the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves the pin.
+### Merging is releasing
+A merge reaches users of 4.2.3 and later on their next start. Versions 4.2.1 and 4.2.2 only get rules updates when the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves their pin.
+
+Before you merge a change to the rules:
+
+- Validate a mod and the base game's own files with the old and new rules, using the same build of `cwtools` and `--vanilla`. CI does not have the base game.
+- Check that every released version that follows `master` can read the new rules. CI tests the latest engine, which may already support features that installed versions do not.
 
 ## Limitations
 - The checks of names that the base game can also define need the base game path. Without it they stay silent.
