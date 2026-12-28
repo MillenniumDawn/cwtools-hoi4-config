@@ -27,7 +27,7 @@ focus_tree = {
 		relative_position_id = sample_first
 		prerequisite = { focus = sample_first }
 		available = { has_war = no }
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SAMPLE }
 		ai_will_do = { factor = 1 }
 		completion_reward = { add_stability = 0.05 }
 	}
@@ -42,6 +42,7 @@ focus_tree = {
 		prerequisite = { focus = missing_focus } # expect CW500
 		availible = { has_war = no } # expect CW262
 		available = { add_political_power = 10 } # expect CW263
+		search_filters = { FOCUS_FILTER_POLITCAL } # expect CW500
 		completion_reward = {
 			has_war = yes # expect CW263
 			promote_officer_to_general = yes # expect CW105

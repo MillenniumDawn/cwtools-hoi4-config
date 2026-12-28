@@ -2,6 +2,56 @@ types = {
 	## unique = yes
 	type[military_industrial_organization] = {
 		path = "game/common/military_industrial_organization/organizations"
+		subtype[deletes_initial_trait] = {
+			delete_included_values = {
+				initial_trait
+			}
+		}
+		## only_if_not = { deletes_initial_trait }
+		subtype[can_lack_initial_trait] = {
+			include = scalar
+		}
+		# No country gets one of these. Others include it.
+		subtype[can_lack_initial_trait] = {
+			allowed = {
+				always = no
+			}
+		}
+	}
+}
+
+single_alias[mio_initial_trait] = {
+	## cardinality = 0..1
+	token = value_set[mio_trait_token]
+	## cardinality = 0..1
+	name = localisation
+	## cardinality = 0..1
+	icon = <spriteType>
+	## cardinality = 0..1
+	limit_to_equipment_type = {
+		## cardinality = 0..inf
+		enum[equipment_bonus_type]
+		## cardinality = 0..inf
+		<equipment_group>
+		## cardinality = 0..inf
+		enum[tech_category]
+	}
+	## cardinality = 0..1
+	equipment_bonus = {
+		## cardinality = ~1..inf
+		enum[equipment_stat] = variable_field
+		## cardinality = 0..1
+		instant = bool
+	}
+	## cardinality = 0..1
+	production_bonus = {
+		## cardinality = ~1..inf
+		enum[production_stat] = variable_field
+	}
+	## cardinality = 0..1
+	organization_modifier = {
+		## cardinality = ~1..inf
+		alias_name[modifier] = alias_match_left[modifier]
 	}
 }
 
@@ -114,42 +164,19 @@ military_industrial_organization = {
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
 	}
 
-	### In addition to the traits in trees, MIO can have an initial trait.
-	### This one is unlocked from the start, and the bonuses applies directly.
-	## cardinality = 0..1
-	initial_trait = {
+	subtype[!can_lack_initial_trait] = {
+		### The trait the MIO has from the start, besides the ones in its tree. Its bonuses apply directly.
+		### The game crashes when the AI designs equipment with a MIO that has none.
+		### A MIO that removes the inherited one with delete_included_values needs its own.
+		## cardinality = 1..1
+		## severity = error
+		initial_trait = single_alias_right[mio_initial_trait]
+	}
+	subtype[can_lack_initial_trait] = {
+		### The trait the MIO has from the start, besides the ones in its tree. Its bonuses apply directly.
+		### If you leave it out, it is the one of the included MIO. A MIO that is never allowed needs none.
 		## cardinality = 0..1
-		token = value_set[mio_trait_token]
-		## cardinality = 0..1
-		name = localisation
-		## cardinality = 0..1
-		icon = <spriteType>
-		## cardinality = 0..1
-		limit_to_equipment_type = {
-			## cardinality = 0..inf
-			enum[equipment_bonus_type]
-			## cardinality = 0..inf
-			<equipment_group>
-			## cardinality = 0..inf
-			enum[tech_category]
-		}
-		## cardinality = 0..1
-		equipment_bonus = {
-			## cardinality = ~1..inf
-			enum[equipment_stat] = variable_field
-			## cardinality = 0..1
-			instant = bool
-		}
-		## cardinality = 0..1
-		production_bonus = {
-			## cardinality = ~1..inf
-			enum[production_stat] = variable_field
-		}
-		## cardinality = 0..1
-		organization_modifier = {
-			## cardinality = ~1..inf
-			alias_name[modifier] = alias_match_left[modifier]
-		}
+		initial_trait = single_alias_right[mio_initial_trait]
 	}
 
 	## cardinality = 0..inf
@@ -302,6 +329,8 @@ military_industrial_organization = {
 		tree_header_text
 		## cardinality = 0..1
 		ai_will_do
+		## cardinality = 0..1
+		initial_trait
 	}
 	### Use this parameter to add traits when inheriting another MIO's tree
 	## cardinality = 0..inf
