@@ -909,6 +909,11 @@
 			"supported_target":	["THIS", "ROOT", "PREV", "FROM", "OWNER", "CONTROLLER", "OCCUPIED", "CAPITAL"],
 			"description":	"\"Reduce the cost needed to complete a specific focus. The cost accepts [script constants](script_concept_documentation.md#script-constants). The focus can be a uniform list or a single token.\n\nExample:\nreduce_focus_completion_cost = {\n  focus = focus_to_be_reduced\n  cost = 15\n}\""
 		},
+		"store_ref":	{
+			"supported_scope":	["any"],
+			"supported_target":	["none"],
+			"description":	""
+		},
 		"strategic_province_location":	{
 			"supported_scope":	["STATE"],
 			"supported_target":	["none"],
@@ -4765,6 +4770,11 @@
 			"supported_scope":	["STATE"],
 			"supported_target":	["any"],
 			"description":	"In the current state, checks if any province within the specified limit has a building of the specified level.\nExample:\nany_province_building_level = {\n  province = {\n    id = 421  # Only check specific provinces instead of all in state, can specify multiple provinces on multiple lines.\n    all_provinces = yes  # default: no. Mutually exclusive with 'id = xxx']\n    limit_to_border = yes  # default: no. Only border provinces.\n    limit_to_coastal = yes  # default: no. Only coastal provinces.\n    limit_to_victory_point = yes  # default: no. Only provinces with > 0 victory points.\n    limit_to_naval_base = yes  # default: no. Only provinces with a naval base.\n  }\n  building = bunker  # Building type.\n  level < 3  # Building level to check.\n}"
+		},
+		"equipment_cost":	{
+			"supported_scope":	["COUNTRY"],
+			"supported_target":	["none"],
+			"description":	"check cost of equipment production line"
 		},
 		"estimated_intel_max_armor":	{
 			"supported_scope":	["COUNTRY"],

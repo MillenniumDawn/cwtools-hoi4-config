@@ -1,5 +1,6 @@
 ﻿l_english:
  sample_text:0 "Sample"
+ FOCUS_FILTER_SAMPLE:0 "Sample"
  sample_state_text:0 "Controlled by [CONTROLLER.GetName]"
  sample_joint:0 "Sample"
  sample_joint_mistakes:0 "Sample"
