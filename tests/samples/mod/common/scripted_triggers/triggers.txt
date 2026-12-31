@@ -71,6 +71,9 @@ sample_trigger_fields = {
 		has_war = yes
 	}
 	has_army_manpower = { size > sample_variable }
+	# The name of a character, or one that `create_country_leader` gives
+	has_country_leader = { name = sample_text ruling_only = yes }
+	has_country_leader = { name = "Sample Leader" }
 	has_dlc = "To The Bitter End"
 	has_mastery_level = {
 		amount = 2

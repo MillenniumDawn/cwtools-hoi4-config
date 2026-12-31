@@ -135,6 +135,16 @@ sample_effect_fields = {
 	complete_special_project = { project = PREV show_modifiers = no }
 }
 
+# Deprecated, but most mods still make their leaders this way
+sample_created_leader = {
+	create_country_leader = { # expect CW272
+		name = "Sample Leader"
+		picture = GFX_sample
+		ideology = liberalism
+		traits = { }
+	}
+}
+
 sample_effect_mistakes = {
 	add_ai_strategy = {
 		type = intelligence_agency_branch_desire_factor
