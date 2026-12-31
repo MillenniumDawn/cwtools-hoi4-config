@@ -25,6 +25,10 @@ types = {
 	type[faction_rule] = {
 		path = "game/common/factions/rules"
 		path_strict = yes
+		localisation = {
+			## primary
+			name = "$"
+		}
 		subtype[peace_conf_rule] = {
 			type = peace_conference_rules
 		}
@@ -32,6 +36,10 @@ types = {
 	## unique = yes
 	type[faction_rule_group] = {
 		path = "game/common/factions/rules/groups"
+		localisation = {
+			## primary
+			name = "$"
+		}
 	}
 	## unique = yes
 	type[faction_template] = {

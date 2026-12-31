@@ -4,6 +4,11 @@ types = {
 		skip_root_key = equipments
 		skip_root_key = duplicate_archetypes
 		path = "game/common/units/equipment"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[archetype_equip] = {
 			## cardinality = 0..1
 			is_archetype = yes
@@ -92,6 +97,11 @@ types = {
 	type[upgrade] = {
 		skip_root_key = upgrades
 		path = "game/common/units/equipment/upgrades"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[naval_upgrade] = {
 			cost = naval
 		}
@@ -110,6 +120,11 @@ types = {
 	type[module] = {
 		skip_root_key = equipment_modules
 		path = "game/common/units/equipment/modules"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		### The designer draws the module with either of these two icons.
 		## severity = warning
 		## required_any_instance = { spriteType = GFX_EMI_$ spriteType = GFX_SMI_$ }
@@ -124,6 +139,11 @@ types = {
 	type[duplicate_archetypes] = {
 		skip_root_key = duplicate_archetypes
 		path = "game/common/units/equipment"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 }
 

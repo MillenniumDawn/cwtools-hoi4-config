@@ -48,6 +48,8 @@ When you change a rule, add a sample that fails without the change. `tests/sampl
 
 Give a new type `## unique = yes`, so that a second definition with the same name is reported (CW261). Leave it out when the game merges such definitions, as it does for on actions.
 
+Give a type a `localisation` block when the game builds the key of a text from the name, such as `my_decision_desc`. A rename in the editor then renames the texts too, and the graph view shows the one marked `## primary` instead of the name.
+
 ### Merging is releasing
 A merge reaches users of 4.2.3 and later on their next start. Versions 4.2.1 and 4.2.2 only get rules updates when the "Rules pins" workflow in [cwtools-vscode](https://github.com/MillenniumDawn/cwtools-vscode) moves their pin.
 

@@ -3,11 +3,20 @@ types = {
     type[raid_category] = {
         path = "game/common/raids/categories"
         skip_root_key = categories
+        localisation = {
+            ## primary
+            name = "raid_category_$"
+        }
     }
     ## unique = yes
     type[raid] = {
         path = "game/common/raids"
         skip_root_key = types
+        localisation = {
+            ## primary
+            name = "raid_type_$"
+            desc = "raid_type_$_desc"
+        }
     }
 
 }

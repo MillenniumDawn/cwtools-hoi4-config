@@ -4,6 +4,11 @@ types = {
 		skip_root_key = sub_units
 		path = "game/common/units"
 		path_strict = yes
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[line_unit] = {
 			## cardinality = 0..1
 			group = scalar

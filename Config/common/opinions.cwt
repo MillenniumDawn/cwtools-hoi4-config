@@ -3,6 +3,10 @@ types = {
 	type[opinion] = {
 		path = "game/common/opinion_modifiers"
 		skip_root_key = opinion_modifiers
+		localisation = {
+			## primary
+			name = "$"
+		}
 	}
 }
 

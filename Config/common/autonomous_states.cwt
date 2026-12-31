@@ -4,6 +4,10 @@ types = {
 	type[autonomy] = {
 		path = "game/common/autonomous_states"
 		name_field = "id"
+		localisation = {
+			## primary
+			name = "$"
+		}
 	}
 }
 

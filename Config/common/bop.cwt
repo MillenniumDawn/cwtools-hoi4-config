@@ -2,6 +2,11 @@ types = {
 	## unique = yes
 	type[balance_of_power] = {
 		path = "game/common/bop"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 }
 

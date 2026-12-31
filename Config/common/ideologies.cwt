@@ -3,6 +3,11 @@ types = {
 	type[ideology] = {
 		skip_root_key = ideologies
 		path = "game/common/ideologies"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[regular] = {
 			types = {
 			}

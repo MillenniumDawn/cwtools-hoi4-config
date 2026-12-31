@@ -9,6 +9,7 @@ types = {
 		path = "game/common/ideas"
 		skip_root_key = { ideas any }
 		localisation = {
+			## primary
 			name = "$"
 			desc = "$_desc"
 		}
