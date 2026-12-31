@@ -13,8 +13,6 @@ alias[trigger:set_temp_variable] = {
 	value_set[variable] = token:<unit_leader_trait>
 	value_set[variable] = token:<module>
 	value_set[variable] = token:<building>
-	# This exists to cull unsupported values. Values above provide some autofill
-	value_set[variable] = value_set[trashcan]
 
 	## cardinality = 0..1
 	tooltip = localisation
@@ -37,8 +35,6 @@ alias[trigger:set_temp_variable] = {
 	value = token:<module>
 	value = token:<building>
 	value = single_alias_right[mathexprnest]
-	# This exists to cull unsupported values. Values above provide some autofill
-	value = scalar
 	
 	## cardinality = 0..1
 	tooltip = localisation
@@ -90,7 +86,6 @@ alias[trigger:multiply_temp_variable] = single_alias_right[set_var_and_value_cla
 ## scope = any
 alias[trigger:divide_temp_variable] = { # var_equals_value_clause
 	value[variable] = variable_field
-	value[variable] = scalar
 	## cardinality = 0..1
 	tooltip = localisation
 	### specifies the value to assign if the divisor is zero (default is zero).
@@ -114,8 +109,6 @@ alias[trigger:divide_temp_variable] = { # var_and_value_clause
 	var = value[variable]
 	value = variable_field
 	value = single_alias_right[mathexprnest]
-	# This exists to cull unsupported values. Values above provide some autofill
-	value = scalar
 	## cardinality = 0..1
 	tooltip = localisation
 	### specifies the value to assign if the divisor is zero (default is zero).

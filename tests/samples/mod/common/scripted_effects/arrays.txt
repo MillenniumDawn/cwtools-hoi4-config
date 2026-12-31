@@ -11,6 +11,8 @@ sample_effect_arrays = {
 	remove_from_array = { array = sample_array }
 	clear_array = sample_array
 	add_to_temp_array = { sample_temp_array = 1 }
+	add_to_temp_array = { sample_temp_array = token:sample_word }
+	add_to_array = { sample_array = sample_temp_array^0 }
 	remove_from_temp_array = { array = sample_temp_array }
 	clear_temp_array = sample_temp_array
 	for_each_scope_loop = {
@@ -29,7 +31,7 @@ sample_effect_arrays = {
 			is_in_array = { global.sample_array = THIS }
 			is_in_array = { array = ROOT.sample_array value = THIS }
 			is_in_array = { sample_array = AAA }
-			is_in_array = { sample_array = sample_counted_element }
+			is_in_array = { sample_array = token:sample_word }
 			is_in_array = { array = sample_array value = 3 }
 			any_of_scopes = { array = sample_array has_war = yes }
 		}
@@ -38,6 +40,22 @@ sample_effect_arrays = {
 }
 
 sample_effect_arrays_mistakes = {
+	add_to_array = { sample_array = sample_elment } # expect CW246
+	add_to_array = { array = sample_array value = sample_elment } # expect CW246
+	remove_from_array = { sample_array = sample_elment } # expect CW246
+	remove_from_array = { array = sample_array value = sample_elment } # expect CW246
+	remove_from_array = { array = sample_array index = sample_idnex } # expect CW246
+	add_to_temp_array = { sample_temp_array = sample_elment } # expect CW246
+	remove_from_temp_array = { sample_temp_array = sample_elment } # expect CW246
+	remove_from_temp_array = { array = sample_temp_array index = sample_idnex } # expect CW246
+	if = {
+		limit = {
+			is_in_array = { sample_array = sample_elment } # expect CW246
+			is_in_array = { array = sample_array value = sample_elment } # expect CW246
+			remove_from_temp_array = { array = sample_temp_array index = sample_idnex } # expect CW246
+		}
+		add_political_power = 1
+	}
 	for_each_scope_loop = {
 		array = sample_array
 		brek = sample_break # expect CW263
