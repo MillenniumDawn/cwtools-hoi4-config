@@ -1,0 +1,34 @@
+types = {
+	type[acclimatization] = {
+		path = "game/common"
+		path_file = "acclimatation.txt"
+	}
+}
+
+acclimatization = {
+	### A unit gets used to the climate while one of these static modifiers applies to it.
+	### The value is a percentage: 0.05 means 0.05%, not 5%.
+	## cardinality = 0..1
+	gain_when = {
+		## cardinality = ~1..inf
+		<static_modifier> = float
+	}
+	### How much smaller the penalties of the weather are for a unit that is fully acclimatized.
+	## cardinality = 0..1
+	weather_modifiers_reduction_factor = float
+	### Terrain, or `snow`, in which acclimatized units change their camouflage.
+	## cardinality = 0..1
+	change_camo_when = {
+		## cardinality = 0..1
+		snow
+		## cardinality = 0..inf
+		<terrain>
+	}
+	## cardinality = 0..1
+	forbid_camo_when = {
+		## cardinality = 0..1
+		snow
+		## cardinality = 0..inf
+		<terrain>
+	}
+}

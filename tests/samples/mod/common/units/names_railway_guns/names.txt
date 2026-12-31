@@ -1,0 +1,24 @@
+AAA_RAILWAY_GUNS = {
+	name = sample_text
+	for_countries = { AAA BBB }
+	can_use = { has_war = yes }
+	type = railway_gun
+	link_numbering_with = { BBB_RAILWAY_GUNS }
+	fallback_name = "Railway Gun %d"
+	ordered = {
+		1 = { "First" }
+		1262 = { "Second" sample_text }
+	}
+}
+
+BBB_RAILWAY_GUNS = {
+	name = sample_text
+	for_countries = AAA # expect CW267
+	can_use = { has_wr = yes } # expect CW263
+	type = railwaygun # expect CW240
+	link_numbering_with = { AAA_RAILWAY_GUN } # expect CW500
+	fallbck_name = "Railway Gun %d" # expect CW263
+	ordered = {
+		first = { "First" } # expect CW262
+	}
+}

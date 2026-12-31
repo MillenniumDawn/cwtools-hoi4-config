@@ -1,0 +1,7 @@
+sub_unit_modifiers = {
+	modifier_army_sub_unit_sample_recon_attack_factor
+}
+
+sub_unit_modifier = { # expect CW262
+	modifier_army_sub_unit_sample_recon_speed_factor
+}

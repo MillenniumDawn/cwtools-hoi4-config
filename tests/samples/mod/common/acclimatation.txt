@@ -1,0 +1,17 @@
+cold_climate = {
+	gain_when = {
+		weather_very_cold = 0.1
+		weather_very_cld = 0.1 # expect CW263
+	}
+	weather_modifiers_reduction_factor = 0.5
+	change_camo_when = { snow }
+	forbid_camo_when = { desert }
+}
+
+hot_climate = {
+	gain_when = {
+		weather_very_cold = often # expect CW240
+	}
+	weather_modifier_reduction_factor = 0.5 # expect CW263
+	change_camo_when = { dessert } # expect CW500
+}

@@ -1,0 +1,8 @@
+attitude_neutral = { }
+
+attitude_hostile = {
+	antagonize = yes
+	annex = no
+	weaken = perhaps # expect CW240
+	befrend = no # expect CW263
+}

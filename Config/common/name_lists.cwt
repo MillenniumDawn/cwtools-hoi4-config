@@ -1,0 +1,198 @@
+types = {
+	type[unit_names] = {
+		path = "game/common/units/names"
+		type_per_file = yes
+	}
+	## unique = yes
+	type[railway_gun_name] = {
+		path = "game/common/units/names_railway_guns"
+	}
+	## unique = yes
+	type[operative_codename] = {
+		path = "game/common/units/codenames_operatives"
+	}
+	type[country_names] = {
+		path = "game/common/names"
+		type_per_file = yes
+	}
+}
+
+unit_names = {
+	### For every country.
+	## cardinality = 0..1
+	generic = single_alias_right[unit_names_of_country]
+	## cardinality = 0..inf
+	enum[country_tags] = single_alias_right[unit_names_of_country]
+}
+
+single_alias[unit_names_of_country] = {
+	### Text with `$NUMBER$` for an air wing that gets no other name.
+	## cardinality = 0..1
+	air_wing_names_template = localisation
+	## cardinality = 0..1
+	fleet_names_template = localisation
+	## cardinality = 0..1
+	task_force_names_template = localisation
+	### The game ignores the block of a unit that does not exist.
+	## cardinality = 0..inf
+	<unit> = single_alias_right[unit_name_pool]
+	### Air wings are named after the archetype of their aircraft.
+	## cardinality = 0..inf
+	<equipment> = single_alias_right[unit_name_pool]
+}
+
+single_alias[unit_name_pool] = {
+	### Goes in front of every name.
+	## cardinality = 0..1
+	prefix = scalar
+	### The name when `unique` has none left. The game adds a number.
+	## cardinality = 0..1
+	generic = {
+		## cardinality = 0..inf
+		scalar
+	}
+	### Text with `$NR$` and `$NAME$` that puts the number and the name together.
+	## cardinality = 0..1
+	generic_pattern = localisation
+	### Names that the game gives out before it uses `generic`.
+	## cardinality = 0..1
+	unique = {
+		## cardinality = 0..inf
+		scalar
+	}
+}
+
+railway_gun_name = {
+	## cardinality = 0..1
+	name = localisation
+	## cardinality = 0..1
+	for_countries = {
+		## cardinality = ~1..inf
+		enum[country_tags]
+	}
+	## cardinality = 0..1
+	## replace_scope = { root = country this = country }
+	can_use = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	type = railway_gun
+	## cardinality = 0..1
+	link_numbering_with = {
+		## cardinality = ~1..inf
+		<railway_gun_name>
+	}
+	### `%d` is the number.
+	## cardinality = 0..1
+	fallback_name = scalar
+	## cardinality = 0..1
+	unique = {
+		## cardinality = 0..inf
+		scalar
+	}
+	## cardinality = 0..1
+	unordered = {
+		## cardinality = ~1..inf
+		int = {
+			scalar
+		}
+	}
+	## cardinality = 0..1
+	ordered = {
+		## cardinality = ~1..inf
+		int = {
+			## cardinality = 1..3
+			scalar
+		}
+	}
+}
+
+operative_codename = {
+	## cardinality = 0..1
+	name = scalar
+	## cardinality = 0..1
+	for_countries = {
+		## cardinality = ~1..inf
+		enum[country_tags]
+	}
+	## cardinality = 0..1
+	## replace_scope = { root = country this = country }
+	can_use = {
+		alias_name[trigger] = alias_match_left[trigger]
+	}
+	type = codename
+	### The codename once `unique` runs out. `%d` is the number.
+	## cardinality = 0..1
+	fallback_name = scalar
+	### Only one operative at a time has a codename of this list.
+	## cardinality = 0..1
+	unique = {
+		## cardinality = 0..inf
+		scalar
+	}
+}
+
+country_names = {
+	### For every country without a list of its own.
+	## cardinality = 0..1
+	default = single_alias_right[names_of_country]
+	## cardinality = 0..inf
+	enum[country_tags] = single_alias_right[names_of_country]
+}
+
+single_alias[names_of_country] = {
+	## cardinality = 0..1
+	male = single_alias_right[names_of_gender]
+	## cardinality = 0..1
+	female = single_alias_right[names_of_gender]
+	## cardinality = 0..1
+	surnames = {
+		## cardinality = 0..inf
+		scalar
+	}
+	### Nicknames of aces. The game gives out each of them once.
+	## cardinality = 0..1
+	callsigns = {
+		## cardinality = 0..inf
+		scalar
+	}
+
+	### Key of the text in front of the name of an operation.
+	## cardinality = 0..1
+	prefix = scalar
+	### Keys of the names of operations.
+	## cardinality = 0..1
+	operation = {
+		## cardinality = 0..inf
+		int = {
+			## cardinality = 0..inf
+			scalar
+		}
+	}
+	## cardinality = 0..1
+	use_geographical_default_operation_names = bool
+	## cardinality = 0..1
+	offensive_operation_suffix = scalar
+	## cardinality = 0..1
+	defensive_operation_suffix = scalar
+	## cardinality = 0..1
+	naval_operation_suffix = scalar
+}
+
+single_alias[names_of_gender] = {
+	## cardinality = 0..1
+	names = {
+		## cardinality = 0..inf
+		scalar
+	}
+	### Only when they differ between men and women.
+	## cardinality = 0..1
+	surnames = {
+		## cardinality = 0..inf
+		scalar
+	}
+	## cardinality = 0..1
+	callsigns = {
+		## cardinality = 0..inf
+		scalar
+	}
+}

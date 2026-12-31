@@ -1,0 +1,19 @@
+types = {
+	## type_key_filter = search_filters
+	## unique = yes
+	type[equipment_filter] = {
+		path = "game/common/units/equipment"
+		path_strict = yes
+		name_field = "name"
+	}
+}
+
+### A filter in the lists of tank and plane designs.
+equipment_filter = {
+	name = scalar
+	### The chassis or airframes that the filter shows.
+	values = {
+		## cardinality = ~1..inf
+		<equipment>
+	}
+}

@@ -1,0 +1,7 @@
+categories = {
+	desert = {
+		color = { 200 180 90 }
+		movement_cost = 1.0
+		sound_type = desert
+	}
+}

@@ -1,0 +1,69 @@
+types = {
+	type[technology_tags] = {
+		path = "game/common/technology_tags"
+		type_per_file = yes
+	}
+	type[unit_tags] = {
+		path = "game/common/unit_tags"
+		type_per_file = yes
+	}
+	type[unit_modifier_list] = {
+		path = "game/common/units/unit_modifiers"
+		type_per_file = yes
+	}
+	type[special_project_tags] = {
+		path = "game/common/special_projects/project_tags"
+		type_per_file = yes
+	}
+}
+
+technology_tags = {
+	## cardinality = 0..inf
+	technology_categories = {
+		## cardinality = 0..inf
+		scalar
+	}
+	### Tabs of the research window.
+	## cardinality = 0..inf
+	technology_folders = {
+		## cardinality = 0..inf
+		scalar
+		## cardinality = 0..inf
+		scalar = {
+			## cardinality = 0..1
+			ledger = enum[ledgers]
+			## cardinality = 0..1
+			doctrine = bool
+			## cardinality = 0..1
+			## replace_scope = { root = country this = country }
+			available = {
+				alias_name[trigger] = alias_match_left[trigger]
+			}
+		}
+	}
+}
+
+unit_tags = {
+	## cardinality = 0..inf
+	sub_unit_categories = {
+		## cardinality = 0..inf
+		scalar
+	}
+}
+
+unit_modifier_list = {
+	### The modifiers that armies use for one unit or category, such as `modifier_army_sub_unit_infantry_attack_factor`.
+	## cardinality = 0..inf
+	sub_unit_modifiers = {
+		## cardinality = 0..inf
+		scalar
+	}
+}
+
+special_project_tags = {
+	## cardinality = 0..inf
+	project_tags = {
+		## cardinality = 0..inf
+		scalar
+	}
+}

@@ -1,0 +1,47 @@
+generic = {
+	sample_recon = {
+		generic = { "Recon" }
+	}
+}
+
+AAA = {
+	air_wing_names_template = sample_text
+	fleet_names_template = sample_text
+	task_force_names_template = sample_text
+
+	base_ship = {
+		prefix = "AAS "
+		generic = { "Ship" }
+		unique = { "First" "Second" }
+	}
+
+	small_plane_airframe = {
+		prefix = ""
+		generic = { "Fighter Squadron" }
+		generic_pattern = sample_text
+		unique = { }
+	}
+}
+
+BBB = {
+	air_wing_name_template = sample_text # expect CW263
+	fleet_names_template = sample_txt # expect CW100
+
+	# The game ignores the block of a unit that does not exist.
+	base_shp = { # expect CW262
+		prefix = ""
+	}
+
+	small_plane_airfrme = { # expect CW262
+		prefix = ""
+	}
+
+	base_ship = {
+		prefx = "" # expect CW263
+		generic = "Ship" # expect CW267
+		generic_pattern = sample_txt # expect CW100
+		uniqe = { "First" } # expect CW262
+	}
+}
+
+AAB = { } # expect CW292

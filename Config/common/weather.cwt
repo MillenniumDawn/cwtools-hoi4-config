@@ -1,0 +1,165 @@
+types = {
+	type[weather] = {
+		path = "game/common"
+		path_file = "weather.txt"
+		type_per_file = yes
+	}
+}
+
+weather = {
+	### How the terrain changes the chance of each kind of weather.
+	## cardinality = 0..1
+	terrain_modifiers = {
+		### `value` is in degrees Celsius.
+		## cardinality = 0..1
+		temperature = {
+			## cardinality = 0..inf
+			terrain = {
+				type = <terrain>
+				value = float
+			}
+		}
+		## cardinality = 0..inf
+		enum[region_weather] = {
+			## cardinality = 0..inf
+			terrain = {
+				type = <terrain>
+				value = float
+			}
+		}
+	}
+
+	## cardinality = 0..1
+	settings = {
+		## cardinality = 0..1
+		temperature = {
+			### How much the temperature can change with each update.
+			temperature_variation = float
+			max_temperature_change = float
+			## cardinality = 0..1
+			temperature_neighbor_smoothing = float[0.0..1.0]
+			## cardinality = 0..1
+			temperature_change_neighbor_smoothing = float[0.0..1.0]
+			### The temperatures at which a province gets this static modifier.
+			## cardinality = 0..inf
+			<static_modifier> = {
+				## cardinality = 2..2
+				float
+			}
+		}
+		## cardinality = 0..1
+		mud = {
+			water_gain_on_rain_light = float
+			water_gain_on_rain_heavy = float
+			water_gain_max = float
+			water_gain_min = float
+			### Centimeters of rain in the text for one point of collected water.
+			## cardinality = 0..1
+			water_gain_to_cm = float
+			water_dryout_temperature = {
+				## cardinality = 2..2
+				float
+			}
+			water_dryout_multiplier = {
+				## cardinality = 2..2
+				float
+			}
+			### Below this temperature the mud freezes.
+			min_temperature = float
+		}
+		### Static modifiers that show mud on the map.
+		## cardinality = 0..1
+		visual_mud_effects = {
+			## cardinality = 0..inf
+			<static_modifier>
+		}
+		## cardinality = 0..1
+		snowing = {
+			snow_gain_on_snowing = float
+			snow_gain_on_blizzard = float
+			snow_gain_max = float
+			### Even a little snow is drawn at least this strong.
+			## cardinality = 0..1
+			snow_visual_min = int[0..255]
+			### Centimeters of snow in the text for one point of collected snow.
+			## cardinality = 0..1
+			snow_gain_to_cm = float
+			snow_melt_temperature = {
+				## cardinality = 2..2
+				float
+			}
+			snow_melt_multiplier = {
+				## cardinality = 2..2
+				float
+			}
+			### The highest temperature for snow and the one with the best chance.
+			temperature = {
+				## cardinality = 2..2
+				float
+			}
+			### The amounts of collected snow at which a province gets this static modifier.
+			## cardinality = 0..inf
+			<static_modifier> = {
+				## cardinality = 2..2
+				float
+			}
+		}
+		## cardinality = 0..1
+		arctic_water = {
+			arctic_water_temperature = {
+				## cardinality = 2..2
+				float
+			}
+			arctic_water_end_temperature = {
+				## cardinality = 2..2
+				float
+			}
+		}
+		### Weather that is there already gets more likely.
+		## cardinality = 0..1
+		chance_increase = {
+			## cardinality = 0..inf
+			enum[region_weather] = {
+				## cardinality = 2..2
+				float
+			}
+		}
+		### Shortest and longest time in days.
+		## cardinality = 0..1
+		duration = {
+			## cardinality = 0..inf
+			enum[region_weather] = {
+				## cardinality = 2..2
+				int
+			}
+		}
+		## cardinality = 0..1
+		performance = {
+			## cardinality = 0..1
+			provinces_per_update = int
+			## cardinality = 0..1
+			regions_per_update = int
+			## cardinality = 0..1
+			init_run_passes = int
+			## cardinality = 0..1
+			texture_refresh_freq = float
+		}
+	}
+
+	### What the map shows for each kind of weather.
+	## cardinality = 0..1
+	weather_effects = {
+		## cardinality = 0..inf
+		enum[region_weather] = {
+			## cardinality = 0..inf
+			weather_effect = {
+				entity = <entity>
+				## cardinality = 0..1
+				fading_entity = <entity>
+				### For small provinces.
+				## cardinality = 0..1
+				small = bool
+			}
+		}
+	}
+}

@@ -1,0 +1,11 @@
+default = {
+	soft_attack = 1
+	production_cost_factor = 1
+	military_industrial_organization_funds_gain = 0.5
+}
+
+infantry_equipment = {
+	soft_attack = 3
+	hard_attack = high # expect CW240
+	breakthrough = { 3 } # expect CW240
+}

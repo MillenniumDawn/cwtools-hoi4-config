@@ -1,0 +1,11 @@
+technology_folders = {
+	nsb_armour_folder = { ledger = army available = { has_dlc = "No Step Back" } }
+	sample_folder = { }
+	sample_doctrine_folder = { ledger = hidden doctrine = yes }
+	sample_naval_folder = { ledger = naval } # expect CW240
+	sample_air_folder = { availabel = { has_war = yes } } # expect CW262
+}
+
+technology_folder = { # expect CW262
+	sample_civilian_folder = { }
+}

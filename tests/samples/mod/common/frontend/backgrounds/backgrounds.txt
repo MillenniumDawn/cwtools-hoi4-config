@@ -1,0 +1,7 @@
+sample_background = { }
+
+# There is no sprite GFX_sample_backgrond_small.
+sample_backgrond = { # expect CW500
+	gfx = GFX_sampel # expect CW500
+	local = l_english # expect CW263
+}

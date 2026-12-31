@@ -1,0 +1,18 @@
+alerts = {
+	alert_low_supply = {
+		category = MEDIUM
+	}
+	alert_naval_combat = {
+		category = VERY_HIGH # expect CW240
+	}
+	alert_few_manpower = {
+		categry = HIGH # expect CW263
+		category = HIGH
+	}
+}
+
+alert = { # expect CW262
+	alert_naval_invasion = {
+		category = HIGH
+	}
+}

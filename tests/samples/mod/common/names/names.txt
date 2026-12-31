@@ -1,0 +1,38 @@
+default = {
+	male = {
+		names = { "Peter" Jonas }
+		surnames = { "Smith" }
+		callsigns = { "Gears" }
+	}
+	surnames = { "Jones" }
+	callsigns = { "Moose" }
+
+	prefix = o_operation
+	operation = {
+		0 = { o_default_operation }
+	}
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+AAA = {
+	male = { names = { Peter } }
+	female = { names = { Anna } }
+	surnames = { Smith }
+}
+
+BBB = {
+	male = {
+		name = { Peter } # expect CW262
+	}
+	femal = { # expect CW262
+		names = { Anna }
+	}
+	surname = { Smith } # expect CW262
+	operation = {
+		first = { o_default_operation } # expect CW262
+	}
+	use_geographical_default_operation_names = maybe # expect CW240
+}
