@@ -248,6 +248,9 @@ special_project = {
 		### Dynamic token that identifies the reward
 		## cardinality = ~1..inf
 		scalar = single_alias_right[sp_proto_reward]
+		### A reward without a token. Only effects can get at it
+		## cardinality = 0..inf
+		clause_single_alias[unnamed] = single_alias_right[sp_proto_reward]
 	}
 
 	### The weight for no reward being given after a prototype iteration

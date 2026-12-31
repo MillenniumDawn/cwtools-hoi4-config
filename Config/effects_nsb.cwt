@@ -1038,9 +1038,10 @@ alias[effect:get_supply_vehicles_temp] = {
 alias[effect:party_leader] = {
 	## cardinality = 0..1
 	tooltip = localisation
-	### Documentation suggests to use has_ideology trigger here
+	### Documentation suggests to use has_ideology trigger here, with an ideology group
 	## cardinality = 0..1
 	limit = {
+		has_ideology = <ideology>
 		has_ideology = enum[sub_ideology]
 	}
 	alias_name[effect] = alias_match_left[effect]

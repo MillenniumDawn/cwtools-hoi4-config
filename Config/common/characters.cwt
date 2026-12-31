@@ -99,7 +99,7 @@ character = {
 	subtype[uninstanced] = {
 		#default is yes
 		## cardinality = 0..1
-		can_be_captured = no
+		can_be_captured = bool
 		### Should have at least one portrait defined
 		portraits = {
 			### Portrait(s), army and/or civilian
@@ -346,9 +346,10 @@ character = {
 				## cardinality = ~1..inf
 				<scientist_trait>
 			}
-			## cardinality = 1..1
+			### Skill level per specialization. Those left out start at 1.
+			## cardinality = 0..1
 			skills = {
-				## cardinality = 1..1
+				## cardinality = ~1..inf
 				<specialization> = int
 			}
 		}
@@ -363,7 +364,7 @@ character = {
 			}
 			#default is yes
 			## cardinality = 0..1
-			can_be_captured = no
+			can_be_captured = bool
 			### Should have at least one portrait defined
 			portraits = {
 				### Portrait(s), army and/or civilian
@@ -606,9 +607,10 @@ character = {
 					## cardinality = ~1..inf
 					<scientist_trait>
 				}
-				## cardinality = 1..1
+				### Skill level per specialization. Those left out start at 1.
+				## cardinality = 0..1
 				skills = {
-					## cardinality = 1..1
+					## cardinality = ~1..inf
 					<specialization> = int
 				}
 			}

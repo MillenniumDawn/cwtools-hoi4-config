@@ -10,6 +10,31 @@ leader_traits = {
 		}
 	}
 
+	sample_weather_expert = {
+		type = navy
+		trait_type = assignable_trait
+		gain_xp = {
+			OR = {
+				is_fighting_in_weather = arctic_water
+				is_fighting_in_weather = { rain_heavy snow }
+			}
+		}
+	}
+
+	sample_weather_expert_mistakes = {
+		type = navy
+		trait_type = assignable_trait
+		gain_xp = {
+			OR = {
+				is_fighting_in_weather = artic_water # expect CW240
+				is_fighting_in_weather = {
+					snow
+					rain_havy # expect CW264
+				}
+			}
+		}
+	}
+
 	sample_ship_hunter_mistakes = {
 		type = navy
 		trait_type = assignable_trait

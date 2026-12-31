@@ -1,0 +1,36 @@
+# The forms of the game's documentation (#74)
+sample_grand_doctrine = {
+	folder = land
+	name = sample_text
+	description = sample_text
+	icon = GFX_sample
+	available = yes
+	visible = yes
+	xp_cost = 100
+	xp_type = army
+	tracks = { sample_track }
+	modifiers = { stability_factor = 0.05 }
+	milestones = {
+		{
+			modifiers = { stability_factor = 0.05 }
+		}
+	}
+}
+
+sample_grand_doctrine_mistakes = {
+	folder = land
+	name = sample_text
+	description = sample_text
+	icon = GFX_sample
+	available = maybe # expect CW267
+	visible = { has_wra = yes } # expect CW263
+	xp_cost = 100
+	xp_type = army
+	tracks = { sample_track }
+	modifiers = { stabilty_factor = 0.05 } # expect CW263
+	milestones = {
+		{
+			modifiers = { stabilty_factor = 0.05 } # expect CW263
+		}
+	}
+}

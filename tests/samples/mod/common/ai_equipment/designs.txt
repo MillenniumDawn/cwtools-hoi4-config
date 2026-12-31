@@ -1,0 +1,18 @@
+sample_designs = {
+	category = land
+	available_for = { AAA }
+	roles = { sample_hunter sample_escort }
+	priority = { base = 10 }
+	sample_design = {
+		priority = { base = 1 }
+		target_variant = { type = light_tank_chassis }
+	}
+}
+
+sample_designs_mistakes = {
+	category = navla # expect CW240
+	roles = { sample_hunter }
+	sample_design_mistakes = {
+		priority = { base = high } # expect CW240
+	}
+}

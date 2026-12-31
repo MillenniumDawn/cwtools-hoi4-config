@@ -1,0 +1,3 @@
+sample_modifier = {
+	attrition = 0.1
+}
