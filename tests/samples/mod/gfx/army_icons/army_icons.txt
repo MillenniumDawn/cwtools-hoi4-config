@@ -1,0 +1,25 @@
+army = {
+	gfx = GFX_sample
+	icon = { }
+	icon = {
+		color_override = no
+		name = "1st Sample Army"
+		available = {
+			tag = AAA
+		}
+	}
+	icon = {
+		colour_override = no # expect CW263
+		available = {
+			tag = AAB # expect CW292
+			is_capital = yes # expect CW104
+		}
+	}
+}
+fleet = {
+	gfx = GFX_sampel # expect CW500
+	icons = { } # expect CW262
+}
+task_froce = { # expect CW262
+	gfx = GFX_sample
+}

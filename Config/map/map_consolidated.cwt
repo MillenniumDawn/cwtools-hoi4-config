@@ -16,6 +16,37 @@ types = {
 		path_file = "rocketsites.txt"
 		type_per_file = yes
 	}
+	type[default_map] = {
+		path = "game/map"
+		path_file = "default.map"
+		path_extension = .map
+		type_per_file = yes
+	}
+	type[map_continents] = {
+		path = "game/map"
+		path_file = "continent.txt"
+		type_per_file = yes
+	}
+	type[map_colors] = {
+		path = "game/map"
+		path_file = "colors.txt"
+		type_per_file = yes
+	}
+	type[map_seasons] = {
+		path = "game/map"
+		path_file = "seasons.txt"
+		type_per_file = yes
+	}
+	type[map_cities] = {
+		path = "game/map"
+		path_file = "cities.txt"
+		type_per_file = yes
+	}
+	type[ambient_objects] = {
+		path = "game/map"
+		path_file = "ambient_object.txt"
+		type_per_file = yes
+	}
 }
 
 adjaceny_rule = {
@@ -81,6 +112,144 @@ airports = {
 rocketsites = {
 	## cardinality = 1..inf
 	<state> = { enum[provinces] }
+}
+
+### The files that make up the map, in the folder of this file
+default_map = {
+	# Versions before 4.2.3 do not know the .csv files of a mod.
+	definitions = scalar
+	adjacencies = scalar
+	provinces = filepath[map/]
+	positions = filepath[map/]
+	terrain = filepath[map/]
+	rivers = filepath[map/]
+	heightmap = filepath[map/]
+	tree_definition = filepath[map/]
+	continent = filepath[map/]
+	adjacency_rules = filepath[map/]
+	## cardinality = 0..1
+	climate = filepath[map/]
+	## cardinality = 0..1
+	ambient_object = filepath[map/]
+	## cardinality = 0..1
+	seasons = filepath[map/]
+	### Colors in the palette of the tree map that count as trees for the terrain
+	tree = {
+		## cardinality = 0..inf
+		int[0..255]
+	}
+}
+
+map_continents = {
+	continents = {
+		## cardinality = 1..inf
+		scalar
+	}
+}
+
+map_colors = {
+	## cardinality = 1..inf
+	color = {
+		## cardinality = 3..3
+		int[0..255]
+	}
+}
+
+map_seasons = {
+	winter = single_alias_right[map_season]
+	spring = single_alias_right[map_season]
+	summer = single_alias_right[map_season]
+	autumn = single_alias_right[map_season]
+	## cardinality = 0..1
+	tree_winter = single_alias_right[map_tree_season]
+	## cardinality = 0..1
+	tree_winter2 = single_alias_right[map_tree_season]
+	## cardinality = 0..1
+	tree_spring = single_alias_right[map_tree_season]
+	## cardinality = 0..1
+	tree_spring2 = single_alias_right[map_tree_season]
+	## cardinality = 0..1
+	tree_summer = single_alias_right[map_tree_season]
+	## cardinality = 0..1
+	tree_summer2 = single_alias_right[map_tree_season]
+	## cardinality = 0..1
+	tree_autumn = single_alias_right[map_tree_season]
+	## cardinality = 0..1
+	tree_autumn2 = single_alias_right[map_tree_season]
+}
+
+single_alias[map_season] = {
+	### Year, month and day, such as 00.12.01
+	start_date = date_field
+	end_date = date_field
+	hsv_north = single_alias_right[map_color_factors]
+	hsv_center = single_alias_right[map_color_factors]
+	hsv_south = single_alias_right[map_color_factors]
+	colorbalance_north = single_alias_right[map_color_factors]
+	colorbalance_center = single_alias_right[map_color_factors]
+	colorbalance_south = single_alias_right[map_color_factors]
+}
+
+single_alias[map_tree_season] = {
+	start_date = date_field
+	end_date = date_field
+}
+
+single_alias[map_color_factors] = {
+	## cardinality = 3..3
+	float
+}
+
+### Buildings that the game draws on the urban areas of the map
+map_cities = {
+	types_source = filepath
+	pixel_step_x = int
+	pixel_step_y = int
+	## cardinality = 0..inf
+	city_group = {
+		### The color in the palette of the bitmap
+		color_index = int[0..255]
+		### In fractions of a pixel. A negative number means less dense
+		density = float
+		### Sorted by distance, the smallest first
+		## cardinality = 1..inf
+		building = {
+			### The distance to the edge of the urban area, in pixels of the map
+			distance = float
+			mesh = {
+				## cardinality = 0..inf
+				<entity>
+				## cardinality = 0..inf
+				<pdxmesh>
+			}
+		}
+	}
+}
+
+### Models that stand on the map
+ambient_objects = {
+	## cardinality = 0..inf
+	type = {
+		type = <entity>
+		## cardinality = 0..1
+		use_animation = bool
+		## cardinality = 0..1
+		always_visible = bool
+		## cardinality = 0..1
+		scale = float
+		## cardinality = 0..inf
+		object = {
+			name = scalar
+			position = {
+				## cardinality = 3..3
+				float
+			}
+			rotation = {
+				## cardinality = 3..3
+				float
+			}
+		}
+	}
 }
 
 enums = {

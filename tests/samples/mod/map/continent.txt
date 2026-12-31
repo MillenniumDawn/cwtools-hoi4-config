@@ -1,0 +1,7 @@
+continents = {
+	europe
+	asia
+}
+continent = { # expect CW262
+	africa
+}

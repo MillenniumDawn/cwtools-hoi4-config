@@ -1,0 +1,24 @@
+types_source = "map/citis.bmp" # expect CW113
+pixel_step_x = 2
+pixel_step_y = few # expect CW240
+
+city_group = {
+	color_index = 15
+	density = -0.5
+	building = {
+		distance = 1
+		mesh = { "sample_tower_entity" }
+	}
+	building = {
+		distance = 2.5
+		mesh = { "sample_house_mesh" "sample_towr_entity" } # expect CW500
+	}
+}
+city_group = { # expect CW242
+	color_index = 256 # expect CW240
+	density = 0.9
+	bilding = { # expect CW262
+		distance = 1
+		mesh = { "sample_tower_entity" }
+	}
+}
