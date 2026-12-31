@@ -20,7 +20,8 @@ types = {
 }
 musicasset = {
     name = localisation
-    file = scalar
+    ### The path starts at the folder of this file
+    file = filepath[music/]
     ## cardinality = 0..1
     volume = float
 }

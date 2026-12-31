@@ -11,7 +11,7 @@ mio_policy = {
 	### else use loc key my_MIO_token,
 	### loc key may use scripted loc, scope will be set with the country owning the policy
 	## cardinality = 0..1
-	name = scalar
+	name = localisation
 	### If icon provided, use GFX_key.
 	### If gfx key GFX_TAG_my_MIO_token exists, use it (where TAG is the tag of the MIO owner).
 	### If gfx key GFX_my_MIO_token exists, use it.

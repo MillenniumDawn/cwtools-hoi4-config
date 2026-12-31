@@ -7,10 +7,14 @@ country_event = {
 	picture = GFX_sample
 	is_triggered_only = yes
 	trigger = { has_war = no }
-	immediate = { sample_effect = yes }
+	immediate = {
+		sample_effect = yes
+		play_song = sample_song
+	}
 	option = {
 		name = sample_text
 		ai_chance = { base = 1 }
+		scoped_play_song = "sample_song"
 		country_event = base.1
 	}
 }
@@ -38,6 +42,8 @@ country_event = {
 	option = {
 		name = sample_text
 		ad_chance = { factor = 1 } # expect CW262
+		play_song = sample_sogn # expect CW500
+		scoped_play_song = sample_sogn # expect CW500
 	}
 }
 

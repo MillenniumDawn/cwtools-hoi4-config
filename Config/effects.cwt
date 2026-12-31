@@ -3963,11 +3963,11 @@ alias[effect:retire_ideology_leader] = variable_field
 
 ### Plays a song for every player. The song has to be part of a music station. Use scoped_play_song to play it for one country.
 ## scope = any
-alias[effect:play_song] = scalar
+alias[effect:play_song] = <musicasset>
 
 ### Plays a song only for the player of the country in scope. The song has to be part of a music station.
 ## scope = country
-alias[effect:scoped_play_song] = scalar
+alias[effect:scoped_play_song] = <musicasset>
 
 
 #if updating this, update every_country_with_original_tag

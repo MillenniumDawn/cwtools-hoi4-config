@@ -1,0 +1,56 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_SMI_sample_engine"
+		texturefile = "gfx/interface/sample.dds"
+	}
+
+	spriteType = {
+		name = "GFX_SMI_sample_engine_mistakes"
+		texturefile = "gfx/interface/sample.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sample_shine"
+		texturefile = "gfx/interface/sample.dds"
+		animation = {
+			animationmaskfile = "gfx/interface/sample.dds"
+			animationtexturefile = "gfx//interface//sample.tga"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sample_shine_mistakes"
+		texturefile = "gfx/interface/sampel.dds" # expect CW113
+		animation = {
+			animationmaskfile = "gfx/interface/sampel.dds" # expect CW113
+			animationtexturefile = "gfx/interface/sampel.dds" # expect CW113
+			animationblendmode = "ad" # expect CW240
+			animationtype = "scroling" # expect CW240
+		}
+	}
+
+	progressbartype = {
+		name = "GFX_sample_bar"
+		textureFile1 = "gfx/interface/sample.dds"
+		textureFile2 = "gfx/interface/sampel.dds" # expect CW113
+		size = { x = 100 y = 10 }
+		horizontal = yes
+		color = { 1 0 0 }
+		colortwo = { 0 0 1 }
+		steps = 100
+	}
+
+	maskedShieldType = {
+		name = "GFX_sample_shield"
+		textureFile1 = "gfx/interface/sampel.dds" # expect CW113
+		textureFile2 = "gfx/interface/sample.dds"
+	}
+}

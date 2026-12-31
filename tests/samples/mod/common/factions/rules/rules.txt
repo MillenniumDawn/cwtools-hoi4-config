@@ -1,0 +1,15 @@
+sample_faction_rule = {
+	type = call_to_war_rules
+	modifier = {
+		political_power_factor = 0.1
+		stability_factor = -0.05
+	}
+}
+
+sample_faction_rule_mistakes = {
+	type = call_to_war_rules
+	modifier = {
+		political_power_factorr = 0.1 # expect CW263
+		stability_factor = hello # expect CW240
+	}
+}

@@ -83,7 +83,7 @@ scripted_gui = {
 		value[gui_element_name] = {
 			## cardinality = 0..1
 			### Should return name of the texture in gfx file.
-			image = localisation_inline
+			image = <spriteType>
 			## cardinality = 0..1
 			frame = variable_field
 			## cardinality = 0..1

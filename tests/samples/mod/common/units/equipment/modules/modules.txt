@@ -1,0 +1,17 @@
+equipment_modules = {
+	# For the modules of the whole file
+	limit = {
+		has_dlc = "By Blood Alone"
+		has_dcl = "By Blood Alone" # expect CW263
+	}
+
+	sample_engine = {
+		category = sample_engine_type
+		sfx = sample_sound
+	}
+
+	sample_engine_mistakes = {
+		category = sample_engine_type
+		sfx = sample_sund # expect CW500
+	}
+}
