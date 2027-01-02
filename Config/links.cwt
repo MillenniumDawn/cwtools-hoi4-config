@@ -129,6 +129,20 @@ links = {
         data_source = <special_project>
     }
 
+    collection = {
+        prefix = collection:
+        from_data = yes
+        type = value
+        data_source = <collection>
+    }
+
+    script_constant = {
+        prefix = constant:
+        from_data = yes
+        type = value
+        data_source = <script_constant>
+    }
+
     ### Currently only for scope:faction!
     scope_faction = {
         prefix = scope:
