@@ -6,6 +6,41 @@ types = {
         path_extension = .gui
         skip_root_key = guiTypes
     }
+    # The game also reads elements outside of windows, by their name.
+    ## type_key_filter = windowType
+    type[windowType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = dropDownBoxType
+    type[dropDownBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = buttonType
+    type[buttonType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = guiButtonType
+    type[guiButtonType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = OverlappingElementsBoxType
+    type[OverlappingElementsBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = gridBoxType
+    type[gridBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = listBoxType
+    type[listBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = smoothListBoxType
+    type[smoothListBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = iconType
+    type[iconType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = positionType
+    type[positionType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = browserType
+    type[browserType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = instantTextBoxType
+    type[instantTextBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = textBoxType
+    type[textBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = editBoxType
+    type[editBoxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = checkboxType
+    type[checkboxType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = scrollbarType
+    type[scrollbarType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
+    ## type_key_filter = extendedScrollbarType
+    type[extendedScrollbarType] = { path = "game/interface" path_extension = .gui skip_root_key = guiTypes name_field = "name" }
 }
 
 # The scripted GUI or game screen that shows a window decides the scopes of its texts.
@@ -112,8 +147,134 @@ alias[gui:containerWindowType] = {
     ##cardinality  = 0..1
     scroll_wheel_factor = float
 }
-###Drop Down Box, seems to be hardcoded
-alias[gui:dropDownBoxType] = {
+# Each element can be in a window and directly in guiTypes.
+### Older form of containerWindowType, such as the loading screen
+alias[gui:windowType] = single_alias_right[windowType]
+## replace_scope = { this = any root = any from = any }
+windowType = single_alias_right[windowType]
+### Drop Down Box, seems to be hardcoded
+alias[gui:dropDownBoxType] = single_alias_right[dropDownBoxType]
+## replace_scope = { this = any root = any from = any }
+dropDownBoxType = single_alias_right[dropDownBoxType]
+### Button Element
+alias[gui:buttonType] = single_alias_right[buttonType]
+## replace_scope = { this = any root = any from = any }
+buttonType = single_alias_right[buttonType]
+### Older name of buttonType
+alias[gui:guiButtonType] = single_alias_right[buttonType]
+## replace_scope = { this = any root = any from = any }
+guiButtonType = single_alias_right[buttonType]
+### Hardcoded
+alias[gui:OverlappingElementsBoxType] = single_alias_right[OverlappingElementsBoxType]
+## replace_scope = { this = any root = any from = any }
+OverlappingElementsBoxType = single_alias_right[OverlappingElementsBoxType]
+### Dynamic List
+alias[gui:gridBoxType] = single_alias_right[gridBoxType]
+## replace_scope = { this = any root = any from = any }
+gridBoxType = single_alias_right[gridBoxType]
+### Dynamic List
+alias[gui:listBoxType] = single_alias_right[listBoxType]
+## replace_scope = { this = any root = any from = any }
+listBoxType = single_alias_right[listBoxType]
+### Dynamic List
+alias[gui:smoothListBoxType] = single_alias_right[smoothListBoxType]
+## replace_scope = { this = any root = any from = any }
+smoothListBoxType = single_alias_right[smoothListBoxType]
+### Non-clickable icon
+alias[gui:iconType] = single_alias_right[iconType]
+## replace_scope = { this = any root = any from = any }
+iconType = single_alias_right[iconType]
+### Unknown, seems to be only used with hardcoded things
+alias[gui:positionType] = single_alias_right[positionType]
+## replace_scope = { this = any root = any from = any }
+positionType = single_alias_right[positionType]
+### Browser, hardcoded
+alias[gui:browserType] = single_alias_right[browserType]
+## replace_scope = { this = any root = any from = any }
+browserType = single_alias_right[browserType]
+### Text box
+alias[gui:instantTextBoxType] = single_alias_right[instantTextBoxType]
+## replace_scope = { this = any root = any from = any }
+instantTextBoxType = single_alias_right[instantTextBoxType]
+### Older name of instantTextBoxType
+alias[gui:textBoxType] = single_alias_right[instantTextBoxType]
+## replace_scope = { this = any root = any from = any }
+textBoxType = single_alias_right[instantTextBoxType]
+### Editable text box - only works with hardcoded HoI4 elements
+alias[gui:editBoxType] = single_alias_right[editBoxType]
+## replace_scope = { this = any root = any from = any }
+editBoxType = single_alias_right[editBoxType]
+### Checkbox
+alias[gui:checkboxType] = single_alias_right[checkboxType]
+## replace_scope = { this = any root = any from = any }
+checkboxType = single_alias_right[checkboxType]
+alias[gui:scrollbarType] = single_alias_right[scrollbarType]
+## replace_scope = { this = any root = any from = any }
+scrollbarType = single_alias_right[scrollbarType]
+alias[gui:extendedScrollbarType] = single_alias_right[extendedScrollbarType]
+## replace_scope = { this = any root = any from = any }
+extendedScrollbarType = single_alias_right[extendedScrollbarType]
+
+single_alias[windowType] = {
+    name = value_set[gui_element_name]
+    ## cardinality = 0..1
+    ### Mouse Draggable
+    moveable = bool
+    ## cardinality = 0..1
+    moveable = int[0..1]
+    ## cardinality = 0..1
+    ### Will remove elements outside of size bounding box
+    clipping = bool
+    ## cardinality = 0..1
+    fullscreen = bool
+    ## cardinality = 0..1
+    background = ""
+    ## cardinality = 0..1
+    background = <spriteType>
+    ## cardinality = 0..inf
+    ### Background texture
+    background = {
+        ## cardinality = 0..1
+        name = value_set[gui_element_name]
+        alias_name[gui_standard] = alias_match_left[gui_standard]
+        alias_name[gui_image] = alias_match_left[gui_image]
+        ## cardinality = 0..1
+        alias_name[gui_sound] = alias_match_left[gui_sound]
+        ## cardinality = 0..1
+        alias_name[gui_localization] = alias_match_left[gui_localization]
+    }
+    ## cardinality = 0..1
+    dontRender = scalar
+    ## cardinality = 0..1
+    horizontalBorder = scalar
+    ## cardinality = 0..1
+    verticalBorder = scalar
+    alias_name[gui] = alias_match_left[gui]
+    alias_name[gui_standard] = alias_match_left[gui_standard]
+    alias_name[gui_animation] = alias_match_left[gui_animation]
+    alias_name[gui_sound] = alias_match_left[gui_sound]
+    ## cardinality = 0..1
+    verticalScrollbar = enum[scrollbar_types]
+    ## cardinality = 0..1
+    horizontalScrollbar = enum[horizontal_scrollbar_types]
+    ## cardinality = 0..1
+    autohide_scrollbars = bool
+    ## cardinality = 0..1
+    drag_scroll = {
+        ## cardinality = 0..inf
+        enum[dragScrollType]
+    }
+    ## cardinality = 0..1
+    click_to_front = bool
+    ## cardinality = 0..1
+    ### Smoothly scroll a scrollbar -- container version. Accepts yes/no or a float smoothing factor.
+    smooth_scrolling = bool
+    ## cardinality = 0..1
+    smooth_scrolling = float
+    ## cardinality = 0..1
+    scroll_wheel_factor = float
+}
+single_alias[dropDownBoxType] = {
     name = value_set[gui_element_name]
     ## cardinality = 0..1
     ### Mouse Draggable
@@ -247,8 +408,7 @@ alias[gui:dropDownBoxType] = {
         scroll_wheel_factor = float
     }
 }
-###Button Element
-alias[gui:buttonType] = {
+single_alias[buttonType] = {
     name = value_set[gui_element_name]
     ## cardinality = 0..1
     size = single_alias_right[gui_size_coordinates]
@@ -282,8 +442,7 @@ alias[gui:buttonType] = {
 	## cardinality = 0..1
 	no_clicksound = bool
 }
-### Hardcoded
-alias[gui:OverlappingElementsBoxType] = {
+single_alias[OverlappingElementsBoxType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     alias_name[gui_standard] = alias_match_left[gui_standard]
@@ -294,8 +453,7 @@ alias[gui:OverlappingElementsBoxType] = {
     ## cardinality = 0..1
     first_on_top = bool
 }
-### Dynamic List
-alias[gui:gridBoxType] = {
+single_alias[gridBoxType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     name = value_set[gridBoxType_element_name]
@@ -343,8 +501,7 @@ alias[gui:gridBoxType] = {
     }
 }
 
-### Dynamic List
-alias[gui:listBoxType] = {
+single_alias[listBoxType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     alias_name[gui_standard] = alias_match_left[gui_standard]
@@ -363,10 +520,11 @@ alias[gui:listBoxType] = {
     offset = { x = int y = int }
     ## cardinality = 0..1
     backGround = <spriteType>
+    ## cardinality = 0..1
+    priority = int
 }
 
-### Dynamic List
-alias[gui:smoothListBoxType] = {
+single_alias[smoothListBoxType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     alias_name[gui_standard] = alias_match_left[gui_standard]
@@ -390,8 +548,7 @@ alias[gui:smoothListBoxType] = {
     priority = int
 }
 
-###Non-clickable icon
-alias[gui:iconType] = {
+single_alias[iconType] = {
     ### Name referenced by scripted gui
     name = value_set[iconType_name]
     name = value_set[gui_element_name]
@@ -400,16 +557,14 @@ alias[gui:iconType] = {
     alias_name[gui_standard] = alias_match_left[gui_standard]
     alias_name[gui_localization] = alias_match_left[gui_localization]
 }
-###Unknown, seems to be only used with hardcoded things
-alias[gui:positionType] = {
+single_alias[positionType] = {
     ## cardinality = ~1..1
     name = value_set[gui_element_name]
     position = single_alias_right[gui_position]
     ## cardinality = 0..1
     scale = float
 }
-###Browser, hardcoded
-alias[gui:browserType] = {
+single_alias[browserType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     ##cardinality = ~1..1
@@ -419,8 +574,7 @@ alias[gui:browserType] = {
     ## cardinality = 0..1
     size = single_alias_right[gui_size_coordinates]
 }
-###Text box
-alias[gui:instantTextBoxType] = {
+single_alias[instantTextBoxType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     ## cardinality = 0..1
@@ -449,6 +603,8 @@ alias[gui:instantTextBoxType] = {
     ## cardinality = 0..1
     #DEBUG
     ### Missing Description, need testing
+    textureFile = filepath
+    ## cardinality = 0..1
     textureFile = <spriteType>
     ## cardinality = 0..1
     #DEBUG
@@ -465,8 +621,7 @@ alias[gui:instantTextBoxType] = {
     ## cardinality = 0..1
     truncate = bool
 }
-###Editable text box - only works with hardcoded HoI4 elements
-alias[gui:editBoxType] = {
+single_alias[editBoxType] = {
     ### Name referenced by scripted gui
     name = value_set[gui_element_name]
     ## cardinality = 0..1
@@ -496,9 +651,9 @@ alias[gui:editBoxType] = {
     ## cardinality = 0..1
     #DEBUG
     ### Missing Descriptiion, need testing
-    textureFile = <spriteType>
-    ## cardinality = 0..1
     textureFile = filepath
+    ## cardinality = 0..1
+    textureFile = <spriteType>
     ## cardinality = 0..1
     #DEBUG
     ### Vertical alignement in text box
@@ -524,8 +679,7 @@ alias[gui:editBoxType] = {
     ## cardinality = 0..1
     ignore_enter = bool
 }
-### Checkbox
-alias[gui:checkboxType] = {
+single_alias[checkboxType] = {
     name = value_set[gui_element_name]
     ## cardinality = 0..1
     buttonText = localisation
@@ -538,7 +692,7 @@ alias[gui:checkboxType] = {
     alias_name[gui_sound] = alias_match_left[gui_sound]
     alias_name[gui_localization] = alias_match_left[gui_localization]
 }
-alias[gui:scrollbarType] = {
+single_alias[scrollbarType] = {
     name = value_set[gui_element_name]
     slider = scalar
     track = scalar
@@ -557,6 +711,11 @@ alias[gui:scrollbarType] = {
     guiButtonType = {
         name = value_set[gui_element_name]
         quadTextureSprite = <spriteType>
+        # The standardlistbox_noslider of the game uses these names, do not remove
+        quadTextureSprite = slider_noslider
+        quadTextureSprite = slider_nobackground
+        quadTextureSprite = slider_downbutton
+        quadTextureSprite = slider_upbutton
         position = single_alias_right[gui_position]
         ## cardinality = 0..1
         clicksound = <soundeffect>
@@ -566,7 +725,7 @@ alias[gui:scrollbarType] = {
         parent = value[gui_element_name]
     }
 }
-alias[gui:extendedScrollbarType] = {
+single_alias[extendedScrollbarType] = {
     name = value_set[gui_element_name]
     alias_name[gui_standard] = alias_match_left[gui_standard]
 
@@ -616,7 +775,7 @@ alias[gui:extendedScrollbarType] = {
         position = single_alias_right[gui_position]
         alias_name[gui_localization] = alias_match_left[gui_localization]
     }
-    ##cardinality  = 1..1
+    ##cardinality  = 0..1
     ###Slider for scroll bar
     track = {
         name = value_set[gui_element_name]
