@@ -3,6 +3,10 @@ types = {
 	type[static_modifier] = {
 		path = "game/common/modifiers"
 		path_strict = yes
+		localisation = {
+			## primary
+			name = "$"
+		}
 		subtype[relation_modifier] = {
 			valid_relation_trigger = {
 

@@ -3,6 +3,11 @@ types = {
 	type[technology] = {
 		skip_root_key = technologies
 		path = "game/common/technologies"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[doctrine] = {
 			doctrine = yes
 		}

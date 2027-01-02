@@ -2,15 +2,30 @@ types = {
 	## unique = yes
 	type[special_project] = {
 		path = "game/common/special_projects/projects"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 	## unique = yes
 	type[sp_prototype_reward] = {
 		path = "game/common/special_projects/prototype_rewards"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 
 	## unique = yes
 	type[specialization] = {
 		path = "game/common/special_projects/specialization"
+		localisation = {
+			## primary
+			name = "$"
+			short = "$_short"
+		}
 	}
 }
 

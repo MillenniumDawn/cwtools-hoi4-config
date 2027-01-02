@@ -4,6 +4,11 @@ types = {
 		skip_root_key = unit_medals
 		path = "game/common/unit_medals"
 		path_strict = yes
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 }
 

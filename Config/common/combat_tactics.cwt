@@ -4,6 +4,10 @@ types = {
 	type[combat_tactic] = {
 		path = "game/common"
 		path_file = "combat_tactics.txt"
+		localisation = {
+			## primary
+			name = "$"
+		}
 		subtype[attacker] = {
 			is_attacker = yes
 		}
