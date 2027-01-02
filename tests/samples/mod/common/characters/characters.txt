@@ -28,6 +28,14 @@ characters = {
 		}
 	}
 
+	sample_scientist = {
+		name = sample_text
+		can_be_captured = yes
+		portraits = { civilian = { large = GFX_sample } }
+		# Without `skills` every skill starts at 1
+		scientist = { traits = { sample_scientist_trait } }
+	}
+
 	sample_character_mistakes = {
 		name = sample_text
 		portraits = {

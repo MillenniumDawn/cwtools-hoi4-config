@@ -18,6 +18,13 @@ country_event = {
 		}
 		has_railway_connection = { start_province = 1 target_province = 2 start_state = 1 target_state = 1 }
 		has_available_idea_with_traits = { idea = sample_leader_trait limit = 1 characters = yes }
+		has_available_idea_with_traits = {
+			idea = sample_leader_trait
+			limit = 1
+			ignore = { sample_idea sample_advisor }
+		}
+		has_allowed_idea_with_traits = { idea = sample_leader_trait ignore = { sample_idea sample_advisor } }
+		has_allowed_idea_with_traits = { idea = sample_leader_trait ignore = sample_advisor }
 		has_license = { archetype = infantry_equipment }
 		is_licensing_to = { target = BBB equipment = { type = infantry_equipment_0 } }
 		amount_taken_ideas = { amount = 2 categories = { country } }
@@ -110,7 +117,28 @@ country_event = {
 			rotation = 1.2
 		}
 		set_entity_position = { id = 1 x = 42 y = 21 province = 1 state = 1 z = 3 }
+		generate_scientist_character = {
+			portrait = GFX_sample
+			skills = { specialization_land = 2 }
+			traits = { sample_scientist_trait sample_scientist_trait_twice }
+		}
+		add_scientist_role = {
+			character = sample_character
+			scientist = { traits = { sample_scientist_trait sample_scientist_trait_twice } }
+		}
+		sample_character = { add_scientist_role = { scientist = { desc = sample_text } } }
+		custom_effect_tooltip = {
+			localization_key = country_leader_desc|sample_character
+			IDEOLOGY = token:democratic
+			INDENT = "  "
+		}
+		random_country_division = {
+			change_division_template = "Sample Division"
+			add_random_valid_trait_from_unit = FROM
+		}
 		capital_scope = {
+			add_province_modifier = { static_modifiers = { sample_modifier } province = 1 days = 42 }
+			remove_province_modifier = { static_modifiers = { sample_modifier } province = 1 }
 			force_update_map_mode = { limit = { has_war = yes } mapmode = sample_map_mode }
 			add_resource = { type = oil amount = 5 state = 1 days = 60 }
 			random_other_country = { limit = { has_war = no } include_invisible = yes add_stability = 0.1 }
@@ -123,6 +151,15 @@ country_event = {
 			limit = { is_operative_captured = yes }
 			harm_operative_leader = 5
 		}
+		party_leader = {
+			limit = { has_ideology = democratic }
+			set_character_flag = sample_flag
+		}
+		party_leader = { limit = { has_ideology = liberalism } set_character_flag = sample_flag }
+		# The documentation says nothing about the fields of these
+		ai_message = { type = peace id = sample }
+		every_unit_leader = { replace_unit_leader_trait = { remove = sample add = sample } }
+		add_region_efficiency = { value = 0.1 }
 	}
 }
 
@@ -140,12 +177,36 @@ country_event = {
 	trigger = {
 		can_build_railway = { start_state = 1 fallback = yes } # expect CW242
 		has_license = { archetype = infantry_equipment version = 1 } # expect CW263
+		has_allowed_idea_with_traits = {
+			idea = sample_leader_trait
+			ignore = {
+				sample_idea
+				sample_advisro # expect CW500
+			}
+		}
 		is_exiled_leader = yes # expect CW104
 	}
 	immediate = {
 		add_resource = { type = oil amount = 5 state = 1 show_state_in_tooltip = maybe } # expect CW240
 		set_entity_position = { id = 1 provnce = 1 } # expect CW263
 		add_equipment_bonus = { nam = sample_text bonus = { } } # expect CW263
+		generate_scientist_character = {
+			portrait = GFX_sampel # expect CW500
+			traits = {
+				sample_scientist_trait
+				sample_scientist_triat # expect CW500
+			}
+		}
+		custom_effect_tooltip = {
+			localization_key = country_leader_desc|sample_character
+			IDEOLOGY = token:democartic # expect CW100
+		}
+		random_country_division = {
+			change_division_template = "Sample Divison" # expect CW504
+		}
+		party_leader = {
+			limit = { has_ideology = democartic } # expect CW500
+		}
 		capital_scope = {
 			force_update_map_mode = { limit = { is_coastal = yes } mapmode = sample_map_mode } # expect CW104
 			add_equipment_bonus = { name = sample_text bonus = { } } # expect CW105

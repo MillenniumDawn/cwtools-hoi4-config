@@ -431,14 +431,20 @@ alias[trigger:has_allowed_idea_with_traits] = {
 	## cardinality = 0..1
 	limit = int
 	## cardinality = 0..1
-	### # if specified, these ideas will be ignored.
+	### These ideas are ignored. A list in { } works too.
 	ignore = {
+		## cardinality = 0..inf
 		<idea>
+		## cardinality = 0..inf
+		value[advisor_token]
 	}
 
 	## cardinality = 0..1
-	### # if specified, these ideas will be ignored.
+	### These ideas are ignored. A list in { } works too.
 	ignore = <idea>
+	## cardinality = 0..1
+	### These ideas are ignored. A list in { } works too.
+	ignore = value[advisor_token]
 	## cardinality = 0..1
 	characters = bool
 }

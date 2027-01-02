@@ -645,14 +645,20 @@ alias[trigger:has_available_idea_with_traits] = {
 	## cardinality = 0..1
 	characters = bool
 	## cardinality = 0..1
-	### # if specified, these ideas will be ignored.
+	### These ideas are ignored. A list in { } works too.
 	ignore = {
+		## cardinality = 0..inf
 		<idea>
+		## cardinality = 0..inf
+		value[advisor_token]
 	}
 
 	## cardinality = 0..1
-	### # if specified, these ideas will be ignored.
+	### These ideas are ignored. A list in { } works too.
 	ignore = <idea>
+	## cardinality = 0..1
+	### These ideas are ignored. A list in { } works too.
+	ignore = value[advisor_token]
 }
 
 ### Checks if state is claimed by country.
@@ -2124,7 +2130,13 @@ alias[trigger:received_expeditionary_forces] = {
 
 ### Checks the weather on a combat.
 ## scope = combat
-alias[trigger:is_fighting_in_weather] = scalar
+alias[trigger:is_fighting_in_weather] = enum[region_weather]
+### Checks the weather on a combat. True for any of the listed ones.
+## scope = combat
+alias[trigger:is_fighting_in_weather] = {
+	## cardinality = ~1..inf
+	enum[region_weather]
+}
 
 ### Checks building level in a state or country.
 ## scope = { state country }

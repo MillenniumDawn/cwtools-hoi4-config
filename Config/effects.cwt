@@ -89,6 +89,7 @@ alias[effect:add_province_modifier] = {
 		## cardinality = ~1..inf
 		id = enum[provinces]
 	}
+	province = enum[provinces]
 	## cardinality = 0..1
 	days = int_variable_field
 }
@@ -120,6 +121,7 @@ alias[effect:remove_province_modifier] = {
 		## cardinality = ~1..inf
 		id = enum[provinces]
 	}
+	province = enum[provinces]
 }
 
 ### Adds static modifiers to specified province.
@@ -1969,8 +1971,8 @@ alias[effect:random_owned_controlled_state] = single_alias_right[random_prio_sta
 
 ### Ai message... ?.
 ## scope = country
-# not in wiki or used in vanilla
-alias[effect:ai_message] = replace_me
+# Not in the wiki, not used in vanilla. Nobody knows its fields, so they are not checked
+alias[effect:ai_message] = ignore_field
 
 ### Executes children effects on every other country that fulfills the "limit" trigger. Excludes current country.
 ## scope = country
@@ -2483,9 +2485,9 @@ alias[effect:unlock_decision_tooltip] = {
 ## scope = { character unit_leader }
 alias[effect:boost_planning] = float
 
-#wiki doesn't know and vanilla doesn't show
+# The wiki doesn't know it and vanilla doesn't show it, so its fields are not checked
 ### Add efficiency factor to strategic region for from country.
-alias[effect:add_region_efficiency] = replace_me
+alias[effect:add_region_efficiency] = ignore_field
 
 ### Modifies resource output of specific building for this country only.
 ## scope = country
@@ -2559,10 +2561,10 @@ alias[effect:add_offsite_building] = {
 	level = int_variable_field
 }
 
-#wiki doesn't know
+# The wiki doesn't know it, so its fields are not checked
 ### Add trait to unit leader.
 ## scope = { character unit_leader }
-alias[effect:replace_unit_leader_trait] = replace_me
+alias[effect:replace_unit_leader_trait] = ignore_field
 
 ### Adds a max assignable trait slot for a general.
 ## scope = { character unit_leader }
