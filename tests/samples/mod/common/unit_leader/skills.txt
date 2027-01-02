@@ -1,0 +1,35 @@
+leader_skills = {
+	1 = {
+		cost = 100
+		type = navy
+	}
+	1 = {
+		cost = 100
+		type = operative
+		modifier = { operation_outcome = 0.025 }
+	}
+}
+
+leader_attack_skills = {
+	1 = {
+		cost = 100
+		type = corps_commander
+		modifier = { offence = 0.04 }
+	}
+	2 = {
+		cost = high # expect CW240
+		type = corps_comander # expect CW240
+		modifier = { ofence = 0.04 } # expect CW263
+	}
+	three = { # expect CW262
+		cost = 100
+		type = navy
+	}
+}
+
+leader_defence_skills = { # expect CW262
+	1 = {
+		cost = 100
+		type = navy
+	}
+}

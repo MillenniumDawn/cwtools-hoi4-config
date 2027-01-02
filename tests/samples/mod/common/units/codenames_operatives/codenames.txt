@@ -1,0 +1,15 @@
+AAA_CODENAMES = {
+	name = AAA_CODENAMES
+	for_countries = { AAA }
+	type = codename
+	fallback_name = "Agent %d"
+	unique = { "Wolf" "Sparrow" }
+}
+
+BBB_CODENAMES = {
+	name = BBB_CODENAMES
+	for_country = { BBB } # expect CW262
+	type = codenames # expect CW240
+	fallback_name = "Agent %d"
+	uniqe = { "Wolf" } # expect CW262
+}

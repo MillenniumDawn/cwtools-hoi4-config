@@ -1,0 +1,39 @@
+types = {
+	type[ai_attitude] = {
+		path = "game/common"
+		path_file = "ai_attitudes.txt"
+	}
+}
+
+ai_attitude = {
+	### The AI considers the country a target for war.
+	## cardinality = 0..1
+	antagonize = bool
+	### The AI wants to conquer the country completely.
+	## cardinality = 0..1
+	annex = bool
+	### The AI wants to weaken the country, for example by releasing countries or by guarantees for its neighbors.
+	## cardinality = 0..1
+	weaken = bool
+	### The AI wants a coalition against the country.
+	## cardinality = 0..1
+	coalition = bool
+	## cardinality = 0..1
+	vassalize = bool
+	### The AI wants an alliance with the country.
+	## cardinality = 0..1
+	ally = bool
+	### The AI wants better relations with the country.
+	## cardinality = 0..1
+	befriend = bool
+	## cardinality = 0..1
+	protect = bool
+	### The AI wants to protect itself against the country.
+	## cardinality = 0..1
+	threat = bool
+	## cardinality = 0..1
+	ignore = bool
+	### The AI wants to send warnings to the country.
+	## cardinality = 0..1
+	warn = bool
+}

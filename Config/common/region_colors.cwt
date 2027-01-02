@@ -1,0 +1,15 @@
+types = {
+	type[region_colors] = {
+		path = "game/common"
+		path_file = "region_colors.txt"
+		type_per_file = yes
+	}
+}
+
+region_colors = {
+	## cardinality = ~1..inf
+	color = {
+		## cardinality = 3..3
+		int[0..255]
+	}
+}

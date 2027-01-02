@@ -1,0 +1,5 @@
+# The game reads common/script_enums.txt only. There, this file would replace the one of the base game.
+# Without its list the operatives have no missions.
+script_enum_operative_mission_types = { # expect CW262
+	quiet_network
+}

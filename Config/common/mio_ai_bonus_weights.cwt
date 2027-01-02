@@ -1,0 +1,40 @@
+types = {
+	type[mio_ai_bonus_weights] = {
+		path = "game/common/military_industrial_organization/ai_bonus_weights"
+		type_per_file = yes
+	}
+}
+
+mio_ai_bonus_weights = {
+	### For equipment without a weight of its own. Every bonus of an organization needs a weight here, or the game logs an error.
+	## cardinality = 0..1
+	default = single_alias_right[mio_bonus_weights]
+	## cardinality = 0..inf
+	enum[equipment_bonus_type] = single_alias_right[mio_bonus_weights]
+	## cardinality = 0..inf
+	<equipment.archetype_equip> = single_alias_right[mio_bonus_weights]
+}
+
+### The higher the weight, the more the AI wants the bonus.
+single_alias[mio_bonus_weights] = {
+	## cardinality = 0..inf
+	enum[equipment_stat] = float
+	## cardinality = 0..inf
+	enum[production_stat] = float
+	## cardinality = 0..inf
+	enum[mio_organization_modifier] = float
+}
+
+enums = {
+	enum[mio_organization_modifier] = {
+		military_industrial_organization_design_team_assign_cost
+		military_industrial_organization_design_team_change_cost
+		military_industrial_organization_funds_gain
+		military_industrial_organization_industrial_manufacturer_assign_cost
+		military_industrial_organization_policy_cooldown
+		military_industrial_organization_policy_cost
+		military_industrial_organization_research_bonus
+		military_industrial_organization_size_up_requirement
+		military_industrial_organization_task_capacity
+	}
+}

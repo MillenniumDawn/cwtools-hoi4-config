@@ -1,0 +1,10 @@
+search_filters = {
+	name = sample_light_tanks
+	values = { light_tank_chassis light_tank_flame_chassis }
+}
+
+search_filters = {
+	name = sample_planes
+	value = { small_plane_airframe } # expect CW262
+	values = { small_plane_airfrme } # expect CW500
+}
