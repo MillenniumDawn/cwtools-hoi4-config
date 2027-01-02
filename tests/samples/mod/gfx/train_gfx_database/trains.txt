@@ -1,0 +1,34 @@
+wagon_data = {
+	entity = sample_train_1_entity
+	scale = 0.5
+	rotation = 90
+	length = 2.0
+	shift = { 0.0 0.6 0.0 }
+}
+wagon_data = {
+	entity = sample_train_2_entity # expect CW500
+	scale = small # expect CW240
+	shift = { 0.0 0.6 } # expect CW242
+	lenght = 2.0 # expect CW263
+}
+
+default = {
+	infantry_equipment = {
+		locomotives = { sample_train_1_entity }
+		wagons = { sample_train_1_entity sample_train_2_entity }
+	}
+}
+europe = {
+	infantry_equipment_0 = {
+		wagon_0 = sample_train_1_entity
+		wagons = { sample_trian_1_entity } # expect CW500
+	}
+}
+AAA = {
+	infantry_equipement = { # expect CW262
+		wagons = { sample_train_1_entity }
+	}
+	infantry_equipment = {
+		locomotive = { sample_train_1_entity } # expect CW262
+	}
+}

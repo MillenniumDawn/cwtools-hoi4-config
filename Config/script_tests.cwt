@@ -1,0 +1,45 @@
+types = {
+	type[script_tests] = {
+		path = "game/tests"
+		type_per_file = yes
+	}
+}
+
+### Tests that the game evaluates once per day and reports in logs/tests
+script_tests = {
+	### After this date the game evaluates none of these tests and writes their report
+	last_date = date_field
+	tests = {
+		### The name says what has happened when the test fails
+		## cardinality = 1..inf
+		scalar = {
+			### The share of runs that may fail, 0 without it
+			## cardinality = 0..1
+			acceptable_fail_rate = float[0.0..1.0]
+			### Tests have no scope: start with a country, a state or a loop
+			## replace_scope = { this = invalid root = invalid }
+			success = {
+				## cardinality = 1..inf
+				alias_name[trigger] = alias_match_left[trigger]
+			}
+			### The game also writes a save when this is true
+			## replace_scope = { this = invalid root = invalid }
+			fail = {
+				## cardinality = 1..inf
+				alias_name[trigger] = alias_match_left[trigger]
+			}
+			### The number of results after which the test ends, 1 without it. -1 for no end
+			## cardinality = 0..1
+			run_count = int[-1..inf]
+			### More values for the report
+			## cardinality = 0..1
+			loggers = {
+				## cardinality = 0..inf
+				log_equipment_in_field = {
+					country = enum[country_tags]
+					value = <equipment>
+				}
+			}
+		}
+	}
+}

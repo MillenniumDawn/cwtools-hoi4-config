@@ -1,0 +1,8 @@
+last_dat = 2005.2.1 # expect CW242 CW263
+
+tests = {
+	AAA_gone_before_2005 = {
+		success = { date > 2005.1.1 }
+		fail = { country_exist = AAA } # expect CW263
+	}
+}

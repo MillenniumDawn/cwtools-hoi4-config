@@ -1,0 +1,38 @@
+last_date = 2005.2.1
+
+tests = {
+	AAA_gone_before_2005 = {
+		acceptable_fail_rate = 0.2
+		success = { date > 2005.1.1 }
+		fail = {
+			date < 2005.1.1
+			NOT = { country_exists = AAA }
+			any_country = { is_ai = yes }
+		}
+		run_count = -1
+		loggers = {
+			log_equipment_in_field = {
+				country = AAA
+				value = infantry_equipment
+			}
+		}
+	}
+	AAA_loses_capital = { # expect CW242
+		acceptable_fail_rate = 20 # expect CW240
+		success = {
+			is_ai = yes # expect CW104
+			AAA = { is_capital = yes } # expect CW104
+			date > 2005.Janury # expect CW240
+		}
+		failure = { # expect CW262
+			date < 2005.1.1
+		}
+		run_count = 0.5 # expect CW240
+		loggers = {
+			log_equipment_in_field = {
+				country = AAB # expect CW292
+				value = infantry_equipement # expect CW500
+			}
+		}
+	}
+}

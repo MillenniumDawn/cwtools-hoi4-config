@@ -1,0 +1,22 @@
+types = {
+	type[combat_sound] = {
+		path = "game/sound/combat_sounds"
+	}
+}
+
+### A sound of the battles on the map
+combat_sound = {
+	## severity = warning
+	sound_effect = <soundeffect>
+	### The units whose battles have this sound
+	units = {
+		## cardinality = 1..inf
+		## severity = warning
+		<unit>
+	}
+	### From how many divisions to how many, -1 for no limit
+	divisions_range = {
+		## cardinality = 2..2
+		int[-1..inf]
+	}
+}

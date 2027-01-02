@@ -1,0 +1,14 @@
+sample_battle_sound = {
+	sound_effect = "sample_battle"
+	units = { base_ship }
+	divisions_range = { 5 -1 }
+}
+sample_misspelled_sound = {
+	sound_effect = "sample_batle" # expect CW500
+	units = {
+		base_ship
+		base_shop # expect CW500
+	}
+	divisions_range = { 5 } # expect CW242
+	division_range = { 5 -1 } # expect CW262
+}

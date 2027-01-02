@@ -1,0 +1,124 @@
+types = {
+	### A page of the tutorial
+	## type_key_filter = tutorial
+	type[tutorial_page] = {
+		path = "game/tutorial"
+		name_field = "window"
+	}
+	### Help that opens with a window or an alert
+	## type_key_filter = hint
+	type[tutorial_hint] = {
+		path = "game/tutorial"
+		name_field = "window"
+	}
+}
+
+tutorial_page = {
+	window = scalar
+	## cardinality = 0..1
+	text = scalar
+	## cardinality = 0..1
+	state = <state>
+	## cardinality = 0..1
+	highlight_states_trigger = {
+		## cardinality = 1..inf
+		<state>
+	}
+	## cardinality = 0..1
+	highlight_provinces = {
+		## cardinality = 1..inf
+		enum[provinces]
+	}
+	### The province that an arrow points at
+	## cardinality = 0..1
+	direction_pointer = enum[provinces]
+	### The window of the elements in the next `show_objects_in_window`
+	## cardinality = 0..inf
+	show_in_window = scalar
+	## cardinality = 0..inf
+	show_objects_in_window = {
+		## cardinality = 1..inf
+		scalar
+	}
+	## cardinality = 0..inf
+	open_hint = single_alias_right[tutorial_open_hint]
+	### What the player has to do
+	## cardinality = 0..inf
+	enum[tutorial_task] = {
+		### The text of the task in the window
+		textbox = scalar
+		## cardinality = 0..1
+		state = <state>
+		## cardinality = 0..1
+		units = int
+	}
+	## cardinality = 0..inf
+	enum[tutorial_task_with_country] = {
+		textbox = scalar
+		target = enum[country_tags]
+	}
+	## cardinality = 0..inf
+	offensive_order = {
+		textbox = scalar
+		target = enum[provinces]
+	}
+}
+
+tutorial_hint = {
+	window = scalar
+	## cardinality = 0..1
+	open_on_window = scalar
+	## cardinality = 0..1
+	open_on_object_shown = scalar
+	## cardinality = 0..1
+	open_on_alert = scalar
+	### Only when the country has enough experience, or only when it has not
+	## cardinality = 0..1
+	has_exp = bool
+	## cardinality = 0..inf
+	show_in_window = scalar
+	## cardinality = 0..inf
+	show_objects_in_window = {
+		## cardinality = 1..inf
+		scalar
+	}
+	## cardinality = 0..inf
+	open_hint = single_alias_right[tutorial_open_hint]
+}
+
+### A button that opens another hint
+single_alias[tutorial_open_hint] = {
+	hint = <tutorial_hint>
+	button = scalar
+	## cardinality = 0..1
+	use_hint_position = bool
+}
+
+enums = {
+	enum[tutorial_task] = {
+		airbase
+		airwings_assigned
+		airwings_missions
+		battleplan_executed
+		command_group
+		command_group_selected
+		commander
+		default_mapmode
+		frontline
+		has_set_nat_focus
+		is_queue_div
+		is_researching_tech
+		move_camera_to
+		select_all_divs_in
+		troops_in_port
+		troops_in_transit
+		unpaused
+		use_civ_fac
+		use_mil_fac
+		use_nav_dock
+	}
+	enum[tutorial_task_with_country] = {
+		annex
+		surrender
+	}
+}
