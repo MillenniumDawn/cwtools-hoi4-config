@@ -49,9 +49,9 @@ ideology = {
 
 		dynamic_faction_names = {
 			## cardinality = 0..inf
+			## severity = warning
+			## required_any_instance = { localisation = $ }
 			localisation
-			## cardinality = 0..inf
-			scalar
 		}
 
 		### RGB color of ideology.

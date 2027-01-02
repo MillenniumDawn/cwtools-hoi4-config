@@ -404,6 +404,8 @@ alias[trigger:collection_size] = {
 	input = enum[built_in_collections]
 	### Anonymous collection
 	input = single_alias_right[anonymous_collection]
+	## cardinality = 0..1
+	operators = single_alias_right[collection_operators]
 	### Supports multiple "value" fields. Supported operators: <, >, = (THIS IS NOT TRUE AS OF 1.17.0.7). Variables can be used
 	## cardinality = ~1..inf
 	value = variable_field

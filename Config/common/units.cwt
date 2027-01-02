@@ -101,7 +101,7 @@ unit = {
 		allowed_battalion_groups = {
 			## cardinality = ~1..inf
 			### The `group` of a line unit
-			value[battalion_group]
+			enum[battalion_group]
 		}
 		need = {
 			## cardinality = ~1..inf
@@ -451,6 +451,21 @@ enums = {
 		naval_patrol
 		barrage_mission
 		sam_mission
+	}
+	complex_enum[battalion_group] = {
+		path = "game/common/units"
+		path_strict = yes
+		start_from_root = yes
+		name = {
+			sub_units = {
+				scalar = {
+					group = enum_name
+					group = {
+						enum_name
+					}
+				}
+			}
+		}
 	}
 	complex_enum[unit_category] = {
 		path = "game/common/unit_tags"

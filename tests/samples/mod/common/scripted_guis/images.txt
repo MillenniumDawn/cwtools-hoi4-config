@@ -1,0 +1,14 @@
+scripted_gui = {
+	sample_gui_images = {
+		context_type = player_context
+		window_name = sample_window
+		properties = {
+			sample_icon = {
+				image = GFX_sample
+				frame = 2
+			}
+			sample_circle = { image = "[sample_scripted_loc]" }
+			sample_icon_mistakes = { image = GFX_sampel } # expect CW500
+		}
+	}
+}

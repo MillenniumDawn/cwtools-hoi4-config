@@ -1,0 +1,31 @@
+falloff = {
+	name = "sample_falloff"
+	min_distance = 10
+	max_distance = 100
+	height_scale = 1.5
+	type = linear
+}
+
+sound = {
+	name = "sample_wave"
+	file = "sample.wav"
+}
+
+soundeffect = {
+	name = "sample_sound"
+	falloff = "sample_falloff"
+	sounds = { sound = "sample_wave" }
+	is3d = yes
+}
+
+falloff = {
+	name = "sample_falloff_mistakes"
+	min_distanc = 10 # expect CW263
+	type = linaer # expect CW240
+}
+
+soundeffect = {
+	name = "sample_sound_mistakes"
+	falloff = "sample_fallof" # expect CW500
+	sounds = { sound = "sampel_wave" } # expect CW500
+}

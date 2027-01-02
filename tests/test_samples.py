@@ -22,7 +22,7 @@ def expected_findings():
     script = (
         p
         for p in (SAMPLES / "mod").rglob("*")
-        if p.suffix in {".txt", ".gui", ".asset"}
+        if p.suffix in {".txt", ".gui", ".gfx", ".asset"}
     )
     for path in sorted(script):
         file = path.relative_to(ROOT).as_posix()

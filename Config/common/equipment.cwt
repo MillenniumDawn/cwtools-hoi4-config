@@ -130,6 +130,13 @@ types = {
 		## required_any_instance = { spriteType = GFX_EMI_$ spriteType = GFX_SMI_$ }
 		subtype[module_icon] = { }
 	}
+	# Named after its DLC. With an instance called `limit`, 4.2.2 and older no longer check the scopes in any `limit` block.
+	## type_key_filter = limit
+	type[module_limit] = {
+		skip_root_key = equipment_modules
+		path = "game/common/units/equipment/modules"
+		name_field = "has_dlc"
+	}
 	## unique = yes
 	type[critical_part] = {
 		skip_root_key = critical_parts
@@ -544,6 +551,12 @@ upgrade = {
 	}
 }
 
+### The modules of this file only exist when these triggers are true, such as `has_dlc = "By Blood Alone"`.
+module_limit = {
+	## cardinality = 0..inf
+	alias_name[trigger] = alias_match_left[trigger]
+}
+
 module = {
 	## cardinality = 0..1
 	abbreviation = localisation_inline
@@ -557,8 +570,10 @@ module = {
 	parent = <module>
 	## cardinality = 0..1
 	gfx = scalar
+	### The sound effect of the module in the equipment designer
 	## cardinality = 0..1
-	sfx = scalar
+	## severity = warning
+	sfx = <soundeffect>
 	## cardinality = 0..1
 	allow_equipment_type = enum[equipment_category]
 	## cardinality = 0..1
