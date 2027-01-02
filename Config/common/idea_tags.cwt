@@ -2,6 +2,10 @@ types = {
 	type[idea_category] = {
 		path = "game/common/idea_tags"
 		skip_root_key = idea_categories
+		localisation = {
+			## primary
+			name = "$"
+		}
 		subtype[slot] = {
 			## cardinality = 1..inf
 			slot = scalar

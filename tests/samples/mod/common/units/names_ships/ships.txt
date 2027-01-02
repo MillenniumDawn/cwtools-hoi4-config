@@ -1,0 +1,10 @@
+sample_ship_names = {
+	name = sample_text
+	type = ship
+	ship_types = {
+		screen_ship
+		base_ship
+		sample_ship
+		corvette # expect CW500
+	}
+}

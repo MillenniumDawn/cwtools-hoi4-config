@@ -1,0 +1,30 @@
+# Collections that are written where they are used
+sample_collection_trigger = {
+	collection_size = {
+		input = {
+			input = game:all_states
+			operators = { is_core_of = ROOT }
+		}
+		value > 5
+	}
+	# The game's documentation of the operators writes them here
+	collection_size = {
+		input = game:all_countries
+		operators = {
+			owned_states
+			is_not_core_of = ROOT
+			limit = { is_coastal = yes }
+		}
+		value > 5
+	}
+}
+
+sample_collection_trigger_mistakes = {
+	collection_size = {
+		input = {
+			input = game:all_countries
+			operators = { controled_states } # expect CW264
+		}
+		value > 5
+	}
+}

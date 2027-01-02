@@ -3,6 +3,11 @@ types = {
 	type[technology] = {
 		skip_root_key = technologies
 		path = "game/common/technologies"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[doctrine] = {
 			doctrine = yes
 		}
@@ -28,7 +33,7 @@ types = {
 ## replace_scope = { this = country root = country }
 technology = {
 	## cardinality = 0..1
-	doctrine_name = scalar
+	doctrine_name = localisation
 
 	## cardinality = 0..1
 	show_equipment_icon = bool

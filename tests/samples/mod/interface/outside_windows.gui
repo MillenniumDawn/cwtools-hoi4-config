@@ -1,0 +1,190 @@
+guiTypes = {
+	# Like the loading screen of the game
+	windowType = {
+		name = "sample_loading_screen"
+		backGround = ""
+		position = { x = 0 y = 0 }
+		size = { x = 1024 y = 768 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = "0"
+		verticalBorder = ""
+		fullScreen = yes
+		Orientation = "UPPER_LEFT"
+
+		listBoxType = {
+			name = "sample_loading_list"
+			position = { x = 0 y = 0 }
+			size = { x = 100 y = 100 }
+			priority = 100
+			scrollbartype = "sample_bare_slider"
+		}
+
+		windowType = {
+			name = "sample_loading_status"
+			position = { x = 0 y = 0 }
+			size = { x = 100 y = 100 }
+
+			guiButtonType = {
+				name = "sample_loading_button"
+				position = { x = 0 y = 0 }
+				quadTextureSprite = "GFX_sample"
+			}
+
+			guiButtonType = {
+				name = "sample_loading_button_mistakes"
+				position = { x = 0 y = 0 }
+				quadTextureSprite = "GFX_sampel" # expect CW500
+			}
+		}
+	}
+
+	windowType = {
+		name = "sample_window_mistakes"
+		position = { x = 0 y = zero } # expect CW240
+		size = { x = 1024 y = 768 }
+		moveable = 2 # expect CW240
+		full_screen = yes # expect CW263
+	}
+
+	iconType = {
+		name = "sample_range_bar"
+		position = { x = 0 y = 0 }
+		spriteType = "GFX_sample"
+	}
+
+	iconType = {
+		name = "sample_range_bar_mistakes"
+		position = { x = 0 y = 0 }
+		spriteType = "GFX_sampel" # expect CW500
+		bogus_field = 5 # expect CW263
+	}
+
+	positionType = {
+		name = "sample_spacing"
+		position = { x = 96 y = 130 }
+	}
+
+	positionType = {
+		name = "sample_spacing_mistakes"
+		postion = { x = 96 y = 130 } # expect CW262
+		position = { x = 96 y = 130 }
+	}
+
+	textBoxType = {
+		name = "sample_tooltip"
+		position = { x = 0 y = 0 }
+		textureFile = "gfx\\interface\\sample.dds"
+		font = "sample_font"
+		borderSize = { x = 18 y = 18 }
+		maxWidth = 400
+		maxHeight = 256
+	}
+
+	textBoxType = {
+		name = "sample_tooltip_mistakes"
+		position = { x = 0 y = 0 }
+		textureFile = "gfx\\interface\\sampel.dds" # expect CW113
+		font = "sampel_font" # expect CW504
+		borderSize = { x = 18 y = 18 }
+		maxWidth = hello # expect CW240
+		maxHeight = 256
+	}
+
+	instantTextBoxType = {
+		name = "sample_label_mistakes"
+		position = { x = 0 y = 0 }
+		font = "sample_font"
+		pdx_tooltip = "sample_txt" # expect CW100
+		maxWidth = 400
+		bogus_block = { x = 5 } # expect CW262
+	}
+
+	buttonType = {
+		name = "sample_template_button"
+		position = { x = 0 y = 0 }
+		spriteType = "GFX_sample"
+		buttonText = "sample_text"
+		buttonFont = "sample_font"
+	}
+
+	buttonType = {
+		name = "sample_template_button_mistakes"
+		position = { x = 0 y = 0 }
+		spriteType = "GFX_sample"
+		orientation = "UPPER" # expect CW240
+	}
+
+	extendedScrollbarType = {
+		name = "sample_slider_without_track"
+		position = { x = 0 y = 0 }
+		size = { width = 12 height = 18 }
+
+		slider = {
+			name = "Slider"
+			quadTextureSprite = "GFX_sample"
+			position = { x = 0 y = 0 }
+		}
+	}
+
+	extendedScrollbarType = {
+		name = "sample_slider_mistakes"
+		position = { x = 0 y = 0 }
+		size = { width = 12 height = 18 }
+		smooth_scroling = 0.25 # expect CW263
+
+		slider = {
+			name = "Slider"
+			quadTextureSprite = "GFX_sampel" # expect CW500
+			position = { x = 0 y = 0 }
+		}
+	}
+
+	# Like the scrollbar in the core.gui of the game that shows no slider
+	scrollbarType = {
+		name = "sample_bare_slider"
+		slider = "sample_slider_button"
+		track = "sample_track_button"
+		leftbutton = "sample_up_button"
+		rightbutton = "sample_down_button"
+		size = { x = 16 y = 16 }
+		position = { x = 0 y = 0 }
+		priority = 100
+		borderSize = { x = 24 y = 24 }
+		maxValue = 1
+		minValue = 0
+		stepSize = 0.01
+		startValue = 0
+		horizontal = 0
+
+		guiButtonType = {
+			name = "sample_slider_button"
+			quadTextureSprite = "slider_noslider"
+			position = { x = 0 y = 0 }
+		}
+
+		guiButtonType = {
+			name = "sample_track_button"
+			quadTextureSprite = "slider_nobackground"
+			position = { x = 0 y = 0 }
+		}
+
+		guiButtonType = {
+			parent = "sample_slider_button"
+			name = "sample_up_button"
+			quadTextureSprite = "slider_downbutton"
+			position = { x = 0 y = 0 }
+		}
+
+		guiButtonType = {
+			parent = "sample_slider_button"
+			name = "sample_down_button"
+			quadTextureSprite = "slider_upbuton" # expect CW500
+			position = { x = 0 y = 120 }
+		}
+	}
+
+	icnoType = { # expect CW262
+		name = "sample_misspelled_element"
+	}
+}

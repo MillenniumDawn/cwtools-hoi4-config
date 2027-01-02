@@ -1,0 +1,45 @@
+terrain_modifiers = {
+	temperature = {
+		terrain = { type = "desert" value = 5.0 }
+	}
+	mud = {
+		terrain = { type = "dessert" value = 0.1 } # expect CW500
+		terain = { type = "desert" value = 0.1 } # expect CW262
+	}
+	sandstrom = { # expect CW262
+		terrain = { type = "desert" value = 0.8 }
+	}
+}
+
+settings = {
+	temperature = {
+		temperature_variation = 2.0
+		max_temperature_change = 6.0
+		weather_very_cold = { -12.0 -4.0 }
+		weather_very_cld = { -100.0 -12.0 } # expect CW262
+	}
+	arctic_water = {
+		arctic_water_temperature = { -5.0 0.0 }
+		arctic_water_end_temperature = { 1.0 } # expect CW242
+	}
+	chance_increase = {
+		mud = { 15.0 0.10 }
+	}
+	duration = {
+		snow = { 5 20 }
+		snowing = { 5 20 } # expect CW262
+	}
+	visual_mud_effects = { weather_very_wet } # expect CW500
+	performance = { provinces_per_update = many } # expect CW240
+}
+
+weather_effects = {
+	snow = {
+		weather_effect = { entity = snow_entity }
+		weather_effect = { entity = snw_entity small = yes } # expect CW500
+	}
+}
+
+weather_effect = { # expect CW262
+	blizzard = { }
+}

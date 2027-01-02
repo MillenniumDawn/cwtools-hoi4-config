@@ -3,11 +3,21 @@ types = {
 	type[country_leader_trait] = {
 		skip_root_key = leader_traits
 		path = "game/common/country_leader"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 	## unique = yes
 	type[unit_leader_trait] = {
 		path = "game/common/unit_leader"
 		skip_root_key = leader_traits
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[corps_commander] = {
 			type = corps_commander
 		}
@@ -48,6 +58,11 @@ types = {
 	## unique = yes
 	type[scientist_trait] = {
 		path = "game/common/scientist_traits"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 }
 

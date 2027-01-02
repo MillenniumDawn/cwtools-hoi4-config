@@ -1,0 +1,23 @@
+types = {
+	## unique = yes
+	type[frontend_background] = {
+		path = "game/common/frontend/backgrounds"
+		### `x` is the picture `gfx/loadingscreens/x.dds`. Without the sprite `GFX_x_small` the list of backgrounds shows the default one.
+		## severity = warning
+		## required_instances = { spriteType = GFX_$_small }
+		subtype[small_picture] = { }
+	}
+}
+
+### A background of the main menu. Its name is the picture in `gfx/loadingscreens`.
+frontend_background = {
+	### The DLC that this background needs.
+	## cardinality = 0..1
+	dlc_allowed = scalar
+	### The language for which this background is the default.
+	## cardinality = 0..1
+	locale = scalar
+	### Used instead of `GFX_frontend_bg_basic`, for another resolution or other effects.
+	## cardinality = 0..1
+	gfx = <spriteType>
+}

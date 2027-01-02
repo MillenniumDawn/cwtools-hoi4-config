@@ -14,7 +14,22 @@ sample_category_icons = {
 	icon = GFX_decision_category_sample_economi # expect CW500
 }
 
+sample_category_highlights = {
+	highlight_states = {
+		highlight_state_targets = { state = 1 }
+		highlight_provinces = { 1 2 }
+		highlight_only_provinces = yes
+		highlight_color_before_active = 2
+		highlight_color_while_active = 3
+	}
+}
+
 sample_category_mistakes = {
+	highlight_states = {
+		highlight_states_trigger = { is_controlled_by = ROOT }
+		highlight_color_before_active = white # expect CW240
+		highlight_color_while_active = red # expect CW240
+	}
 	priority = high # expect CW240
 	alowed = { tag = AAA } # expect CW262
 	visible_when_empty = perhaps # expect CW240

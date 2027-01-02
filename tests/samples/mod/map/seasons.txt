@@ -1,0 +1,38 @@
+winter = { # expect CW242
+	start_date = 00.12.01
+	end_date = 00.02.30
+	hsv_north = { 0.0 0.1 1.0 }
+	hsv_center = { 0.0 1.0 1.0 }
+	hsv_south = { 0.0 1.0 1.0 }
+	colorbalance_north = { 0.9 0.9 1.0 }
+	colorbalance_center = { 1.0 1.0 1.0 }
+	colorbalance_south = { 1.0 1.0 1.0 }
+}
+spring = { # expect CW242
+	start_date = 10.March # expect CW240
+	end_date = 00.04.22
+	hsv_north = { 0.0 0.1 1.0 1.0 } # expect CW242
+	hsv_centre = { 0.0 1.0 1.0 } # expect CW262
+	hsv_south = { 0.0 1.0 1.0 }
+	colorbalance_north = { 0.9 0.9 1.0 }
+	colorbalance_center = { 1.0 1.0 1.0 }
+	colorbalance_south = { 1.0 1.0 1.0 }
+}
+summer = {
+	start_date = 00.05.20
+	end_date = 00.09.10
+	hsv_north = { 0.0 0.1 1.0 }
+	hsv_center = { 0.0 1.0 1.0 }
+	hsv_south = { 0.0 1.0 1.0 }
+	colorbalance_north = { 0.9 0.9 1.0 }
+	colorbalance_center = { 1.0 1.0 1.0 }
+	colorbalance_south = { 1.0 1.0 1.0 }
+}
+tree_winter = {
+	start_date = 00.11.15
+	end_date = 00.12.01
+}
+tree_winter3 = { # expect CW262
+	start_date = 00.11.15
+	end_date = 00.12.01
+}

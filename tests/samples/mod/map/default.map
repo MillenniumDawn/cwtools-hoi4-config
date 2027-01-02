@@ -1,0 +1,14 @@
+definitions = "definition.csv"
+provinces = "province.bmp" # expect CW113
+positions = "colors.txt"
+terrain = "colors.txt"
+rivers = "colors.txt"
+heightmap = "colors.txt"
+tree_definition = "colors.txt"
+continent = "continent.txt"
+adjacency_rules = "colors.txt"
+adjacencies = "adjacencies.csv"
+ambient_object = "ambient_object.txt"
+seasons = "seasons.txt"
+season = "seasons.txt" # expect CW263
+tree = { 3 4 7 10 }

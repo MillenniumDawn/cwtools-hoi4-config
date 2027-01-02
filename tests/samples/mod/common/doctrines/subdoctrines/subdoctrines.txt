@@ -7,9 +7,18 @@ sample_subdoctrine = {
 	reward_gfx = GFX_sample
 	xp_cost = 100
 	xp_type = army
+	available = yes
+	visible = yes
+	modifiers = { stability_factor = 0.05 }
 	rewards = {
 		# Mastery per reward (#5)
 		sample_reward = {
+			mastery = 50
+			stability_factor = 0.05
+			modifiers = { stability_factor = 0.05 }
+		}
+		# A reward without a name (#74)
+		{
 			mastery = 50
 			stability_factor = 0.05
 		}
@@ -27,6 +36,11 @@ sample_subdoctrine_mistakes = {
 	xp_type = armi # expect CW240
 	rewards = {
 		sample_reward_mistakes = {
+			mastery = high # expect CW240
+			mastry = 50 # expect CW267
+			modifiers = { stabilty_factor = 0.05 } # expect CW263
+		}
+		{
 			mastery = high # expect CW240
 			mastry = 50 # expect CW267
 		}

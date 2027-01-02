@@ -8,9 +8,19 @@ sample_collection = {
 	}
 }
 
+sample_state_collection = {
+	input = game:scope
+	operators = {
+		faction_members
+		owned_states
+		is_not_core_of = ROOT
+	}
+}
+
 sample_collection_mistakes = {
 	input = game:all_countries
 	operators = {
+		owned_state # expect CW264
 		limit = { has_wra = yes } # expect CW263
 	}
 }

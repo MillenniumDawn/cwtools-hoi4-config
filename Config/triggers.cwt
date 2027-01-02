@@ -93,12 +93,8 @@ alias[trigger:any_country] = single_alias_right[any_all_trigger_clause]
 ## scope = any
 alias[trigger:check_variable] = {
 	var = value[variable]
-	#### Without this line, 4.2.2 and older report a scoped built-in such as `global.num_days`
-	var = scalar
 	value = variable_field
 	value = scope_field
-	#### This exists to cull unsupported values. Values above provide some autofill
-	value = scalar
 	## cardinality = 0..1
 	### Defaults to greater_than_or_equals.
 	compare = enum[var_compares]
@@ -111,8 +107,6 @@ alias[trigger:check_variable] = {
 alias[trigger:check_variable] = {
 	value[variable] = variable_field
 	value[variable] = scope_field
-	#### This exists to cull unsupported values. Values above provide some autofill
-	value[variable] = scalar
 	### Defaults to greater_than_or_equals.
 	## cardinality = 0..1
 	compare = enum[var_compares]
@@ -369,7 +363,7 @@ alias[trigger:ships_in_area] = {
 	## cardinality = 0..1
 	type = <unit.ship_unit>
 	## cardinality = 0..1
-	type = enum[ship_units]
+	type = enum[equipment_category]
 	area = <strategic_region>
 	size = int
 }
@@ -391,7 +385,7 @@ alias[trigger:has_army_size] = {
 alias[trigger:has_navy_size] = {
 	size = float
 	## cardinality = 0..1
-	type = enum[ship_units]
+	type = enum[equipment_category]
 	## cardinality = 0..1
 	unit = <unit.ship_unit>
 	## cardinality = 0..1
@@ -645,14 +639,20 @@ alias[trigger:has_available_idea_with_traits] = {
 	## cardinality = 0..1
 	characters = bool
 	## cardinality = 0..1
-	### # if specified, these ideas will be ignored.
+	### These ideas are ignored. A list in { } works too.
 	ignore = {
+		## cardinality = 0..inf
 		<idea>
+		## cardinality = 0..inf
+		value[advisor_token]
 	}
 
 	## cardinality = 0..1
-	### # if specified, these ideas will be ignored.
+	### These ideas are ignored. A list in { } works too.
 	ignore = <idea>
+	## cardinality = 0..1
+	### These ideas are ignored. A list in { } works too.
+	ignore = value[advisor_token]
 }
 
 ### Checks if state is claimed by country.
@@ -837,7 +837,7 @@ alias[trigger:ships_in_state_ports] = {
 	state = <state>
 	size = float
 	## cardinality = 0..1
-	type = enum[ship_units]
+	type = enum[equipment_category]
 }
 
 ### Check if country is a major.
@@ -1803,9 +1803,6 @@ alias[trigger:is_in_array] = {
 	array = single_alias_right[array]
 	value = variable_field
 	value = scope_field
-	value = value[token]
-	#### Any other element passes too. The lines above offer the likely ones
-	value = scalar
 }
 
 ### Checks if an element is in array.
@@ -1813,9 +1810,6 @@ alias[trigger:is_in_array] = {
 alias[trigger:is_in_array] = {
 	value[array] = variable_field
 	value[array] = scope_field
-	value[array] = value[token]
-	#### Any other element passes too. The lines above offer the likely ones
-	value[array] = scalar
 }
 
 ### Adds an element to a temporary array.
@@ -1852,6 +1846,14 @@ alias[trigger:add_to_temp_array] = {
 ## scope = any
 alias[trigger:remove_from_temp_array] = {
 	array = value[array]
+	### Optional, use value or this. If neither it removes last element.
+    index = int_variable_field_32
+}
+
+### Removes an element from a temporary array using value or index.
+## scope = any
+alias[trigger:remove_from_temp_array] = {
+	array = value[array]
 	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = variable_field_32
@@ -1861,14 +1863,6 @@ alias[trigger:remove_from_temp_array] = {
 	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = enum[country_tags]
-}
-
-### Removes an element from a temporary array using value or index.
-## scope = any
-alias[trigger:remove_from_temp_array] = {
-	array = value[array]
-	### Optional, use value or this. If neither it removes last element.
-    index = int_variable_field_32
 }
 
 ### Removes an element from a temporary array using value or index.
@@ -2124,7 +2118,13 @@ alias[trigger:received_expeditionary_forces] = {
 
 ### Checks the weather on a combat.
 ## scope = combat
-alias[trigger:is_fighting_in_weather] = scalar
+alias[trigger:is_fighting_in_weather] = enum[region_weather]
+### Checks the weather on a combat. True for any of the listed ones.
+## scope = combat
+alias[trigger:is_fighting_in_weather] = {
+	## cardinality = ~1..inf
+	enum[region_weather]
+}
 
 ### Checks building level in a state or country.
 ## scope = { state country }

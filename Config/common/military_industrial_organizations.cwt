@@ -2,6 +2,11 @@ types = {
 	## unique = yes
 	type[military_industrial_organization] = {
 		path = "game/common/military_industrial_organization/organizations"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[deletes_initial_trait] = {
 			delete_included_values = {
 				initial_trait

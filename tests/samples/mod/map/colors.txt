@@ -1,0 +1,4 @@
+color = { 4 144 178 }
+color = { 4 144 } # expect CW242
+color = { 4 144 278 } # expect CW242 CW264
+colour = { 4 144 178 } # expect CW262

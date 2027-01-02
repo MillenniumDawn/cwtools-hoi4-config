@@ -166,7 +166,9 @@ alias[trigger:has_country_leader] = {
 alias[trigger:has_country_leader] = {
 	## cardinality = 0..1
 	ruling_only = bool
-	name = scalar
+	### The name, as the character or `create_country_leader` has it.
+	name = value[country_leader_name]
+	name = enum[character_name]
 }
 ###Check if country has character with specified ID.
 ## scope = country

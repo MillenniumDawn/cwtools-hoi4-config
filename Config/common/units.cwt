@@ -4,6 +4,11 @@ types = {
 		skip_root_key = sub_units
 		path = "game/common/units"
 		path_strict = yes
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[line_unit] = {
 			## cardinality = 0..1
 			group = scalar
@@ -96,7 +101,7 @@ unit = {
 		allowed_battalion_groups = {
 			## cardinality = ~1..inf
 			### The `group` of a line unit
-			value[battalion_group]
+			enum[battalion_group]
 		}
 		need = {
 			## cardinality = ~1..inf
@@ -177,7 +182,7 @@ unit = {
 		map_icon_category = enum[ship_map_icons]
 		type = {
 			## cardinality = ~1..inf
-			enum[ship_units]
+			enum[equipment_category]
 		}
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 		critical_parts = {
@@ -299,7 +304,7 @@ ship_name = {
 		## cardinality = ~1..inf
 		<unit.ship_unit>
 		## cardinality = ~1..inf
-		enum[ship_units]
+		enum[equipment_category]
 	}
 	## cardinality = 0..1
 	link_numbering_with = {
@@ -383,45 +388,6 @@ enums = {
 		transport
 		uboat
 	}
-	enum[unit_types] = { # use enum[equipment_category] so updated automatically? and update here for  for seperating in other land/air/naval groups?
-		convoy
-		train
-		floating_harbor
-		railway_gun
-		armor
-		motorized
-		mechanized
-		infantry
-		capital_ship
-		submarine
-		screen_ship
-		fighter
-		heavy_fighter
-		interceptor
-		tactical_bomber
-		strategic_bomber
-		cas
-		naval_bomber
-		missile
-		emplacement_gun_ammo
-		ballistic_missile
-		nuclear_missile
-		sam_missile
-		suicide
-		scout_plane
-		maritime_patrol_plane
-		air_transport
-		carrier
-		missile_launcher
-		support
-		amphibious
-		anti_air
-		artillery
-		anti_tank
-		rocket
-		flame
-		land_cruiser
-	}
 	enum[land_units] = {
 		infantry
 		support
@@ -455,26 +421,14 @@ enums = {
 		nuclear_missile
 		sam_missile
 	}
-	enum[ship_units] = {
-		battle_cruiser
-		battleship
+	# The game lists all equipment categories together. Only this subset identifies naval equipment.
+	enum[naval_equipment_categories] = {
 		capital_ship
 		carrier
 		convoy
-		destroyer
-		heavy_cruiser
-		light_cruiser
 		screen_ship
 		submarine
 		support_ship
-
-		# MD Specific
-		corvette
-		frigate
-		attack_submarine
-		missile_submarine
-		helicopter_operator
-		stealth_destroyer
 		anti_air
 		artillery
 	}
@@ -497,6 +451,21 @@ enums = {
 		naval_patrol
 		barrage_mission
 		sam_mission
+	}
+	complex_enum[battalion_group] = {
+		path = "game/common/units"
+		path_strict = yes
+		start_from_root = yes
+		name = {
+			sub_units = {
+				scalar = {
+					group = enum_name
+					group = {
+						enum_name
+					}
+				}
+			}
+		}
 	}
 	complex_enum[unit_category] = {
 		path = "game/common/unit_tags"

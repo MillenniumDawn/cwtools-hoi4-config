@@ -1,5 +1,9 @@
 sample_project = {
 	specialization = specialization_land
+	allowed = {
+		sample_trigger = yes
+		has_dlc_mtg = yes # expect CW263
+	}
 	# The scope is the country
 	breakthrough_cost = {
 		specialization_land = {

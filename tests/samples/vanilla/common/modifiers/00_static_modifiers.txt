@@ -1,0 +1,3 @@
+weather_very_cold = {
+	attrition = 0.1
+}

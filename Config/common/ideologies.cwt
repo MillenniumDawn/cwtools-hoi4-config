@@ -3,6 +3,11 @@ types = {
 	type[ideology] = {
 		skip_root_key = ideologies
 		path = "game/common/ideologies"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[regular] = {
 			types = {
 			}
@@ -44,9 +49,9 @@ ideology = {
 
 		dynamic_faction_names = {
 			## cardinality = 0..inf
+			## severity = warning
+			## required_any_instance = { localisation = $ }
 			localisation
-			## cardinality = 0..inf
-			scalar
 		}
 
 		### RGB color of ideology.

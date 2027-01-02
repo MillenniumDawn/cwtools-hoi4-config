@@ -89,6 +89,7 @@ alias[effect:add_province_modifier] = {
 		## cardinality = ~1..inf
 		id = enum[provinces]
 	}
+	province = enum[provinces]
 	## cardinality = 0..1
 	days = int_variable_field
 }
@@ -120,6 +121,7 @@ alias[effect:remove_province_modifier] = {
 		## cardinality = ~1..inf
 		id = enum[provinces]
 	}
+	province = enum[provinces]
 }
 
 ### Adds static modifiers to specified province.
@@ -519,7 +521,7 @@ alias[effect:remove_opinion_modifier] = {
 ## severity = info
 ## scope = country
 alias[effect:create_country_leader] = {
-	name = scalar
+	name = value_set[country_leader_name]
 	## cardinality = 0..1
 	desc = localisation
 	## cardinality = ~1..2
@@ -1969,8 +1971,8 @@ alias[effect:random_owned_controlled_state] = single_alias_right[random_prio_sta
 
 ### Ai message... ?.
 ## scope = country
-# not in wiki or used in vanilla
-alias[effect:ai_message] = replace_me
+# Not in the wiki, not used in vanilla. Nobody knows its fields, so they are not checked
+alias[effect:ai_message] = ignore_field
 
 ### Executes children effects on every other country that fulfills the "limit" trigger. Excludes current country.
 ## scope = country
@@ -2483,9 +2485,9 @@ alias[effect:unlock_decision_tooltip] = {
 ## scope = { character unit_leader }
 alias[effect:boost_planning] = float
 
-#wiki doesn't know and vanilla doesn't show
+# The wiki doesn't know it and vanilla doesn't show it, so its fields are not checked
 ### Add efficiency factor to strategic region for from country.
-alias[effect:add_region_efficiency] = replace_me
+alias[effect:add_region_efficiency] = ignore_field
 
 ### Modifies resource output of specific building for this country only.
 ## scope = country
@@ -2559,10 +2561,10 @@ alias[effect:add_offsite_building] = {
 	level = int_variable_field
 }
 
-#wiki doesn't know
+# The wiki doesn't know it, so its fields are not checked
 ### Add trait to unit leader.
 ## scope = { character unit_leader }
-alias[effect:replace_unit_leader_trait] = replace_me
+alias[effect:replace_unit_leader_trait] = ignore_field
 
 ### Adds a max assignable trait slot for a general.
 ## scope = { character unit_leader }
@@ -2970,9 +2972,6 @@ alias[effect:add_to_array] = {
 	### Optional, if not defined adds scope.
 	value = enum[country_tags]
 	## cardinality = 0..1
-	### Optional, if not defined adds scope.
-	value = value_set[token]
-	## cardinality = 0..1
 	### Optional, default is end. otherwise elements are shifted.
     index = int_variable_field_32
 }
@@ -2993,11 +2992,15 @@ alias[effect:add_to_array] = {
 	## cardinality = 0..1
 	value_set[variable] = enum[country_tags]
 	## cardinality = 0..1
-	value_set[array] = value_set[token]
-	## cardinality = 0..1
-	value_set[variable] = value_set[token]
-	## cardinality = 0..1
 	value_set[array] = variable_field_32
+}
+
+### Removes an element from an array using value or index.
+## scope = any
+alias[effect:remove_from_array] = {
+	array = value[array]
+	### Optional, use value or this. If neither it removes last element.
+    index = int_variable_field_32
 }
 
 ### Removes an element from an array using value or index.
@@ -3013,17 +3016,6 @@ alias[effect:remove_from_array] = {
 	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = enum[country_tags]
-	## cardinality = 0..1
-	### Optional, use index or this. If neither it removes last element.
-	value = value_set[token]
-}
-
-### Removes an element from an array using value or index.
-## scope = any
-alias[effect:remove_from_array] = {
-	array = value[array]
-	### Optional, use value or this. If neither it removes last element.
-    index = int_variable_field_32
 }
 
 ### Removes an element from an array using value or index.
@@ -3032,7 +3024,6 @@ alias[effect:remove_from_array] = {
 	value[array] = variable_field_32
 	value[array] = scope_field
 	value[array] = enum[country_tags]
-	value[array] = value_set[token]
 }
 
 ### Clears the contents of array.
@@ -3084,9 +3075,6 @@ alias[effect:add_to_temp_array] = {
 	### Optional, if not defined adds scope.
 	value = enum[country_tags]
 	## cardinality = 0..1
-	### Optional, if not defined adds scope.
-	value = value_set[token]
-	## cardinality = 0..1
 	### Optional, default is end. Otherwise elements are shifted.
     index = int_variable_field_32
 }
@@ -3100,8 +3088,14 @@ alias[effect:add_to_temp_array] = {
 	value_set[variable] = scope_field
 	value_set[array] = enum[country_tags]
 	value_set[variable] = enum[country_tags]
-	value_set[array] = value_set[token]
-	value_set[variable] = value_set[token]
+}
+
+### Removes an element from a temporary array using value or index.
+## scope = any
+alias[effect:remove_from_temp_array] = {
+	array = value[array]
+	### Optional, use value or this. If neither it removes last element.
+    index = int_variable_field_32
 }
 
 ### Removes an element from a temporary array using value or index.
@@ -3117,17 +3111,6 @@ alias[effect:remove_from_temp_array] = {
 	## cardinality = 0..1
 	### Optional, use index or this. If neither it removes last element.
 	value = enum[country_tags]
-	## cardinality = 0..1
-	### Optional, use index or this. If neither it removes last element.
-	value = value_set[token]
-}
-
-### Removes an element from a temporary array using value or index.
-## scope = any
-alias[effect:remove_from_temp_array] = {
-	array = value[array]
-	### Optional, use value or this. If neither it removes last element.
-    index = int_variable_field_32
 }
 
 ### Removes an element from a temporary array using value or index.
@@ -3136,7 +3119,6 @@ alias[effect:remove_from_temp_array] = {
 	value[array] = variable_field_32
 	value[array] = scope_field
 	value[array] = enum[country_tags]
-	value[array] = value_set[token]
 }
 
 ### Clears the contents of a temporary array.
@@ -3963,11 +3945,11 @@ alias[effect:retire_ideology_leader] = variable_field
 
 ### Plays a song for every player. The song has to be part of a music station. Use scoped_play_song to play it for one country.
 ## scope = any
-alias[effect:play_song] = scalar
+alias[effect:play_song] = <musicasset>
 
 ### Plays a song only for the player of the country in scope. The song has to be part of a music station.
 ## scope = country
-alias[effect:scoped_play_song] = scalar
+alias[effect:scoped_play_song] = <musicasset>
 
 
 #if updating this, update every_country_with_original_tag

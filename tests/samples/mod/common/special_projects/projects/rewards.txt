@@ -1,0 +1,37 @@
+# Rewards with and without a token (#74)
+sample_project_rewards = {
+	specialization = specialization_land
+	unique_prototype_rewards = {
+		sample_unique_reward = {
+			fire_only_once = yes
+			option = {
+				token = sample_unique_reward_option
+				iteration_output = { country_effects = { add_political_power = 10 } }
+			}
+		}
+		{
+			threshold = { min = 0 max = 60 }
+			option = {
+				token = sample_unnamed_reward_option
+				iteration_output = { country_effects = { add_political_power = 10 } }
+			}
+		}
+	}
+}
+
+sample_project_reward_mistakes = {
+	specialization = specialization_land
+	unique_prototype_rewards = {
+		sample_unique_reward_mistakes = {
+			fire_onlyonce = yes # expect CW263
+			option = { token = sample_unique_reward_option }
+		}
+		{
+			fire_onlyonce = yes # expect CW263
+			option = {
+				token = sample_unnamed_reward_option
+				iteration_output = { country_effects = { add_politcal_power = 10 } } # expect CW263
+			}
+		}
+	}
+}

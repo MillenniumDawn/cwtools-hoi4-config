@@ -1,0 +1,6 @@
+entity = {
+	name = "sample_tower_entity"
+}
+entity = {
+	name = "sample_train_1_entity"
+}

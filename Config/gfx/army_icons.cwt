@@ -1,0 +1,42 @@
+types = {
+	type[army_icons] = {
+		path = "game/gfx/army_icons"
+		type_per_file = yes
+	}
+}
+
+### Icons that the player can choose for armies, fleets, air wings and designs
+army_icons = {
+	## cardinality = 0..inf
+	enum[army_icon_group] = {
+		### The sprite whose frames are the icons
+		gfx = <spriteType>
+		### One block for each frame, in the same order
+		## cardinality = 0..inf
+		icon = {
+			### Whether the player's color tints the icon
+			## cardinality = 0..1
+			color_override = bool
+			## cardinality = 0..1
+			name = scalar
+			## cardinality = 0..1
+			## replace_scope = { this = country root = country }
+			available = {
+				alias_name[trigger] = alias_match_left[trigger]
+			}
+		}
+	}
+}
+
+enums = {
+	enum[army_icon_group] = {
+		army
+		army_group
+		fleet
+		task_force
+		air_group
+		air_niche
+		naval_equipment_role
+		equipment_niche_insignias
+	}
+}

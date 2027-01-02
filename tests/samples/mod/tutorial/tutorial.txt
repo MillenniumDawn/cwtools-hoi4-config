@@ -1,0 +1,50 @@
+tutorial = {
+	window = "sample_tutorial_screen_1"
+	text = "sample_text_1"
+	state = 1
+	highlight_states_trigger = { 1 }
+	highlight_provinces = { 1 2 }
+	direction_pointer = 1
+	show_in_window = "sample_window"
+	show_objects_in_window = { "sample_glow" }
+	use_mil_fac = {
+		textbox = "obj_1"
+	}
+	surrender = {
+		textbox = "obj_2"
+		target = AAA
+	}
+	open_hint = {
+		hint = "sample_tutorial_hint"
+		button = "open_hint_1"
+	}
+}
+tutorial = { # expect CW242
+	windw = "sample_tutorial_screen_2" # expect CW263
+	state = 99 # expect CW500
+	use_mil_factory = { # expect CW262
+		textbox = "obj_1"
+	}
+	airbase = {
+		textbox = "obj_1"
+		state = 98 # expect CW500
+		units = many # expect CW240
+	}
+	open_hint = {
+		hint = "sample_tutorial_hnit" # expect CW500
+		button = "open_hint_1"
+		use_hint_positon = yes # expect CW263
+	}
+}
+hint = {
+	window = "sample_tutorial_hint"
+	open_on_window = "sample_window"
+	open_on_object_shown = "sample_window"
+	has_exp = yes
+}
+hint = {
+	window = "sample_tutorial_hint_2"
+	open_on_alert = "alert_sample"
+	has_exp = 1 # expect CW240
+	open_on_windw = "sample_window" # expect CW263
+}

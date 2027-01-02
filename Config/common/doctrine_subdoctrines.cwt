@@ -60,12 +60,16 @@ subdoctrine = {
 		## cardinality = ~1..inf
 		alias_name[trigger] = alias_match_left[trigger]
 	}
+	## cardinality = 0..1
+	available = bool
 
 	## cardinality = 0..1
 	visible = {
 		## cardinality = ~1..inf
 		alias_name[trigger] = alias_match_left[trigger]
 	}
+	## cardinality = 0..1
+	visible = bool
 
 	## cardinality = 0..1
 	xor = {
@@ -146,6 +150,11 @@ subdoctrine = {
 	modifier = {
 		alias_name[modifier] = alias_match_left[modifier]
 	}
+	### The same, as the game's documentation spells it
+	## cardinality = 0..1
+	modifiers = {
+		alias_name[modifier] = alias_match_left[modifier]
+	}
 
 	### Country-level modifiers
 	## cardinality = 0..inf
@@ -156,86 +165,10 @@ subdoctrine = {
 	### Activating a subdoctrine starts the automatic activation of a sequence of **Rewards**
 	rewards = {
 		## cardinality = ~1..inf
-		value_set[subdoctrine_reward] = {
-			### Mastery needed to unlock this reward. Overrides NDefines::NDoctrines::DEFAULT_REWARD_MASTERY
-			## cardinality = 0..1
-			mastery = int
-
-			# Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
-			### Any scripted effects
-			## cardinality = 0..1
-			effect = {
-				## cardinality = ~1..inf
-				alias_name[effect] = alias_match_left[effect]
-			}
-
-			### Add equipment bonuses
-			###
-			### Do not use add_equipment_bonus since its effect will not remove bonus if doctrine is changed
-			## cardinality = 0..inf
-			equipment_bonus = {
-				## cardinality = 0..inf
-				enum[equipment_bonus_type] = {
-					## cardinality = 0..inf
-					enum[equipment_stat] = variable_field
-					## cardinality = 0..inf
-					enum[production_stat] = variable_field
-					## cardinality = 0..1
-					instant = bool
-				}
-				## cardinality = 0..inf
-				<equipment_group> = {
-					## cardinality = 0..inf
-					enum[equipment_stat] = variable_field
-					## cardinality = 0..inf
-					enum[production_stat] = variable_field
-					## cardinality = 0..1
-					instant = bool
-				}
-			}
-
-			### Add unit stat bonuses - unit categories
-			## cardinality = 0..inf
-			enum[unit_category] = {
-				## cardinality = 0..1
-				max_strength_factor = float
-				## cardinality = 0..inf
-				alias_name[unit_stat] = alias_match_left[unit_stat]
-				alias_name[naval_stat] = alias_match_left[naval_stat]
-				alias_name[air_stat] = alias_match_left[air_stat]
-				## cardinality = 0..inf
-				enum[equipment_stat] = variable_field
-				## cardinality = 0..inf
-				battalion_mult = single_alias_right[battalion_mult]
-			}
-			### Add unit stat bonuses - units
-			## cardinality = 0..inf
-			<unit> = {
-				## cardinality = 0..1
-				max_strength_factor = float
-				alias_name[unit_stat] = alias_match_left[unit_stat]
-				alias_name[naval_stat] = alias_match_left[naval_stat]
-				alias_name[air_stat] = alias_match_left[air_stat]
-				## cardinality = 0..inf
-				enum[equipment_stat] = variable_field
-				## cardinality = 0..inf
-				battalion_mult = single_alias_right[battalion_mult]
-			}
-
-			### Enabling tactics
-			## cardinality = 0..inf
-			enable_tactic = <combat_tactic>
-
-			### Country-level modifiers
-			## cardinality = 0..1
-			modifier = {
-				alias_name[modifier] = alias_match_left[modifier]
-			}
-
-			### Country-level modifiers
-			## cardinality = 0..inf
-			alias_name[modifier] = alias_match_left[modifier]
-		}
+		value_set[subdoctrine_reward] = single_alias_right[subdoctrine_reward]
+		### A reward without a name
+		## cardinality = 0..inf
+		clause_single_alias[unnamed] = single_alias_right[subdoctrine_reward]
 	}
 
 	### This will override the default mastery conditions for the track
@@ -267,4 +200,91 @@ subdoctrine = {
 			enum[equipment_bonus_type]
 		}
 	}
+}
+
+### Shared by the named and the unnamed rewards of a subdoctrine
+single_alias[subdoctrine_reward] = {
+	### Mastery needed to unlock this reward. Overrides NDefines::NDoctrines::DEFAULT_REWARD_MASTERY
+	## cardinality = 0..1
+	mastery = int
+
+	# Scripting Activation Effects - Sync this between Grand Doctrines, Milestones, Subdoctrines, Rewards
+	### Any scripted effects
+	## cardinality = 0..1
+	effect = {
+		## cardinality = ~1..inf
+		alias_name[effect] = alias_match_left[effect]
+	}
+
+	### Add equipment bonuses
+	###
+	### Do not use add_equipment_bonus since its effect will not remove bonus if doctrine is changed
+	## cardinality = 0..inf
+	equipment_bonus = {
+		## cardinality = 0..inf
+		enum[equipment_bonus_type] = {
+			## cardinality = 0..inf
+			enum[equipment_stat] = variable_field
+			## cardinality = 0..inf
+			enum[production_stat] = variable_field
+			## cardinality = 0..1
+			instant = bool
+		}
+		## cardinality = 0..inf
+		<equipment_group> = {
+			## cardinality = 0..inf
+			enum[equipment_stat] = variable_field
+			## cardinality = 0..inf
+			enum[production_stat] = variable_field
+			## cardinality = 0..1
+			instant = bool
+		}
+	}
+
+	### Add unit stat bonuses - unit categories
+	## cardinality = 0..inf
+	enum[unit_category] = {
+		## cardinality = 0..1
+		max_strength_factor = float
+		## cardinality = 0..inf
+		alias_name[unit_stat] = alias_match_left[unit_stat]
+		alias_name[naval_stat] = alias_match_left[naval_stat]
+		alias_name[air_stat] = alias_match_left[air_stat]
+		## cardinality = 0..inf
+		enum[equipment_stat] = variable_field
+		## cardinality = 0..inf
+		battalion_mult = single_alias_right[battalion_mult]
+	}
+	### Add unit stat bonuses - units
+	## cardinality = 0..inf
+	<unit> = {
+		## cardinality = 0..1
+		max_strength_factor = float
+		alias_name[unit_stat] = alias_match_left[unit_stat]
+		alias_name[naval_stat] = alias_match_left[naval_stat]
+		alias_name[air_stat] = alias_match_left[air_stat]
+		## cardinality = 0..inf
+		enum[equipment_stat] = variable_field
+		## cardinality = 0..inf
+		battalion_mult = single_alias_right[battalion_mult]
+	}
+
+	### Enabling tactics
+	## cardinality = 0..inf
+	enable_tactic = <combat_tactic>
+
+	### Country-level modifiers
+	## cardinality = 0..1
+	modifier = {
+		alias_name[modifier] = alias_match_left[modifier]
+	}
+	### The same, as the game's documentation spells it
+	## cardinality = 0..1
+	modifiers = {
+		alias_name[modifier] = alias_match_left[modifier]
+	}
+
+	### Country-level modifiers
+	## cardinality = 0..inf
+	alias_name[modifier] = alias_match_left[modifier]
 }

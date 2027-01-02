@@ -22,9 +22,9 @@ def expected_findings():
     script = (
         p
         for p in (SAMPLES / "mod").rglob("*")
-        if p.suffix in {".txt", ".gui", ".asset"}
+        if p.suffix in {".txt", ".gui", ".gfx", ".asset"}
     )
-    for path in sorted(script):
+    for path in sorted((*script, *(SAMPLES / "mod" / "map").glob("*.map"))):
         file = path.relative_to(ROOT).as_posix()
         before = expected.total()
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

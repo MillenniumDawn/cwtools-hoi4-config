@@ -64,6 +64,7 @@ scripted_gui = {
 	sample_gui_mistakes = {
 		context_type = player_contxt # expect CW240
 		window_name = sample_window
+		dirty = sample_refesh # expect CW246
 		ai_weights = {
 			sample_button_click = {
 				ai_will_do = { base = 10 }

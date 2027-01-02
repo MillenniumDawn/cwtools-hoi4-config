@@ -1,3 +1,45 @@
+types = {
+	type[script_enum_lists] = {
+		path = "game/common"
+		path_file = "script_enums.txt"
+		type_per_file = yes
+	}
+}
+
+script_enum_lists = {
+	### Equipment, its categories and its archetypes that can get a bonus.
+	## cardinality = 0..1
+	script_enum_equipment_bonus_type = {
+		## cardinality = 0..inf
+		scalar
+	}
+	## cardinality = 0..1
+	script_enum_operative_mission_type = {
+		## cardinality = 0..inf
+		scalar
+	}
+	## cardinality = 0..1
+	script_enum_advisor_slot_type = {
+		## cardinality = 0..inf
+		scalar
+	}
+	## cardinality = 0..1
+	script_enum_equipment_stat = {
+		## cardinality = 0..inf
+		scalar
+	}
+	## cardinality = 0..1
+	script_enum_production_stat = {
+		## cardinality = 0..inf
+		scalar
+	}
+	## cardinality = 0..1
+	script_enum_equipment_category = {
+		## cardinality = 0..inf
+		scalar
+	}
+}
+
 enums = {
 	complex_enum[allowed_advisor_role] = {
 		path = "game/common"

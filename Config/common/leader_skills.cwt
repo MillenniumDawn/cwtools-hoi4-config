@@ -1,0 +1,31 @@
+types = {
+	## type_key_filter = { leader_skills leader_attack_skills leader_coordination_skills leader_defense_skills leader_logistics_skills leader_maneuvering_skills leader_planning_skills }
+	type[leader_skill_table] = {
+		path = "game/common/unit_leader"
+	}
+}
+
+leader_skill_table = {
+	### Skill level, once for each `type`.
+	## cardinality = ~1..inf
+	int = {
+		### Experience for this level.
+		cost = int
+		type = enum[leader_skill_type]
+		## cardinality = 0..1
+		## replace_scope = { ROOT = unit_leader THIS = unit_leader }
+		modifier = {
+			alias_name[modifier] = alias_match_left[modifier]
+			alias_name[unit_leader_modifier] = alias_match_left[unit_leader_modifier]
+		}
+	}
+}
+
+enums = {
+	enum[leader_skill_type] = {
+		navy
+		corps_commander
+		field_marshal
+		operative
+	}
+}

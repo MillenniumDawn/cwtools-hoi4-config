@@ -1,7 +1,31 @@
+types = {
+	type[alert_categories] = {
+		path = "game/common"
+		path_file = "alerts.txt"
+		type_per_file = yes
+	}
+}
+
+alert_categories = {
+	## cardinality = ~1..inf
+	alerts = {
+		### Name of an alert that the game knows.
+		## cardinality = ~1..inf
+		scalar = {
+			category = enum[alert_category]
+		}
+	}
+}
+
 enums = {
-    enum[alert_level] = {
-        high
-        medium
-        low
-    }
+	enum[alert_category] = {
+		HIGH
+		MEDIUM
+		LOW
+	}
+	enum[alert_level] = {
+		high
+		medium
+		low
+	}
 }

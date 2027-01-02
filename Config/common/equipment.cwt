@@ -4,6 +4,11 @@ types = {
 		skip_root_key = equipments
 		skip_root_key = duplicate_archetypes
 		path = "game/common/units/equipment"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[archetype_equip] = {
 			## cardinality = 0..1
 			is_archetype = yes
@@ -23,11 +28,11 @@ types = {
 		}
 		subtype[naval_equip] = {
 			## cardinality = 0..1
-			type = enum[ship_units]
+		type = enum[naval_equipment_categories]
 			## cardinality = 0..1
 			type = {
 				## cardinality = 1..inf
-				enum[ship_units]
+			enum[naval_equipment_categories]
 			}
 			## cardinality = 0..1
 			archetype = <equipment.naval_equip>
@@ -92,6 +97,11 @@ types = {
 	type[upgrade] = {
 		skip_root_key = upgrades
 		path = "game/common/units/equipment/upgrades"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[naval_upgrade] = {
 			cost = naval
 		}
@@ -110,10 +120,22 @@ types = {
 	type[module] = {
 		skip_root_key = equipment_modules
 		path = "game/common/units/equipment/modules"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		### The designer draws the module with either of these two icons.
 		## severity = warning
 		## required_any_instance = { spriteType = GFX_EMI_$ spriteType = GFX_SMI_$ }
 		subtype[module_icon] = { }
+	}
+	# Named after its DLC. With an instance called `limit`, 4.2.2 and older no longer check the scopes in any `limit` block.
+	## type_key_filter = limit
+	type[module_limit] = {
+		skip_root_key = equipment_modules
+		path = "game/common/units/equipment/modules"
+		name_field = "has_dlc"
 	}
 	## unique = yes
 	type[critical_part] = {
@@ -124,6 +146,11 @@ types = {
 	type[duplicate_archetypes] = {
 		skip_root_key = duplicate_archetypes
 		path = "game/common/units/equipment"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 }
 
@@ -506,7 +533,7 @@ upgrade = {
 	## cardinality = 0..1
 	### Adds the provided stats to the given equipment type
 	add_stats = {
-		alias_name[unit_stat] = alias_match_left[naval_stat]
+		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 		alias_name[air_stat] = alias_match_left[air_stat]
 		## cardinality = 0..1
@@ -516,12 +543,18 @@ upgrade = {
 	## cardinality = 0..1
 	### Multiples the provided stats to the given equipment type
 	multiply_stats = {
-		alias_name[unit_stat] = alias_match_left[naval_stat]
+		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 		alias_name[air_stat] = alias_match_left[air_stat]
 		## cardinality = 0..1
 		build_cost_ic = float
 	}
+}
+
+### The modules of this file only exist when these triggers are true, such as `has_dlc = "By Blood Alone"`.
+module_limit = {
+	## cardinality = 0..inf
+	alias_name[trigger] = alias_match_left[trigger]
 }
 
 module = {
@@ -537,8 +570,10 @@ module = {
 	parent = <module>
 	## cardinality = 0..1
 	gfx = scalar
+	### The sound effect of the module in the equipment designer
 	## cardinality = 0..1
-	sfx = scalar
+	## severity = warning
+	sfx = <soundeffect>
 	## cardinality = 0..1
 	allow_equipment_type = enum[equipment_category]
 	## cardinality = 0..1
@@ -661,7 +696,7 @@ module = {
 		## cardinality = 0..1
 		### Adds the provided stats to the given module
 		add_stats = {
-			alias_name[unit_stat] = alias_match_left[naval_stat]
+			alias_name[unit_stat] = alias_match_left[unit_stat]
 			alias_name[naval_stat] = alias_match_left[naval_stat]
 			alias_name[air_stat] = alias_match_left[air_stat]
 			## cardinality = 0..1
@@ -671,7 +706,7 @@ module = {
 		## cardinality = 0..1
 		### Adds the average value of the stats to the given module
 		add_average_stats = {
-			alias_name[unit_stat] = alias_match_left[naval_stat]
+			alias_name[unit_stat] = alias_match_left[unit_stat]
 			alias_name[naval_stat] = alias_match_left[naval_stat]
 			alias_name[air_stat] = alias_match_left[air_stat]
 		}
@@ -679,7 +714,7 @@ module = {
 		## cardinality = 0..1
 		### Multiples the stats of a given airframe
 		multiply_stats = {
-			alias_name[unit_stat] = alias_match_left[naval_stat]
+			alias_name[unit_stat] = alias_match_left[unit_stat]
 			alias_name[naval_stat] = alias_match_left[naval_stat]
 			alias_name[air_stat] = alias_match_left[air_stat]
 		}

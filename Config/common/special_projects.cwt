@@ -2,15 +2,30 @@ types = {
 	## unique = yes
 	type[special_project] = {
 		path = "game/common/special_projects/projects"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 	## unique = yes
 	type[sp_prototype_reward] = {
 		path = "game/common/special_projects/prototype_rewards"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 
 	## unique = yes
 	type[specialization] = {
 		path = "game/common/special_projects/specialization"
+		localisation = {
+			## primary
+			name = "$"
+			short = "$_short"
+		}
 	}
 }
 
@@ -52,15 +67,9 @@ special_project = {
 			## cardinality = 0..inf
 			has_dlc = enum[dlc]
 		}
-		### KR DLC triggers
 		## cardinality = 0..inf
-		has_dlc_gtd = yes
-		## cardinality = 0..inf
-		has_dlc_mtg = yes
-		## cardinality = 0..inf
-		has_dlc_nsb = yes
-		## cardinality = 0..inf
-		has_dlc_ncns = yes
+		<scripted_trigger> = bool
+		### KR DLC trigger
 		## cardinality = 0..inf
 		has_dlc_pfot = yes
 	}
@@ -248,6 +257,9 @@ special_project = {
 		### Dynamic token that identifies the reward
 		## cardinality = ~1..inf
 		scalar = single_alias_right[sp_proto_reward]
+		### A reward without a token. Only effects can get at it
+		## cardinality = 0..inf
+		clause_single_alias[unnamed] = single_alias_right[sp_proto_reward]
 	}
 
 	### The weight for no reward being given after a prototype iteration

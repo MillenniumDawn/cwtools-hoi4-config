@@ -2,12 +2,22 @@ types = {
 	## unique = yes
 	type[decision_category] = {
 		path = "game/common/decisions/categories"
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 	}
 	## unique = yes
 	type[decision] = {
 		path = "game/common/decisions"
 		path_strict = yes
 		skip_root_key = any
+		localisation = {
+			## primary
+			name = "$"
+			desc = "$_desc"
+		}
 		subtype[state_mission] = {
 			state_target = yes
 			days_mission_timeout = scalar
@@ -195,11 +205,11 @@ decision_category = {
 
 		### Sets the color of the highlighting of a state ranging from 0-3 before it is active. The default is white when this is not set.
 		## cardinality = 0..1
-		highlight_color_before_active = 0..
+		highlight_color_before_active = int
 
 		### Sets the color of the highlighting of a state ranging from 0-3 while it is active. The default is white when this is not set.
 		## cardinality = 0..1
-		highlight_color_while_active = 0..3
+		highlight_color_while_active = int
 	}
 
 	## cardinality = 0..1

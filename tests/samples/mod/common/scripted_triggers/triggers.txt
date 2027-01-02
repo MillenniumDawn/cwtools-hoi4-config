@@ -1,5 +1,7 @@
 sample_trigger = {
 	has_war = yes
+	count_in_collection = { collection = game:all_countries unit = support_ship size > 0 }
+	has_navy_size = { type = screen_ship unit = base_ship size > 0 }
 	has_idea = sample_idea
 	has_country_flag = sample_flag
 	has_political_power > 50
@@ -71,6 +73,9 @@ sample_trigger_fields = {
 		has_war = yes
 	}
 	has_army_manpower = { size > sample_variable }
+	# The name of a character, or one that `create_country_leader` gives
+	has_country_leader = { name = sample_text ruling_only = yes }
+	has_country_leader = { name = "Sample Leader" }
 	has_dlc = "To The Bitter End"
 	has_mastery_level = {
 		amount = 2
@@ -80,6 +85,7 @@ sample_trigger_fields = {
 
 sample_trigger_mistakes = {
 	has_waar = yes # expect CW263
+	has_navy_size = { type = corvette size > 0 } # expect CW240
 	has_war = maybe # expect CW240
 	has_opinion_modifier = missing_opinion # expect CW500
 	add_political_power = 10 # expect CW263

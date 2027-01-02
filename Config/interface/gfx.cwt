@@ -81,9 +81,9 @@ spriteType = {
 	## cardinality = 0..inf
 	animation = {
 		## cardinality = 0..1
-		animationmaskfile = scalar
+		animationmaskfile = filepath
 		## cardinality = 0..1
-		animationtexturefile = scalar
+		animationtexturefile = filepath
 		## cardinality = 0..1
 		animationrotation = float
 		## cardinality = 0..1
@@ -93,9 +93,11 @@ spriteType = {
 		## cardinality = 0..1
 		animationdelay = float
 		## cardinality = 0..1
-		animationtype = scalar
+		## severity = warning
+		animationtype = enum[sprite_animation_types]
 		## cardinality = 0..1
-		animationblendmode = scalar
+		## severity = warning
+		animationblendmode = enum[sprite_animation_blend_modes]
 		## cardinality = 0..1
 		animationrotationoffset = { x = float y = float }
 		## cardinality = 0..1
@@ -140,8 +142,8 @@ spriteType = {
 		animation_rate_spf = int
 	}
 	subtype[maskedShieldType] = {
-		textureFile1 = scalar
-		textureFile2 = scalar
+		textureFile1 = filepath
+		textureFile2 = filepath
 	}
 	subtype[textSpriteType] = {
 		textureFile = filepath
@@ -151,8 +153,8 @@ spriteType = {
 		clicksound = click
 	}
 	subtype[progressbartype] = {
-		textureFile1 = scalar
-		textureFile2 = scalar
+		textureFile1 = filepath
+		textureFile2 = filepath
 		size = { x = int y = int }
 		horizontal = bool
 		color = {
@@ -169,8 +171,8 @@ spriteType = {
 		size = int
 	}
 	subtype[circularProgressBarType] = {
-		textureFile1 = scalar
-		textureFile2 = scalar
+		textureFile1 = filepath
+		textureFile2 = filepath
 		size = int
 		rotation = int
 		amount = int
@@ -246,5 +248,21 @@ bitmapfonts = {
 			## cardinality = 2..2
 			float			
 		}
+	}
+}
+
+enums = {
+	enum[sprite_animation_types] = {
+		pulsing
+		rotating
+		### Counterclockwise
+		rotating_ccw
+		scrolling
+	}
+	enum[sprite_animation_blend_modes] = {
+		add
+		multiply
+		normal
+		overlay
 	}
 }

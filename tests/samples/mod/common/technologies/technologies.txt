@@ -1,5 +1,6 @@
 technologies = {
 	sample_technology = {
+		doctrine_name = sample_text
 		enable_equipments = { infantry_equipment }
 		path = {
 			leads_to_tech = sample_technology_mistakes
@@ -31,6 +32,7 @@ technologies = {
 	}
 
 	sample_technology_mistakes = {
+		doctrine_name = sampel_text # expect CW100
 		path = {
 			leads_to_tech = missing_technology # expect CW500
 			research_cost_coef = 1 # expect CW263

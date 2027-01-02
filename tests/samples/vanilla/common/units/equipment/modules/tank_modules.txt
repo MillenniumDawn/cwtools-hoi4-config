@@ -1,0 +1,3 @@
+equipment_modules = {
+	tank_heavy_machine_gun = { category = tank_small_main_armament }
+}

@@ -1,0 +1,19 @@
+ideologies = {
+	sample_ideology = {
+		types = { sample_sub_ideology = { } }
+		ai_ideology_wanted_units_factor = 1
+		dynamic_faction_names = {
+			"sample_text"
+			"sampel_text" # expect CW500
+		}
+		color = { 10 20 30 }
+		rules = {
+			can_force_government = yes
+			can_puppet = yes
+		}
+		war_impact_on_world_tension = 0.5
+		faction_impact_on_world_tension = 0.5
+		modifiers = { generate_wargoal_tension = 0.5 }
+		faction_modifiers = { faction_trade_opinion_factor = 0.5 }
+	}
+}

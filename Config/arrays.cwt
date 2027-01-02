@@ -101,12 +101,6 @@ values = {
 		### Array of countries with cores on the scope state.
 		core_countries
 	}
-	value[arrays_compatible_with_operators] = {
-		faction_members
-		country_and_all_subjects
-		controlled_states
-		owned_states	
-	}
 }
 
 single_alias[array] = value[array]

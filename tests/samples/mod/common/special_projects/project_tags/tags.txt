@@ -1,0 +1,7 @@
+project_tags = {
+	sp_tag_sample
+}
+
+project_tag = { # expect CW262
+	sp_tag_sample_two
+}

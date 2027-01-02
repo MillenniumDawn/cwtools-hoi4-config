@@ -1,0 +1,61 @@
+types = {
+	type[train_gfx] = {
+		path = "game/gfx/train_gfx_database"
+		type_per_file = yes
+	}
+	### A model that can be part of a train, by the name of its entity
+	## type_key_filter = wagon_data
+	type[train_wagon] = {
+		path = "game/gfx/train_gfx_database"
+		name_field = "entity"
+	}
+}
+
+### Which models the trains on the map have. The game looks for the equipment type in the block of the country, of its continent and in `default`, then for the archetype in the same order.
+train_gfx = {
+	## cardinality = 0..inf
+	wagon_data = {
+		## severity = warning
+		entity = <entity>
+		## cardinality = 0..1
+		scale = float
+		## cardinality = 0..1
+		rotation = float
+		### The distance to the next wagon
+		## cardinality = 0..1
+		length = float
+		### Moves the model, whose origin has to be at the end that joins the wagon in front
+		## cardinality = 0..1
+		shift = {
+			## cardinality = 3..3
+			float
+		}
+	}
+	## cardinality = 0..inf
+	default = single_alias_right[train_models]
+	## cardinality = 0..inf
+	enum[continents] = single_alias_right[train_models]
+	## cardinality = 0..inf
+	enum[country_tags] = single_alias_right[train_models]
+}
+
+single_alias[train_models] = {
+	## cardinality = 0..inf
+	<equipment> = {
+		### For the first wagon of the train
+		## cardinality = 0..1
+		locomotives = {
+			## cardinality = 1..inf
+			<train_wagon>
+		}
+		### For the first wagon of the train, only one model
+		## cardinality = 0..1
+		wagon_0 = <train_wagon>
+		### For all other wagons
+		## cardinality = 0..1
+		wagons = {
+			## cardinality = 1..inf
+			<train_wagon>
+		}
+	}
+}
