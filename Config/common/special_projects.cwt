@@ -52,15 +52,9 @@ special_project = {
 			## cardinality = 0..inf
 			has_dlc = enum[dlc]
 		}
-		### KR DLC triggers
 		## cardinality = 0..inf
-		has_dlc_gtd = yes
-		## cardinality = 0..inf
-		has_dlc_mtg = yes
-		## cardinality = 0..inf
-		has_dlc_nsb = yes
-		## cardinality = 0..inf
-		has_dlc_ncns = yes
+		<scripted_trigger> = bool
+		### KR DLC trigger
 		## cardinality = 0..inf
 		has_dlc_pfot = yes
 	}

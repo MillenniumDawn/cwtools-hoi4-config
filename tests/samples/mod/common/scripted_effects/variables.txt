@@ -39,4 +39,5 @@ sample_effect_variables_mistakes = {
 	modulo_variable = { var = sample_cuont value = 10 } # expect CW246
 	clamp_variable = { var = sample_cuont min = 0 max = 100 } # expect CW246
 	round_variable = sample_cuont # expect CW246
+	round_variable = ambition_area_AAA # expect CW246
 }

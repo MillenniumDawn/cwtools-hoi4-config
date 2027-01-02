@@ -1,0 +1,8 @@
+sample_group = {
+	equipment_type = {
+		infantry
+		infantry_equipment
+		light_tank_flame_chassis
+		modern_tank_flame_chassis # expect CW500
+	}
+}
