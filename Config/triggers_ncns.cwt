@@ -232,7 +232,7 @@ alias[trigger:count_in_collection] = {
 	collection = enum[built_in_collections]
 	### Anonymous collection
 	collection = single_alias_right[anonymous_collection]
-	unit = enum[unit_types]
+	unit = enum[equipment_category]
 	unit = <unit>
 	### Does not support '=' sign!
 	size = variable_field

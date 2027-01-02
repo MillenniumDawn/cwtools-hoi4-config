@@ -23,11 +23,11 @@ types = {
 		}
 		subtype[naval_equip] = {
 			## cardinality = 0..1
-			type = enum[ship_units]
+		type = enum[naval_equipment_categories]
 			## cardinality = 0..1
 			type = {
 				## cardinality = 1..inf
-				enum[ship_units]
+			enum[naval_equipment_categories]
 			}
 			## cardinality = 0..1
 			archetype = <equipment.naval_equip>
