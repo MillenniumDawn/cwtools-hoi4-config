@@ -1,0 +1,7 @@
+modifiers = {
+	sample_fighter = {
+		type = fighter
+		chance = 1
+		effect = { }
+	}
+}

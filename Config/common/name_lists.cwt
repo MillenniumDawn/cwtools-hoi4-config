@@ -155,6 +155,15 @@ single_alias[names_of_country] = {
 		## cardinality = 0..inf
 		scalar
 	}
+	### A named ace that the game can generate for this country.
+	## cardinality = 0..inf
+	ace = {
+		name = scalar
+		surname = scalar
+		## cardinality = 0..1
+		callsign = scalar
+		type = <ace>
+	}
 
 	### Key of the text in front of the name of an operation.
 	## cardinality = 0..1

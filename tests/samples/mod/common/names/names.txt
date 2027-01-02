@@ -21,6 +21,17 @@ AAA = {
 	male = { names = { Peter } }
 	female = { names = { Anna } }
 	surnames = { Smith }
+	ace = {
+		name = Peter
+		surname = Smith
+		callsign = Gears
+		type = sample_fighter
+	}
+	ace = {
+		name = Anna
+		surname = Smith
+		type = sample_fighter
+	}
 }
 
 BBB = {
@@ -31,6 +42,12 @@ BBB = {
 		names = { Anna }
 	}
 	surname = { Smith } # expect CW262
+	ace = {
+		name = Peter
+		surname = Smith
+		callsgin = Gears # expect CW263
+		type = sample_fihgter # expect CW500
+	}
 	operation = {
 		first = { o_default_operation } # expect CW262
 	}
