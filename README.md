@@ -41,6 +41,7 @@ Run these from the repository root. Pull requests run them too.
 - `python3 tests/test_check_game_documentation.py [directory]` compares that JSON with the game's documentation markdown. With no directory it uses Millennium Dawn's `resources/documentation`, then a Hearts of Iron IV install.
 - `python3 tests/test_check_modifier_enums.py` checks that the enums at the end of `Config/modifiers.cwt` match its modifiers. Add `--write` to rebuild them.
 - `python3 tests/test_check_unused_enums.py` lists enums that no rule uses.
+- `python3 tests/test_check_alias_categories.py` lists rules such as `alias_name[a] = alias_match_left[b]`, which check the names of one category and offer those of another in completion.
 - `python3 tests/test_check_hover_texts.py` lists effects and triggers without a `###` text, and texts that are written bottom to top. The editor shows the `###` lines above a rule on hover, in the order they have in the file.
 - `ruff check .` and `ruff format .` lint and format these scripts.
 

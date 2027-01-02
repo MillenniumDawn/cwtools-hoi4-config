@@ -506,7 +506,7 @@ upgrade = {
 	## cardinality = 0..1
 	### Adds the provided stats to the given equipment type
 	add_stats = {
-		alias_name[unit_stat] = alias_match_left[naval_stat]
+		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 		alias_name[air_stat] = alias_match_left[air_stat]
 		## cardinality = 0..1
@@ -516,7 +516,7 @@ upgrade = {
 	## cardinality = 0..1
 	### Multiples the provided stats to the given equipment type
 	multiply_stats = {
-		alias_name[unit_stat] = alias_match_left[naval_stat]
+		alias_name[unit_stat] = alias_match_left[unit_stat]
 		alias_name[naval_stat] = alias_match_left[naval_stat]
 		alias_name[air_stat] = alias_match_left[air_stat]
 		## cardinality = 0..1
@@ -661,7 +661,7 @@ module = {
 		## cardinality = 0..1
 		### Adds the provided stats to the given module
 		add_stats = {
-			alias_name[unit_stat] = alias_match_left[naval_stat]
+			alias_name[unit_stat] = alias_match_left[unit_stat]
 			alias_name[naval_stat] = alias_match_left[naval_stat]
 			alias_name[air_stat] = alias_match_left[air_stat]
 			## cardinality = 0..1
@@ -671,7 +671,7 @@ module = {
 		## cardinality = 0..1
 		### Adds the average value of the stats to the given module
 		add_average_stats = {
-			alias_name[unit_stat] = alias_match_left[naval_stat]
+			alias_name[unit_stat] = alias_match_left[unit_stat]
 			alias_name[naval_stat] = alias_match_left[naval_stat]
 			alias_name[air_stat] = alias_match_left[air_stat]
 		}
@@ -679,7 +679,7 @@ module = {
 		## cardinality = 0..1
 		### Multiples the stats of a given airframe
 		multiply_stats = {
-			alias_name[unit_stat] = alias_match_left[naval_stat]
+			alias_name[unit_stat] = alias_match_left[unit_stat]
 			alias_name[naval_stat] = alias_match_left[naval_stat]
 			alias_name[air_stat] = alias_match_left[air_stat]
 		}
