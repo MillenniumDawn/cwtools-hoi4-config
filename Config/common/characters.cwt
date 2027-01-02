@@ -639,6 +639,28 @@ enums = {
 		scientist
 		advisor
 	}
+	### The name of a character. `has_country_leader` looks for it.
+	complex_enum[character_name] = {
+		path = "game/common/characters"
+		path_strict = yes
+		start_from_root = yes
+		name = {
+			characters = {
+				scalar = {
+					name = enum_name
+					country_leader = {
+						name = enum_name
+					}
+					instance = {
+						name = enum_name
+						country_leader = {
+							name = enum_name
+						}
+					}
+				}
+			}
+		}
+	}
 }
 
 
